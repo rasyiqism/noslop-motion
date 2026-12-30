@@ -2,6 +2,16 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.4.0] - 2026-12-30
+
+Added **25 visually verified procedural reference JPGs** completing visual plates for Lighting, Surface Finishes, and Cinematography Shot Scales (total verified assets: `231` -> **256 JPGs**).
+
+### New Procedural Visual Assets (CC0)
+- **12 Lighting Setup Plates (`assets/lighting/lt01..lt12_*.jpg`, `640x420`):** Analytic ray-cast matte sphere studies for `LT01 Chiaroscuro Key-Only` through `LT12 Zero-Shadow Flat Print`, linked directly in `references/lighting_and_atmosphere.md`.
+- **12 Surface & Texture Swatches (`assets/textures/tx01..tx12_*.jpg`, `640x420`):** Procedural close-up swatches rendered from exact numeric recipes (`TX01 Cotton Paper Grain` through `TX12 Bayer 4x4 Ordered Dither`), linked directly in `references/surface_and_textures.md`.
+- **1 Shot-Scale Diagram (`assets/camera/shot_scales_ecu_ews.jpg`, `1280x420`):** Side-by-side comparison of `ECU`, `CU`, `MCU`, `MS`, `WS`, and `EWS`, linked in `references/cinematography_and_editing.md`.
+- **Docs & Attribution Sync:** Updated `SKILL.md`, `README.md`, and `assets/ATTRIBUTION.md`.
+
 ## [1.3.0] - 2026-12-30
 
 Completed the remaining 7 production anatomy pillars across **6 new reference docs** (20 total in `references/`) and a multi-episode design-token harness (`examples/motion_bible_example.json`).

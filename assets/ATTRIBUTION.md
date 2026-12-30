@@ -142,3 +142,11 @@ The bundled offline font families in `assets/fonts/` (wired via `assets/fonts/fo
 | Space Mono | `SpaceMono-Regular.ttf`, `SpaceMono-Bold.ttf` | SIL OFL 1.1 |
 
 All remaining unlisted JPGs in `assets/` are original project-generated reference renders or public-domain/open archival plates bundled with the skill.
+
+## Procedural Lighting, Texture & Camera Assets (CC0)
+
+Original procedural ray-cast lighting studies, surface/print-finish swatches, and cinematography shot-scale diagram generated with Python/NumPy/Pillow and bundled SIL OFL 1.1 offline fonts, dedicated to the public domain (CC0 1.0).
+
+- `assets/lighting/lt01_chiaroscuro.jpg` through `assets/lighting/lt12_flat_print.jpg` (12 lighting setups `LT01 - LT12`, `640x420`)
+- `assets/textures/tx01_cotton_grain.jpg` through `assets/textures/tx12_bayer_dither.jpg` (12 surface/print-finish swatches `TX01 - TX12`, `640x420`)
+- `assets/camera/shot_scales_ecu_ews.jpg` (1 shot-scale diagram `ECU - EWS`, `1280x420`)

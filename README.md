@@ -28,7 +28,7 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 
 ## What's Inside
 
-13 creative pantry shelves (**20 reference docs** in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and 231 verified visual reference JPGs resized to `<= 640px` wide.
+13 creative pantry shelves (**20 reference docs** in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and **256 verified visual reference JPGs**.
 
 ### Pantry Shelves & Verified Assets
 
@@ -44,7 +44,7 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 | **Palettes, Lighting & Surface Finishes** | `references/color_palettes.md`, `lighting_and_atmosphere.md`, `surface_and_textures.md` | 14 WCAG AA hex palettes (`P01`-`P14`, 60-30-10), 12 Lighting Setups (`LT01`-`LT12`) + Anti-Slop Lighting Gate, 12 Surface/Texture Recipes (`TX01`-`TX12`) |
 | **Audio, VO, Adapters & Motion Bible** | `references/vo_directing.md`, `sound_architecture.md`, `engine_adapters.md`, `motion_bible.md`, `scripts/`, `examples/` | Anti-slop VO directing & assembler, BPM/energy arc sound design, 4-tier engine playbooks, multi-episode `motion_bible_example.json`, 9 procedural SFX + 5 grooves + `--vo` auto-ducking |
 
-Total verified visual assets: **231 JPGs `<= 640px`** (`138` styles + `31` masters + `34` characters + `12` motion storyboards + `16` layout wireframes) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
+Total verified visual assets: **256 JPGs** (`138` styles + `31` masters + `34` characters + `12` motion storyboards + `16` layout wireframes + `12` lighting setups + `12` texture swatches + `1` camera shot-scale diagram) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
 
 ### Bundled Pipeline Scripts
 
