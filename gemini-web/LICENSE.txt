@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2026 noslop-motion contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Third-Party Assets and Fonts Addendum
+
+The MIT License above applies to all original code, pipeline scripts, examples,
+and markdown documentation authored for noslop-motion. Bundled visual
+references and font binaries remain under their respective open licenses:
+
+- Visual reference images under `assets/boards/`, `assets/boards/`,
+  `assets/boards/`, and `assets/boards/` are distributed under CC0, Public
+  Domain, CC BY, CC BY-SA, or GPLv3 licenses as documented per file in
+  `assets/ATTRIBUTION.md`.
+- Bundled offline fonts under `references/typography_pantry.md` (`Space Grotesk`,
+  `Instrument Serif`, and `Space Mono`) are distributed under the SIL Open Font
+  License, Version 1.1, as documented in `LICENSE.txt`.

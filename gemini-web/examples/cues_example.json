@@ -1,0 +1,20 @@
+{
+  "duration": 30,
+  "groove": "editorial",
+  "bpm": 120,
+  "room_tone": 0.018,
+  "vo_duck_db": -10.0,
+  "hits": [
+    { "t": 0.0, "fx": "slam" },
+    { "t": 0.35, "fx": "swish" },
+    { "t": 4.5, "fx": "slam" },
+    { "t": 4.65, "fx": "click", "pan": -0.3 },
+    { "t": 4.80, "fx": "click", "pan": 0.0 },
+    { "t": 4.95, "fx": "click", "pan": 0.3 },
+    { "t": 11.2, "fx": "riser", "dur": 1.1 },
+    { "t": 12.3, "fx": "slam" },
+    { "t": 18.0, "fx": "paper_tear" },
+    { "t": 24.0, "fx": "tape_stop" },
+    { "t": 26.5, "fx": "chime" }
+  ]
+}

@@ -1,0 +1,96 @@
+# Motion Choreography, Easing & Transition Pantry
+
+Motion is 50% of a video's personality. Never default to linear slides or `opacity: 0 -> 1` fade-ups. Pick **1 Choreography School (`MG01 - MG12`)** + **1 Physics Profile** + **2-4 Rotating Transitions (`T01 - T16`)** + **1 Camera Move** that match your chosen art ingredients.
+
+---
+
+## 1. Physics & Easing Profiles (Copy-Ready JS)
+
+```js
+const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+const prog = (t, t0, t1) => clamp((t - t0) / (t1 - t0));
+const lerp = (a, b, p) => a + (b - a) * p;
+
+// 1. Swiss / Mechanical Snap (fast launch, razor-sharp stop, zero bounce)
+const easeOutExpo = (x) => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
+
+// 2. Editorial Smooth (deliberate acceleration + deceleration for camera moves)
+const easeInOutQuart = (x) => (x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2);
+
+// 3. Tactile Overshoot / Spring (playful pop for #46 Memphis, #40 Pop Art, #58 Neo-Brutalism / Acid stamps)
+const easeOutBack = (x, s = 1.70158) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+
+// 4. Hard-Snap Step (instantaneous retro OS pop or stop-motion jump)
+const hardSnap = (x, threshold = 0.01) => (x >= threshold ? 1 : 0);
+
+// 5. Stepped Framerate ("On-Twos" 12fps or "On-Threes" 8fps for analog/paper-cut feel)
+const stepTime = (t, fps = 12) => Math.floor(t * fps) / fps;
+```
+
+| Profile | Best Paired With | Feel |
+|---|---|---|
+| **Mechanical Snap** (`easeOutExpo`) | `#39 Swiss`, `#29 Constructivism`, `#65 Blueprint` | Precision, authority, zero mushiness |
+| **Hard-Snap** (`hardSnap`) | `#49 Retro OS`, `#58 Neo-Brutalism`, `#30 Dadaism` | Raw, abrupt, digital-machine energy |
+| **On-Twos / On-Threes** (`stepTime(t, 12/8)`) | `#38 Saul Bass`, `#44 Risograph`, `#48 Grunge`, `#10 Ukiyo-e` | Handcrafted stop-motion / physical print |
+| **Damped Overshoot** (`easeOutBack`) | `#46 Memphis`, `#40 Pop Art`, `#64 Maximalism` | Playful punch without generic float |
+
+---
+
+## 2. 16 Cinematic & Editorial Transitions (`T01 - T16`, Zero Cross-Dissolve Slop)
+
+| Code | Transition | Code / Mechanic | Duration | Best For |
+|---|---|---|---|---|
+| `T01` | **Solid Shutter Wipe** | Full-stage opaque `div` translating `-100% -> 0% -> 100%` along X or Y with `easeInOutQuart`; swap underlying scene at midpoint `p = 0.5` | `0.30s - 0.40s` | Clean act breaks (`MG03`, `MG04`, `#39 Swiss`, `#65 Blueprint`) |
+| `T02` | **2-Frame Inversion Flash** | Full-stage `#FFFFFF` overlay with `mix-blend-mode: difference` switched ON via `hardSnap` for exactly 2 frames @ 24fps at the cut boundary | `0.08s` (2 frames) | Beat hits, OS clicks (`MG12`, `#58 Neo-Brutalism / Acid`, `#48 Grunge`) |
+| `T03` | **Match-Cut Anchor Morph** | Hold 1 geometric anchor (circle, square, bar) at exact `(x, y)` across the cut; scale, rotate, or recolor it via `lerp` into the next scene's hero | `0.35s - 0.55s` | Continuous narrative handoffs (`MG02`, `MG08`, `MG09`, `#28 Suprematism`, `#33 Bauhaus`) |
+| `T04` | **Split-Curtain Open** | Two half-width solid panels sliding outward (`-100%` left, `+100%` right) or top/bottom from a center seam using `easeOutExpo` | `0.30s - 0.45s` | Theatrical reveals, chapter titles (`MG02`, `#34 Art Deco`, `#59 Kinetic Type`) |
+| `T05` | **Geometric Iris / Diagonal Clip Wipe** | Animate `clip-path: circle(0% -> 150% at 50% 50%)` or diagonal `polygon(...)` sweep revealing the incoming scene layer | `0.25s - 0.40s` | Bold tonal or palette shifts (`MG01`, `#37 Hard-Edge`, `#38 Saul Bass`, `#40 Pop Art`) |
+| `T06` | **Whip-Pan** | Outgoing stage slides `0% -> -100%` X while incoming slides `100% -> 0%` X on the same `easeInOutQuart` curve (optional 1-frame directional smear bar) | `0.22s - 0.30s` | High-energy lists, before/after comparisons (`MG03`, `MG10`, `#27 Futurism`) |
+| `T07` | **Frame-Freeze Impact** | Hold all transforms and stepped animations completely static right after a kinetic slam before cutting or starting the next beat | `0.25s - 0.40s` | Emphasis on punchlines, big metrics, logo lockups (`MG02`, `MG03`, `MG12`) |
+| `T08` | **Type-Through Zoom** | Pin `#camera` `transform-origin` inside a giant display letter counter (`O`, `A`, `0`, `D`) and scale `1.0 -> 28.0` (`easeInOutQuart`) until the counter fills the frame and reveals the incoming scene | `0.40s - 0.60s` | Title-to-body entries, chapter dives (`MG02`, `MG05`, `#59 Kinetic Type`) |
+| `T09` | **J-Cut / L-Cut** | Offset audio and visual cuts: incoming VO or SFX leads the hard visual cut (J-Cut) or outgoing ambience/VO trails past the cut (L-Cut) via `cues.json` / `vo_assemble.py` | `0.20s - 0.50s` audio lead/trail | Editorial explainers, narration flow (`MG06`, `MG08`, `MG10`) |
+| `T10` | **Paper-Tear / Ripped Edge Wipe** | Slide the incoming scene clipped by a pre-baked jagged SVG `<clipPath>` edge plus a `4px` off-white paper deckle highlight strip at `stepTime(t, 12)` | `0.25s - 0.42s` (12fps) | Physical collage and zine cuts (`MG06`, `MG07`, `#44 Risograph`, `#48 Grunge`) |
+| `T11` | **Mask-Slice Venetian Blind** | Partition the incoming layer into `6 - 10` parallel vertical or horizontal strips (`clip-path: inset(...)`) expanding `0% -> 100%` with `0.03s` per-strip stagger | `0.30s - 0.45s` | Architectural grids, Swiss type reveals (`MG04`, `MG05`, `#39 Swiss`) |
+| `T12` | **Liquid / Ink Bleed Matte** | Expand an organic SVG `<mask>` or multi-circle Canvas ink-blot silhouette (deterministic seeded radii) from `0% -> 140%` stage coverage at `12fps` or `24fps` | `0.35s - 0.55s` | Brushwork, print, and cel transitions (`MG07`, `#11 Sumi-e`, `#10 Ukiyo-e`, `#44 Risograph`) |
+| `T13` | **Glitch Horizontal Slice Shift** | Split outgoing/incoming layers into `4 - 8` horizontal bands shifted abruptly (`+-40px` to `+-180px` X via `hardSnap` and deterministic hash) with 1-frame RGB channel offset before locking | `0.12s - 0.25s` | Telemetry resets, digital jolts (`MG11`, `MG12`, `#49 Retro OS`, `#58 Neo-Brutalism`) |
+| `T14` | **Strobe Match-Cut** | Alternate 3 high-contrast silhouettes or visual states on exact 1-frame or 2-frame intervals (3-frame rhythmic swap) centered on a locked anchor point before landing on the new scene | `0.12s - 0.25s` (3-6 frames) | High-tempo hooks, montage escalations (`MG01`, `MG03`, `MG12`, `#30 Dadaism`) |
+| `T15` | **Foreground Pass-By Wipe** | Sweep an oversized opaque foreground silhouette (pillar, card edge, vehicle, bold bar) across `100%` of the stage, cutting the background behind its trailing edge | `0.20s - 0.35s` | Spatial camera-motivated transitions (`MG02`, `MG07`, `MG09`, `#38 Saul Bass`) |
+| `T16` | **Hard Cut on Action / Beat** | Zero-frame instant swap timed precisely to peak motion velocity (mid-swing, mid-pan) or a downbeat / SFX `slam` onset in `cues.json` | `0.00s` (instant) | Tight rhythmic pacing, beat-locked edits (`MG01`, `MG04`, `MG06`, `MG11`) |
+
+### Anti-Monotony Transition Rotation Rule
+
+- **Zero default `opacity` cross-dissolves:** Never fall back to alpha cross-fades between scenes; they flatten rhythm and create muddy mid-transition frames. Reserve alpha fades strictly for intentional final-frame outro fades to black/paper.
+- **No consecutive repeats & 2x cap per 30s:** Never use the same `TNN` transition on 2 consecutive cuts, and never use the same `TNN` transition more than twice in a 30-second video (exception: `T16 Hard Cut on Action / Beat` as the neutral structural cut).
+- **Align cut duration to your `MGNN` school:** Pair snappy `0.00s - 0.25s` cuts (`T02`, `T06`, `T13`, `T14`, `T16`) with high-tempo schools (`MG01`, `MG03`, `MG11`, `MG12`), stepped `12fps` physical wipes (`T10`, `T12`, `T15`) with tactile schools (`MG02`, `MG07`), and deliberate `0.30s - 0.55s` spatial handoffs (`T01`, `T03`, `T08`, `T09`, `T11`) with editorial/explainer schools (`MG04`, `MG05`, `MG06`, `MG08`, `MG09`, `MG10`).
+
+---
+
+## 3. 2D Camera Grammar (Wrap Scene Content in `#camera`)
+
+Apply transforms to a single `#camera` container inside `#stage-wrap` so the whole world moves together:
+
+- **Slow Push-In:** `scale(lerp(1.0, 1.06, p))` over 4-6 seconds to build quiet tension on a hold.
+- **1-Frame Punch-Zoom:** Jump `scale(1.0 -> 1.08)` on a beat hit, then decay back to `1.0` over `0.25s` (`easeOutExpo`).
+- **3-Layer Parallax:** Move background layer `0.25x`, midground `0.6x`, foreground `1.0x` along X/Y during pans (`Ukiyo-e`, `Saul Bass`, `Blueprint`).
+- **Framing Shift (Rack-Pan):** Pan `#camera` cleanly from left column (`translateX(0)`) to right column (`translateX(-480px)`) to reveal an answer without cutting away.
+
+---
+
+## 4. 12 Motion Graphic Choreography Schools (`MG01 - MG12`)
+
+Treat these 12 schools strictly as **raw motion-direction ingredients** (never ready-made house presets). Pick **1 primary school** (or pair 1 primary timing DNA with 1 secondary cut mechanic) and combine it fresh with your chosen visual style (`references/140_art_styles.md`), palette, and typography.
+
+| Code | Choreography School | Pioneers / Reference | Timing & Easing DNA | Signature Camera / Cut Mechanics | Code Primitives (CSS / SVG / Canvas / 3D) | Reference Asset |
+|---|---|---|---|---|---|---|
+| `MG01` | **Visual Music & Abstract Film** | Oskar Fischinger, Norman McLaren, John Whitney | Strict audio-beat geometric synesthesia; BPM-quantized grid (`t * bpm / 60`), zero-latency onset snaps, harmonic sine/phase ratios (`sin(2*PI*f*t + phase)`), frame-accurate percussive flashes | Locked symmetrical stage, radial scale pulses on downbeats, hard rhythmic cuts on bar boundaries, kaleidoscopic phase-lock transitions | SVG/Canvas polar arrays (`Math.cos/sin(theta + n*phase)`), Whitney differential-motion parametric trails, beat-indexed trigger arrays, Three.js `InstancedMesh` harmonic rings | `assets/boards/motion_mg01_mg12.jpg` |
+| `MG02` | **Film Title Sequence Modernism** | Saul Bass, Pablo Ferro, Kyle Cooper | Deliberate theatrical cadence (`Fast-Fast-Hold`), stepped `12fps` paper-cut snaps or taut `easeOutExpo`, sharp beat holds (`0.4s-1.2s`) where typography physically acts out the noun or verb | Metaphorical graphic match-cuts, optical split-screen panels (2-way/3-way staggered entry), acting typography (letters sliding, slicing, tumbling, or revealing through mattes) | SVG `<clipPath>` / `<mask>` sliding mattes, `clip-path: inset(...)` split-screen grids, per-character `<tspan>` / `<span>` transform choreography, 2.5D Z-layered silhouette parallax | `assets/boards/motion_mg01_mg12.jpg` |
+| `MG03` | **Broadcast Design & Channel Ident** | MTV, The Designers Republic, MK12 | High-density 3-10s bumpers, aggressive `0.15s-0.25s` micro-transitions (`easeInOutQuart` / `hardSnap`), rapid-fire cadence resolving into an abrupt `0.3s` lockup freeze | Whip-pans, full-frame color-block shutter wipes, kinetic logo reveals, modular lower-third and corner-bug broadcast overlay systems | Staggered multi-stripe shutter `div` arrays, `clip-path: polygon(...)` diagonal sweeps, ticker/marquee `translateX` strips, SVG `stroke-dasharray` logo assembly, synced timecode HUD overlays | `assets/boards/motion_mg01_mg12.jpg` |
+| `MG04` | **Swiss / Editorial Grid-Reflow** | Ordinary Folk, Buck, Studio Dumbar | Crisp mechanical snap (`easeOutExpo`), zero bounce, tight track-to-track staggers (`0.04s-0.08s`), strict rhythmic alignment to mathematical grid divisions | Animated CSS/mathematical grid tracks expanding and collapsing to snap and reflow typography and imagery; rack-pans across hairline columns; edge-flush cell mask reveals | Interpolated CSS Grid (`grid-template-columns` / `grid-template-rows` fractional `fr` tracks per `t`), `overflow: hidden` cell masks, 1px hairline SVG/CSS dividers animated via `scaleX`/`scaleY`, deterministic FLIP bounding-box `lerp` | `assets/boards/motion_mg01_mg12.jpg` |
+| `MG05` | **Variable-Type & Kinetic Typography** | Dia Studio, Kiel Mutschelknaus | Continuous phase-shifted waves (`sin(t*w - i*offset)`), elastic stretch-and-compress cycles, rhythmic pulse locks; zero icons or decorative filler (type is the entire visual engine) | Edge-to-edge full-bleed typographic walls, slit-scan horizontal/vertical slice offsets, ribbon/cylinder wrapping, hard scale inversions filling 100% of the viewport | CSS `font-variation-settings: "wght" W, "wdth" D` animated per character/line, Canvas `drawImage` slit-scan strip slicing (`sy, sh`), CSS `scaleX`/`skewX` wave transforms, Three.js `CanvasTexture` mapped onto twisting cylinders/ribbons | `assets/boards/motion_mg01_mg12.jpg` |
+| `MG06` | **Documentary & Visual Journalism** | Vox, Johnny Harris, Lemmino | Measured editorial pacing (`easeInOutQuart`), legible reading holds (`1.5s-3.0s`), crisp `0.25s-0.4s` annotation pops synced directly to narration timestamps | Paper highlighter sweeps, archival photo/clip-in pinboards with subtle push-in (`1.0 -> 1.06`), multi-level map pan/zoom with animated route lines, live stepped data growth | `mix-blend-mode: multiply` highlighter `scaleX(0 -> 1)` sweeps, SVG `stroke-dashoffset` map routes and callout leaders, `#camera` matrix pan/zoom to `(x, y, scale)` map coordinates, deterministic stepped bar/line chart interpolation | `assets/boards/motion_mg01_mg12.jpg` |
+| `MG07` | **Cel & Mixed-Media Tactile (12fps)** | Giant Ant, Golden Wolf, Ruff Mercy | Stepped `12fps` ("on-twos") or `8fps` ("on-threes") via `stepTime(t, 12)`, snappy anticipation/overshoot (`easeOutBack`), 1-2 frame smear arcs replacing smooth motion blur | Hand-drawn ink/scribble transition wipes, photo/paper cutout collage layered with 2D frame-by-frame cel strokes, slight stepped camera hand-hold micro-jitter | `stepTime(t, 12)` global clock, 3-frame cyclic SVG `<path>` line-boil swap (`frame % 3`), stretched Canvas/SVG smear-arc polygons on peak velocity frames, torn-paper `clip-path` cutouts + `multiply` ink overlays | `assets/boards/motion_mg01_mg12.jpg` |
+| `MG08` | **Explainer & Visual Metaphor 2D** | Kurzgesagt, TED-Ed | Clean readable anticipation + follow-through (`easeInOutQuart` / damped `easeOutBack`), clear cause-and-effect staging with one hero transformation per beat | Seamless object-to-object vector morphing carrying narrative continuity (e.g., gear -> globe -> eye), concentric zoom-ins into micro/macro worlds, persistent hero anchor across cuts | Interpolated SVG path morphing (matched vertex count `lerp(pA, pB, p)`), shared-anchor coordinate handoff across cuts, nested SVG `<g>` transform hierarchies, flat-vector multi-plane parallax | `assets/boards/motion_mg01_mg12.jpg` |
+| `MG09` | **3D Product & Abstract Satisfying Motion** | ManvsMachine, Tendril, Panoply | Tactile physics-driven loops (pendulum, elastic bounce, magnetic snap, cloth/rigid settling), slow-motion impact ramps (`timeScale` curve), seamless `t=0 == t=T` loop closure | Macro close-up framing with deliberate rack-focus, invisible material/silhouette match-cuts between objects, sculpted raking studio lighting (never aimless 360 orbits) | Three.js/Blender deterministic physics keyframes or spring-damper ODEs, `PerspectiveCamera` focal-length / DOF shifts, physical PBR roughness/clearcoat contrast maps, camera-locked match-cut proxy swaps | `assets/boards/motion_mg01_mg12.jpg` |
+| `MG10` | **UI / Product Choreography** | Apple, Linear, Stripe | Calibrated critically damped spring physics (`stiffness`, `damping`, `mass`), crisp `0.2s-0.35s` micro-interactions, deliberate `0.4s` focus settle before the next click/action | Cursor-driven UI focus zooms (`#camera` tracking pointer to target control), shared-element layout transitions (card -> detail view), staggered list and command-palette cascades | Deterministic damped-spring solver `spring(t, k, c)`, synthetic cursor path (`cubicBezier` + click press scale `0.96`), FLIP shared-element geometry interpolation, CSS 3D perspective tilt (`perspective(1200px) rotateX/Y`) | `assets/boards/motion_mg01_mg12.jpg` |
+| `MG11` | **FUI & Telemetry Motion** | Territory Studio, GMUNK, Ash Thorp | Rapid staggered boot-up cascades (`0.02s-0.05s` per module), `hardSnap` / `easeOutExpo` lock-ons, continuous high-frequency telemetry ticks (`24fps` tabular numeric updates) | Reticle target-lock zooms, multi-pane diagnostic grid initialization, radial scanner sweeps, instant glitch/packet-refresh cuts | Monospace `font-variant-numeric: tabular-nums` live counters, SVG radial arc/gauge `stroke-dashoffset` sweeps, Canvas oscilloscopes/radar rings, 3D wireframe `EdgesGeometry` / `LineSegments` reticles with corner-bracket crosshairs | `assets/boards/motion_mg01_mg12.jpg` |
+| `MG12` | **Anti-Design / Acid & Brutalist Motion** | Brutalist Web, Acid Graphics, Raw Post-Internet | Zero smooth easing (`hardSnap` / `steps(1)` only), deliberate frame-skips, jarring asymmetric rhythm (rapid `0.08s` flashes colliding with dead-still holds) | Instant hard-cuts, 2-frame `#FFFFFF` `mix-blend-mode: difference` inversions, edge-colliding monumental typography, raw OS window/dialog pop-stacks with zero transition | `hardSnap(p)` binary state switches, full-stage `mix-blend-mode: difference` 2-frame flash overlay, unclipped oversized `vw/vh` type slamming viewport edges, raw Canvas pixel-stretch / Bayer dither / hard-threshold passes | `assets/boards/motion_mg01_mg12.jpg` |

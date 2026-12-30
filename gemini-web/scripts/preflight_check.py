@@ -1,0 +1,628 @@
+#!/usr/bin/env python3
+"""
+Anti-Slop Motion Preflight Checker (Python 3 stdlib only).
+
+Validates a deterministic motion HTML scene (and optional cues.json) before
+spending CPU time rendering frames in headless Chrome.
+
+Usage:
+  python3 scripts/preflight_check.py <motion.html> [--cues cues.json] [--duration 60]
+"""
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import argparse
+import json
+import os
+import re
+from pathlib import Path
+
+_CSS_LEN_RE = re.compile(
+    r"^([+-]?(?:\d+\.?\d*|\.\d+))(?:px|em|rem|vh|vw|vmin|vmax|pt|pc|cm|mm|in|ch|ex)?$",
+    re.IGNORECASE,
+)
+
+
+def strip_html_comments(text: str) -> str:
+    """Replace HTML comments with same-line-count spaces to preserve line numbers."""
+    def _repl(m: re.Match) -> str:
+        return re.sub(r"[^\n]", " ", m.group(0))
+    return re.sub(r"<!--.*?-->", _repl, text, flags=re.DOTALL)
+
+
+def strip_css_comments(text: str) -> str:
+    def _repl(m: re.Match) -> str:
+        return re.sub(r"[^\n]", " ", m.group(0))
+    return re.sub(r"/\*.*?\*/", _repl, text, flags=re.DOTALL)
+
+
+def strip_js_comments(text: str) -> str:
+    """Strip /* ... */ and // ... comments while preserving newlines and preflight-allow markers."""
+    out = []
+    i = 0
+    n = len(text)
+    in_str = None
+    while i < n:
+        ch = text[i]
+        if in_str:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(text[i + 1])
+                i += 2
+                continue
+            if ch == in_str:
+                in_str = None
+            i += 1
+            continue
+        if ch in ("'", '"', "`"):
+            in_str = ch
+            out.append(ch)
+            i += 1
+            continue
+        if ch == "/" and i + 1 < n and text[i + 1] == "/":
+            end = text.find("\n", i)
+            if end == -1:
+                end = n
+            out.append(" " * (end - i))
+            i = end
+            continue
+        if ch == "/" and i + 1 < n and text[i + 1] == "*":
+            end = text.find("*/", i + 2)
+            if end == -1:
+                end = n
+            else:
+                end += 2
+            chunk = text[i:end]
+            out.append(re.sub(r"[^\n]", " ", chunk))
+            i = end
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def line_number_at(text: str, offset: int) -> int:
+    return text.count("\n", 0, offset) + 1
+
+
+def line_text_at(lines: list[str], lineno: int) -> str:
+    if 1 <= lineno <= len(lines):
+        return lines[lineno - 1]
+    return ""
+
+
+def _split_top_level_commas(value: str) -> list[str]:
+    parts: list[str] = []
+    cur: list[str] = []
+    depth = 0
+    for ch in value:
+        if ch == "(":
+            depth += 1
+            cur.append(ch)
+        elif ch == ")":
+            depth = max(0, depth - 1)
+            cur.append(ch)
+        elif ch == "," and depth == 0:
+            parts.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    if cur:
+        parts.append("".join(cur))
+    return parts
+
+
+def _strip_parens(text: str) -> str:
+    out: list[str] = []
+    depth = 0
+    for ch in text:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(0, depth - 1)
+        elif depth == 0:
+            out.append(ch)
+    return "".join(out)
+
+
+def find_blurred_box_shadows(css_text: str) -> list[tuple[int, str, bool, str]]:
+    """
+    Find box-shadow declarations whose blur-radius > 0.
+    Allows `none` and hard zero-blur shadows like `10px 10px 0 #000` or `0 12px 0 rgba(...)`.
+    Returns list of (char_offset, raw_layer, is_zero_offset_glow, blur_token).
+    """
+    findings: list[tuple[int, str, bool, str]] = []
+    for m in re.finditer(r"(?<![a-zA-Z0-9_-])box-shadow\s*:\s*([^;}{]+)", css_text, flags=re.IGNORECASE):
+        val = m.group(1).strip()
+        val_clean = re.sub(r"\s*!important\s*$", "", val, flags=re.IGNORECASE).strip()
+        if not val_clean or val_clean.lower() in ("none", "inherit", "initial", "unset", "revert"):
+            continue
+        for layer in _split_top_level_commas(val_clean):
+            layer_s = layer.strip()
+            if not layer_s:
+                continue
+            # Remove functional color args like rgba(0, 0, 0, 0.25) so numbers inside are ignored
+            no_fn = _strip_parens(re.sub(r"[a-zA-Z_-]+\s*\(", "(", layer_s))
+            lengths: list[tuple[float, str]] = []
+            for tok in no_fn.split():
+                lm = _CSS_LEN_RE.match(tok)
+                if lm:
+                    lengths.append((float(lm.group(1)), tok))
+            if len(lengths) >= 3:
+                ox, _ = lengths[0]
+                oy, _ = lengths[1]
+                blur_val, blur_tok = lengths[2]
+                if blur_val > 0.0:
+                    is_glow = (ox == 0.0 and oy == 0.0)
+                    findings.append((m.start(), layer_s, is_glow, blur_tok))
+                    break
+    return findings
+
+
+def check_html(html_path: Path) -> tuple[list[dict], list[dict]]:
+    errors: list[dict] = []
+    warnings: list[dict] = []
+
+    raw = html_path.read_text(encoding="utf-8", errors="replace")
+    raw_lines = raw.splitlines()
+    clean_html = strip_html_comments(raw)
+    html_dir = html_path.resolve().parent
+
+    def add_err(lineno: int, code: str, msg: str, hint: str):
+        errors.append({"file": str(html_path), "line": lineno, "code": code, "msg": msg, "hint": hint})
+
+    def add_warn(lineno: int, code: str, msg: str, hint: str):
+        warnings.append({"file": str(html_path), "line": lineno, "code": code, "msg": msg, "hint": hint})
+
+    # --- 1. Extract <script> blocks and check Determinism ---
+    script_blocks = list(re.finditer(r"<script\b[^>]*>(.*?)</script>", clean_html, flags=re.DOTALL | re.IGNORECASE))
+    has_render_at = False
+
+    nondet_js_patterns = [
+        (
+            r"\bMath\.random\s*\(",
+            "NONDET_MATH_RANDOM",
+            "Non-deterministic Math.random() inside <script>",
+            "Replace with a seeded deterministic hash/PRNG based on frame or time t (e.g. hash(seed)).",
+        ),
+        (
+            r"\bDate\.now\s*\(",
+            "NONDET_DATE_NOW",
+            "Non-deterministic Date.now() inside <script>",
+            "Drive all motion strictly from the t parameter passed to window.renderAt(t).",
+        ),
+        (
+            r"\bperformance\.now\s*\(",
+            "NONDET_PERF_NOW",
+            "Non-deterministic performance.now() inside <script>",
+            "Drive all motion strictly from the t parameter passed to window.renderAt(t).",
+        ),
+        (
+            r"\brequestAnimationFrame\s*\(",
+            "NONDET_RAF",
+            "Non-deterministic requestAnimationFrame() inside <script>",
+            "Remove rAF animation loops; headless Chrome seeks frames via window.renderAt(t). "
+            "(For click-only browser preview controls, mark the line with `// preflight-allow`.)",
+        ),
+    ]
+
+    for m in script_blocks:
+        body_start = m.start(1)
+        body_raw = m.group(1)
+        body_clean = strip_js_comments(body_raw)
+
+        if re.search(r"\bwindow\.renderAt\s*=", body_clean) or (
+            re.search(r"\bfunction\s+renderAt\s*\(", body_clean) and "window.renderAt" in body_clean
+        ):
+            has_render_at = True
+
+        for pat, code, msg, hint in nondet_js_patterns:
+            for hit in re.finditer(pat, body_clean):
+                lineno = line_number_at(raw, body_start + hit.start())
+                orig_line = line_text_at(raw_lines, lineno)
+                if "preflight-allow" in orig_line:
+                    continue
+                add_err(lineno, code, msg, hint)
+
+    if not has_render_at:
+        add_err(
+            1,
+            "MISSING_RENDER_AT",
+            "Missing window.renderAt(t) entrypoint in <script>",
+            "Expose `window.renderAt = function(t) { ... };` so render.mjs can seek every frame deterministically.",
+        )
+
+    # --- 2. Extract <style> blocks and check CSS Determinism & Anti-Slop ---
+    style_blocks = list(re.finditer(r"<style\b[^>]*>(.*?)</style>", clean_html, flags=re.DOTALL | re.IGNORECASE))
+    has_font_face = False
+
+    for m in style_blocks:
+        body_start = m.start(1)
+        body_clean = strip_css_comments(m.group(1))
+
+        if re.search(r"@font-face\b", body_clean, flags=re.IGNORECASE):
+            has_font_face = True
+
+        # CSS transition: (ignore transition: none)
+        for hit in re.finditer(r"(?<![a-zA-Z0-9_-])transition\s*:\s*([^;}\n]+)", body_clean, flags=re.IGNORECASE):
+            val = hit.group(1).strip().lower()
+            if val in ("none", "none !important"):
+                continue
+            lineno = line_number_at(raw, body_start + hit.start())
+            if "preflight-allow" in line_text_at(raw_lines, lineno):
+                continue
+            add_err(
+                lineno,
+                "NONDET_CSS_TRANSITION",
+                f"CSS `transition: {hit.group(1).strip()}` is non-deterministic under frame-seeking",
+                "Remove CSS transitions and compute all property interpolation inside window.renderAt(t).",
+            )
+
+        # CSS @keyframes
+        for hit in re.finditer(r"@(?:-webkit-)?keyframes\b", body_clean, flags=re.IGNORECASE):
+            lineno = line_number_at(raw, body_start + hit.start())
+            if "preflight-allow" in line_text_at(raw_lines, lineno):
+                continue
+            add_err(
+                lineno,
+                "NONDET_CSS_KEYFRAMES",
+                "CSS `@keyframes` is non-deterministic under frame-seeking",
+                "Replace CSS @keyframes with deterministic time-based math inside window.renderAt(t).",
+            )
+
+        # Blurred box-shadow check (both 0 0 <blur> neon glow AND offset <x> <y> <blur> soft shadow)
+        for offset, layer_s, is_glow, blur_tok in find_blurred_box_shadows(body_clean):
+            lineno = line_number_at(raw, body_start + offset)
+            if "preflight-allow" in line_text_at(raw_lines, lineno):
+                continue
+            if is_glow:
+                add_warn(
+                    lineno,
+                    "SLOP_NEON_GLOW",
+                    f"Soft neon box-shadow blur (`{layer_s}`) detected",
+                    "Use hard zero-blur offset shadows (e.g. `10px 10px 0 #0A0A0A`) or flat high-contrast edges instead of soft glow.",
+                )
+            else:
+                add_warn(
+                    lineno,
+                    "SLOP_SOFT_SHADOW",
+                    f"Blurred box-shadow (`{layer_s}`, blur={blur_tok}) detected",
+                    "Use hard zero-blur offset shadows (e.g. `4px 4px 0 #0A0A0A`) or `box-shadow: none` instead of blurred drop shadows.",
+                )
+
+    # --- 3. Performance & Anti-Slop across full HTML ---
+    # <feTurbulence (CPU freeze trap)
+    for hit in re.finditer(r"<feTurbulence\b", clean_html, flags=re.IGNORECASE):
+        lineno = line_number_at(raw, hit.start())
+        add_err(
+            lineno,
+            "PERF_FE_TURBULENCE",
+            "SVG `<feTurbulence>` detected (CPU freeze trap in headless Chrome)",
+            "Pre-bake a small 256x256 tiled noise canvas once at startup (makeNoiseDataURL) instead of SVG feTurbulence.",
+        )
+
+    # backdrop-filter: blur(...) anywhere (style block or inline style)
+    for hit in re.finditer(r"(?:-webkit-)?backdrop-filter\s*:\s*[^;\"'}]*blur\s*\(", clean_html, flags=re.IGNORECASE):
+        lineno = line_number_at(raw, hit.start())
+        add_err(
+            lineno,
+            "SLOP_BACKDROP_BLUR",
+            "Glassmorphism `backdrop-filter: blur(...)` detected",
+            "Remove backdrop-filter blur; use opaque editorial paper, solid borders, or high-contrast ink blocks.",
+        )
+
+    # Default AI dark-slate background (#0F172A, #1E293B)
+    for hit in re.finditer(r"#(?:0f172a|1e293b)\b", clean_html, flags=re.IGNORECASE):
+        lineno = line_number_at(raw, hit.start())
+        if "preflight-allow" in line_text_at(raw_lines, lineno):
+            continue
+        add_err(
+            lineno,
+            "SLOP_DEFAULT_BG",
+            f"Default AI dark-slate color `{hit.group(0).upper()}` detected",
+            "Pick an intentional palette from references/color_palettes.md (e.g. #F3EFE6 archival paper or #0A0A0B obsidian ink).",
+        )
+
+    # Literal em dash (U+2014) in HTML/JS content
+    for hit in re.finditer("\u2014", clean_html):
+        lineno = line_number_at(raw, hit.start())
+        if "preflight-allow" in line_text_at(raw_lines, lineno):
+            continue
+        add_err(
+            lineno,
+            "SLOP_EM_DASH",
+            "Em dash (U+2014) detected in scene file",
+            "Replace em dashes with periods, colons, line breaks, or slashes (`//`).",
+        )
+
+    # Forbidden AI copywriting buzzwords in visible markup/strings
+    buzz_pat = re.compile(
+        r"\b(?:revolutionary|game[- ]chang(?:er|ing)|next[- ]generation|cutting[- ]edge|unlock the power|seamless(?:ly)?)\b"
+        r"|di era digital yang berkembang pesat",
+        flags=re.IGNORECASE,
+    )
+    visible_only = re.sub(r"<style\b[^>]*>.*?</style>", "", clean_html, flags=re.DOTALL | re.IGNORECASE)
+    for hit in buzz_pat.finditer(visible_only):
+        lineno = line_number_at(raw, raw.find(hit.group(0)))
+        if lineno > 0 and "preflight-allow" in line_text_at(raw_lines, lineno):
+            continue
+        add_err(
+            max(1, lineno),
+            "SLOP_BUZZWORD",
+            f"Forbidden AI buzzword `{hit.group(0)}` detected",
+            "Replace with concrete, verb-first copy (see references/video_copywriting.md).",
+        )
+
+    # Consecutive duplicate data-layout="LNN" / data-transition="TNN"
+    prev_layout = None
+    for hit in re.finditer(r'data-layout\s*=\s*["\']\s*(L\d{2})\s*["\']', clean_html, flags=re.IGNORECASE):
+        cur = hit.group(1).upper()
+        lineno = line_number_at(raw, hit.start())
+        if prev_layout == cur and "preflight-allow" not in line_text_at(raw_lines, lineno):
+            add_err(
+                lineno,
+                "LAYOUT_REPEAT",
+                f"Consecutive duplicate `data-layout=\"{cur}\"` detected",
+                "Alternate layout blueprints from references/framing_and_formats.md (No-Repeat Law).",
+            )
+        prev_layout = cur
+
+    prev_trans = None
+    for hit in re.finditer(r'data-transition\s*=\s*["\']\s*(T\d{2})\s*["\']', clean_html, flags=re.IGNORECASE):
+        cur = hit.group(1).upper()
+        lineno = line_number_at(raw, hit.start())
+        if prev_trans == cur and cur != "T16" and "preflight-allow" not in line_text_at(raw_lines, lineno):
+            add_err(
+                lineno,
+                "TRANSITION_REPEAT",
+                f"Consecutive duplicate `data-transition=\"{cur}\"` detected",
+                "Rotate transitions from references/motion_and_transitions.md (Anti-Monotony Rotation Rule).",
+            )
+        prev_trans = cur
+
+    # Inline style blurred box-shadow check
+    for m in re.finditer(r'style\s*=\s*(["\'])(.*?)\1', clean_html, flags=re.DOTALL | re.IGNORECASE):
+        for offset, layer_s, is_glow, blur_tok in find_blurred_box_shadows(m.group(2)):
+            lineno = line_number_at(raw, m.start(2) + offset)
+            if "preflight-allow" in line_text_at(raw_lines, lineno):
+                continue
+            if is_glow:
+                add_warn(
+                    lineno,
+                    "SLOP_NEON_GLOW",
+                    f"Inline soft neon box-shadow blur (`{layer_s}`) detected",
+                    "Use hard zero-blur offset shadows (`Xpx Ypx 0 #color`) instead of soft neon blur.",
+                )
+            else:
+                add_warn(
+                    lineno,
+                    "SLOP_SOFT_SHADOW",
+                    f"Inline blurred box-shadow (`{layer_s}`, blur={blur_tok}) detected",
+                    "Use hard zero-blur offset shadows (`Xpx Ypx 0 #color`) or `none` instead of blurred drop shadows.",
+                )
+
+    # Recognize local <link ... href="...fonts.css"> or local CSS with @font-face as valid local font fallback
+    has_local_font_fallback = has_font_face
+    if not has_local_font_fallback:
+        for link_m in re.finditer(r"<link\b[^>]*>", clean_html, flags=re.IGNORECASE):
+            tag = link_m.group(0)
+            href_m = re.search(r"""href\s*=\s*(?:["']([^"']+)["']|([^\s>]+))""", tag, flags=re.IGNORECASE)
+            if not href_m:
+                continue
+            href = (href_m.group(1) or href_m.group(2) or "").strip()
+            if re.match(r"^(?:https?:)?//", href, flags=re.IGNORECASE):
+                continue
+            href_clean = href.split("?", 1)[0].split("#", 1)[0]
+            if href_clean.lower().endswith("fonts.css"):
+                has_local_font_fallback = True
+                break
+            if href_clean.lower().endswith(".css"):
+                css_path = (html_dir / href_clean).resolve()
+                if css_path.exists():
+                    css_txt = css_path.read_text(encoding="utf-8", errors="replace")
+                    if re.search(r"@font-face\b", css_txt, flags=re.IGNORECASE):
+                        has_local_font_fallback = True
+                        break
+
+    # External external-webfonts-host without local @font-face / fonts.css fallback
+    for hit in re.finditer(r"fonts\.googleapis\.com", clean_html, flags=re.IGNORECASE):
+        if not has_local_font_fallback:
+            lineno = line_number_at(raw, hit.start())
+            add_warn(
+                lineno,
+                "FONT_EXTERNAL_NO_FALLBACK",
+                "External `external-webfonts-host` referenced without local `@font-face` or `fonts.css` fallback",
+                "Link local `assets/fonts/fonts.css` or embed `@font-face` so offline/headless renders never fall back to system Arial.",
+            )
+
+    # --- 4. Relative assets/... and ../assets/... path existence check ---
+    seen_assets = set()
+    for hit in re.finditer(r"""(?:['"(]|=\s*)((?:\.\./|\./)*assets/[A-Za-z0-9._/\-]+)""", clean_html):
+        rel_asset = hit.group(1)
+        if rel_asset in seen_assets:
+            continue
+        seen_assets.add(rel_asset)
+        full_asset = (html_dir / rel_asset).resolve()
+        if not full_asset.exists():
+            lineno = line_number_at(raw, hit.start(1))
+            add_err(
+                lineno,
+                "MISSING_ASSET",
+                f"Referenced asset not found: `{rel_asset}` (looked at {full_asset})",
+                "Ensure the asset file exists relative to the HTML file or fix the path.",
+            )
+
+    return errors, warnings
+
+
+def check_cues(cues_path: Path, cli_duration: float | None) -> tuple[list[dict], list[dict]]:
+    errors: list[dict] = []
+    warnings: list[dict] = []
+
+    def add_err(code: str, msg: str, hint: str):
+        errors.append({"file": str(cues_path), "line": 0, "code": code, "msg": msg, "hint": hint})
+
+    def add_warn(code: str, msg: str, hint: str):
+        warnings.append({"file": str(cues_path), "line": 0, "code": code, "msg": msg, "hint": hint})
+
+    if not cues_path.exists():
+        add_err("CUES_NOT_FOUND", f"Cues file not found: {cues_path}", "Check the --cues path.")
+        return errors, warnings
+
+    try:
+        data = json.loads(cues_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        add_err("CUES_INVALID_JSON", f"Invalid JSON in cues file: {exc}", "Fix JSON syntax errors in cues.json.")
+        return errors, warnings
+
+    has_known_duration = cli_duration is not None
+    is_grooved_audio = False
+
+    if isinstance(data, list):
+        cues = data
+        duration = cli_duration if cli_duration is not None else 60.0
+    elif isinstance(data, dict):
+        cues = data.get("cues") or data.get("hits") or data.get("events") or []
+        file_dur = data.get("duration")
+        if cli_duration is not None:
+            duration = cli_duration
+        elif isinstance(file_dur, (int, float)) and file_dur > 0:
+            duration = float(file_dur)
+            has_known_duration = True
+        else:
+            duration = 60.0
+        if "groove" in data:
+            groove_val = str(data["groove"]).strip().lower()
+        elif "hits" in data and "cues" not in data:
+            groove_val = "editorial"
+        else:
+            groove_val = "none"
+        is_grooved_audio = groove_val != "none"
+    else:
+        add_err("CUES_BAD_SCHEMA", "Cues JSON must be an object or array", "Use {\"duration\": 30, \"hits\": [...]} or a list of cue objects.")
+        return errors, warnings
+
+    if not isinstance(cues, list):
+        add_err("CUES_BAD_LIST", "Cues/hits field must be a JSON array", "Provide a list of objects with numeric `t` timestamps.")
+        return errors, warnings
+
+    max_gap = 6.5 if is_grooved_audio else 3.5
+
+    timestamps: list[tuple[int, float, dict]] = []
+    prev_t: float | None = None
+
+    for idx, item in enumerate(cues):
+        if not isinstance(item, dict):
+            add_err("CUES_BAD_ITEM", f"Cue #{idx} is not a JSON object", "Each cue must be an object with a numeric `t` (or `start`) field.")
+            continue
+        t_val = item.get("t", item.get("time", item.get("start")))
+        if not isinstance(t_val, (int, float)):
+            add_err("CUES_MISSING_TIME", f"Cue #{idx} missing numeric timestamp (`t`/`start`)", "Add a numeric `t` in seconds.")
+            continue
+        t = float(t_val)
+        if t < 0 or t > duration:
+            add_err(
+                "CUES_OUT_OF_RANGE",
+                f"Cue #{idx} timestamp t={t:.2f}s is outside [0, {duration:.2f}s]",
+                f"Clamp cue timestamps within [0, {duration:.2f}] or pass matching --duration.",
+            )
+        if prev_t is not None and t < prev_t:
+            add_err(
+                "CUES_NON_MONOTONIC",
+                f"Cue #{idx} timestamp t={t:.2f}s is earlier than previous cue t={prev_t:.2f}s",
+                "Sort cues in ascending chronological order.",
+            )
+        if prev_t is not None:
+            gap = t - prev_t
+            if gap > max_gap:
+                add_warn(
+                    "CUES_LONG_GAP",
+                    f"Gap of {gap:.2f}s between cue #{idx - 1} ({prev_t:.2f}s) and cue #{idx} ({t:.2f}s) exceeds {max_gap:.1f}s",
+                    f"Add a visual beat, camera cut, or audio hit to keep pacing tight (<={max_gap:.1f}s between cues).",
+                )
+        prev_t = t
+        timestamps.append((idx, t, item))
+
+    # Trailing dead-zone check (duration - last_t) when duration is known
+    if timestamps and has_known_duration:
+        last_idx, last_t, _ = timestamps[-1]
+        trailing_gap = duration - last_t
+        if trailing_gap > max_gap:
+            add_warn(
+                "CUES_TRAILING_DEAD_ZONE",
+                f"Trailing dead zone of {trailing_gap:.2f}s after last cue #{last_idx} ({last_t:.2f}s to {duration:.2f}s) exceeds {max_gap:.1f}s",
+                f"Add a closing audio hit/visual beat or tighten duration so the ending does not sit idle for >{max_gap:.1f}s.",
+            )
+
+    # Visible text cues words/sec check (> 3.5 words/sec)
+    for pos, (idx, t, item) in enumerate(timestamps):
+        text = item.get("text") or item.get("caption")
+        if not isinstance(text, str) or not text.strip():
+            continue
+        words = len(re.findall(r"\S+", text.strip()))
+        if "dur" in item and isinstance(item["dur"], (int, float)):
+            seg_dur = float(item["dur"])
+        elif "end" in item and isinstance(item["end"], (int, float)):
+            seg_dur = float(item["end"]) - t
+        elif pos + 1 < len(timestamps):
+            seg_dur = timestamps[pos + 1][1] - t
+        else:
+            seg_dur = duration - t
+
+        if seg_dur > 0:
+            wps = words / seg_dur
+            if wps > 3.5:
+                add_warn(
+                    "CUES_TEXT_TOO_FAST",
+                    f"Cue #{idx} at t={t:.2f}s has {words} words in {seg_dur:.2f}s ({wps:.2f} words/sec > 3.5)",
+                    "Trim on-screen copy or extend cue duration so viewers can read comfortably (<= 3.5 words/sec).",
+                )
+
+    return errors, warnings
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Preflight determinism, performance, anti-slop, and cues checker for motion HTML."
+    )
+    parser.add_argument("html", help="Path to motion scene HTML file")
+    parser.add_argument("--cues", help="Optional path to cues.json file")
+    parser.add_argument("--duration", type=float, default=None, help="Scene duration in seconds (default: cues.json duration or 60)")
+    parser.add_argument("--strict", action="store_true", help="Treat warnings as errors (exit 1 if any warning exists)")
+    args = parser.parse_args()
+
+    html_path = Path(args.html)
+    if not html_path.exists():
+        print(f"[ERROR] HTML file not found: {html_path}", file=sys.stderr)
+        return 1
+
+    errors, warnings = check_html(html_path)
+
+    if args.cues:
+        c_err, c_warn = check_cues(Path(args.cues), args.duration)
+        errors.extend(c_err)
+        warnings.extend(c_warn)
+
+    for w in warnings:
+        loc = f"{w['file']}:{w['line']}" if w["line"] else w["file"]
+        print(f"[WARN]  {loc} ({w['code']}): {w['msg']}")
+        print(f"        Fix: {w['hint']}")
+
+    for e in errors:
+        loc = f"{e['file']}:{e['line']}" if e["line"] else e["file"]
+        print(f"[ERROR] {loc} ({e['code']}): {e['msg']}")
+        print(f"        Fix: {e['hint']}")
+
+    if errors or (args.strict and warnings):
+        mode = "STRICT " if (args.strict and not errors) else ""
+        print(f"\nPREFLIGHT {mode}FAIL: {len(errors)} error(s), {len(warnings)} warning(s)")
+        return 1
+
+    print(f"\nPREFLIGHT PASS: 0 errors, {len(warnings)} warning(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

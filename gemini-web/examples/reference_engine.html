@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>Anti-Slop Motion Showcase (60s, 3 Recipes)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #080808;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', 'AntiSlop Sans', 'Inter Display', 'Nimbus Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage-wrap {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #F4EFE6;
+    transform-origin: center center;
+  }
+
+  .act {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: none;
+  }
+
+  /* =========================================================
+     RECIPE A: SWISS + PAPER-CUT (00s - 20s)
+     ========================================================= */
+  #act1 {
+    background: #F4EFE6;
+    color: #111111;
+  }
+  .swiss-grid-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .swiss-vline {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 1080px;
+    background: rgba(17, 17, 17, 0.14);
+    transform-origin: top center;
+  }
+  .swiss-hline {
+    position: absolute;
+    left: 0;
+    height: 2px;
+    width: 1920px;
+    background: rgba(17, 17, 17, 0.14);
+    transform-origin: left center;
+  }
+  .recipe-badge-swiss {
+    position: absolute;
+    top: 48px;
+    left: 64px;
+    font-family: 'Space Mono', 'AntiSlop Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #F4EFE6;
+    background: #111111;
+    padding: 10px 20px;
+    z-index: 30;
+  }
+  .recipe-badge-swiss span { color: #D92B20; }
+
+  .mask-box {
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: top;
+  }
+  .mask-inner {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  /* Constructivist scene 1A */
+  #s1a, #s1b, #s1c, #s1d {
+    position: absolute;
+    inset: 0;
+  }
+  .const-bar-red {
+    position: absolute;
+    width: 2600px;
+    height: 190px;
+    background: #D92B20;
+    transform-origin: center center;
+  }
+  .const-bar-black {
+    position: absolute;
+    width: 2600px;
+    height: 115px;
+    background: #111111;
+    transform-origin: center center;
+  }
+
+  /* Paper grain overlay (stepped 12fps) */
+  .grain-overlay {
+    position: absolute;
+    inset: -40px;
+    width: 2000px;
+    height: 1160px;
+    pointer-events: none;
+    z-index: 80;
+    opacity: 0.13;
+    mix-blend-mode: multiply;
+  }
+
+  /* Shutter transition */
+  #shutter {
+    position: absolute;
+    inset: 0;
+    background: #0A0A0A;
+    z-index: 95;
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     RECIPE B: NEO-BRUTALISM + 1-BIT OS (20s - 40s)
+     ========================================================= */
+  #act2 {
+    background: #F2F2EE;
+    color: #0A0A0A;
+    font-family: 'Space Grotesk', 'AntiSlop Sans', sans-serif;
+  }
+  .dither-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(#0A0A0A 1.2px, transparent 1.2px),
+      radial-gradient(#0A0A0A 1.2px, #F2F2EE 1.2px);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+    opacity: 0.16;
+  }
+  .acid-border {
+    border: 4px solid #0A0A0A;
+    box-shadow: 10px 10px 0 #0A0A0A;
+    background: #F2F2EE;
+  }
+  .os-win {
+    position: absolute;
+    border: 4px solid #0A0A0A;
+    box-shadow: 10px 10px 0 #0A0A0A;
+    background: #FFFFFF;
+    overflow: hidden;
+  }
+  .os-titlebar {
+    height: 44px;
+    background: #FFFFFF;
+    border-bottom: 4px solid #0A0A0A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    position: relative;
+  }
+  .os-stripes {
+    flex: 1;
+    height: 22px;
+    margin: 0 14px;
+    background: repeating-linear-gradient(
+      to bottom,
+      #0A0A0A 0px, #0A0A0A 2px,
+      transparent 2px, transparent 6px
+    );
+  }
+  .os-close {
+    width: 22px;
+    height: 22px;
+    border: 3px solid #0A0A0A;
+    background: #FFFFFF;
+  }
+  .os-title-label {
+    font-family: 'Space Mono', 'AntiSlop Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    background: #FFFFFF;
+    padding: 0 10px;
+    letter-spacing: 0.06em;
+  }
+  .os-body {
+    padding: 24px 28px;
+    font-family: 'Space Mono', 'AntiSlop Mono', monospace;
+  }
+  .acid-btn {
+    display: inline-block;
+    background: #C8FF00;
+    color: #0A0A0A;
+    border: 4px solid #0A0A0A;
+    box-shadow: 8px 8px 0 #0A0A0A;
+    padding: 16px 34px;
+    font-family: 'Space Mono', 'AntiSlop Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .acid-btn.pressed {
+    transform: translate(8px, 8px);
+    box-shadow: 0px 0px 0 #0A0A0A;
+    background: #0A0A0A;
+    color: #C8FF00;
+  }
+  .acid-tag {
+    display: inline-block;
+    background: #0A0A0A;
+    color: #C8FF00;
+    font-family: 'Space Mono', 'AntiSlop Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    padding: 8px 18px;
+    letter-spacing: 0.1em;
+  }
+  #invert-flash {
+    position: absolute;
+    inset: 0;
+    background: #FFFFFF;
+    mix-blend-mode: difference;
+    z-index: 98;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     RECIPE C: GRUNGE + KINETIC TYPE (40s - 60s)
+     ========================================================= */
+  #act3 {
+    background: #ECEAE4;
+    color: #080808;
+  }
+  .torn-strip {
+    position: absolute;
+    background: #F6F4EE;
+    color: #080808;
+    padding: 18px 46px;
+    box-shadow: 0 12px 0 rgba(0, 0, 0, 0.85);
+    clip-path: polygon(
+      1% 4%, 14% 0%, 28% 3%, 44% 1%, 63% 4%, 79% 0%, 96% 3%, 100% 12%,
+      99% 38%, 100% 66%, 98% 95%, 86% 99%, 67% 96%, 49% 100%, 31% 96%,
+      12% 99%, 1% 94%, 0% 64%, 2% 33%
+    );
+  }
+  .tape-strip {
+    position: absolute;
+    width: 170px;
+    height: 46px;
+    background: rgba(217, 206, 178, 0.82);
+    border-left: 2px dashed rgba(0,0,0,0.22);
+    border-right: 2px dashed rgba(0,0,0,0.22);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.25);
+  }
+  .kinetic-giant {
+    font-family: 'Space Grotesk', 'AntiSlop Sans', 'Arial Black', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.88;
+    text-transform: uppercase;
+  }
+
+  /* Interactive preview bar (hidden during headless ?render=1) */
+  #preview-ui {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 15, 15, 0.92);
+    color: #fff;
+    padding: 10px 18px;
+    border: 2px solid #C8FF00;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Space Mono', 'AntiSlop Mono', monospace;
+    font-size: 13px;
+    z-index: 9999;
+  }
+  #preview-ui button {
+    background: #C8FF00;
+    color: #000;
+    border: none;
+    padding: 6px 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  #preview-ui input[type="range"] { width: 340px; accent-color: #C8FF00; }
+</style>
+</head>
+<body>
+
+<div id="stage-wrap">
+  <!-- GLOBAL SVG DEFS -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <pattern id="halftoneDots" width="10" height="10" patternUnits="userSpaceOnUse">
+        <circle cx="5" cy="5" r="2.2" fill="#0A0A0A" />
+      </pattern>
+      <pattern id="dither1bit" width="6" height="6" patternUnits="userSpaceOnUse">
+        <rect width="3" height="3" fill="#0A0A0A" />
+        <rect x="3" y="3" width="3" height="3" fill="#0A0A0A" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- =========================================================
+       ACT 1: RECIPE A // SWISS + PAPER-CUT (00.0s - 20.0s)
+       ========================================================= -->
+  <div id="act1" class="act">
+    <div class="recipe-badge-swiss" id="a1-badge">RECIPE A <span>//</span> SWISS + PAPER-CUT</div>
+    <div id="a1-time" style="position:absolute;top:56px;right:64px;font-family:'Space Mono','AntiSlop Mono',monospace;font-size:20px;font-weight:700;letter-spacing:0.12em;z-index:30;color:#111;">00:00 / SWISS + BAUHAUS + SAUL BASS</div>
+
+    <!-- Scene 1A: Constructivist Slam (0 - 4.5s) -->
+    <div id="s1a">
+      <!-- Stepped Constructivist gear & rings SVG -->
+      <svg id="s1a-geo" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px;">
+        <circle id="s1a-ring1" cx="560" cy="540" r="310" fill="none" stroke="#111111" stroke-width="58" stroke-dasharray="1500 500" />
+        <circle id="s1a-ring2" cx="560" cy="540" r="205" fill="none" stroke="#D92B20" stroke-width="18" />
+        <circle cx="560" cy="540" r="95" fill="#111111" />
+        <!-- Gear teeth group -->
+        <g id="s1a-gear" transform="translate(1390, 740)">
+          <circle r="135" fill="none" stroke="#111111" stroke-width="26" stroke-dasharray="36 22" />
+          <circle r="85" fill="none" stroke="#D92B20" stroke-width="12" />
+          <circle r="30" fill="#111111" />
+        </g>
+      </svg>
+
+      <div id="s1a-bar1" class="const-bar-red" style="top:420px;left:-340px;"></div>
+      <div id="s1a-bar2" class="const-bar-black" style="top:540px;left:-340px;"></div>
+
+      <div style="position:absolute;left:130px;top:255px;z-index:15;">
+        <div class="mask-box" style="display:block;">
+          <div id="s1a-t1" class="mask-inner" style="font-size:158px;font-weight:900;letter-spacing:-0.04em;line-height:0.92;color:#111111;background:#F4EFE6;padding:6px 26px;">STOP MAKING</div>
+        </div>
+        <div class="mask-box" style="display:block;margin-top:18px;">
+          <div id="s1a-t2" class="mask-inner" style="font-size:196px;font-weight:900;letter-spacing:-0.045em;line-height:0.9;color:#F4EFE6;background:#D92B20;padding:8px 34px;">AI SLOP.</div>
+        </div>
+        <div class="mask-box" style="display:block;margin-top:34px;">
+          <div id="s1a-sub" class="mask-inner" style="font-family:'Space Mono','AntiSlop Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.08em;background:#111111;color:#F4EFE6;padding:12px 24px;">3 ATURAN MOTION GRAPHIC BERBASIS KODE (1 MENIT)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 1B: Swiss Grid Typography (4.5 - 10.5s) -->
+    <div id="s1b" style="display:none;">
+      <div class="swiss-grid-lines" id="s1b-grid">
+        <div class="swiss-vline" style="left:64px"></div>
+        <div class="swiss-vline" style="left:384px"></div>
+        <div class="swiss-vline" style="left:704px"></div>
+        <div class="swiss-vline" style="left:1024px"></div>
+        <div class="swiss-vline" style="left:1344px"></div>
+        <div class="swiss-vline" style="left:1664px"></div>
+        <div class="swiss-vline" style="left:1856px"></div>
+        <div class="swiss-hline" style="top:150px"></div>
+        <div class="swiss-hline" style="top:420px"></div>
+        <div class="swiss-hline" style="top:720px"></div>
+        <div class="swiss-hline" style="top:960px"></div>
+      </div>
+
+      <!-- Highlight column block -->
+      <div id="s1b-colhl" style="position:absolute;left:384px;top:150px;width:320px;height:810px;background:#EBE4D6;z-index:1;"></div>
+
+      <!-- Huge index number -->
+      <div style="position:absolute;left:64px;top:150px;z-index:5;">
+        <div class="mask-box">
+          <div id="s1b-num" class="mask-inner" style="font-size:420px;font-weight:900;letter-spacing:-0.06em;line-height:0.82;color:#D92B20;">01</div>
+        </div>
+      </div>
+
+      <!-- Right editorial column -->
+      <div style="position:absolute;left:704px;top:210px;width:1120px;z-index:10;">
+        <div class="mask-box" style="display:block;">
+          <div id="s1b-h1" class="mask-inner" style="font-size:138px;font-weight:900;letter-spacing:-0.04em;line-height:0.93;color:#111111;">TIPOGRAFI</div>
+        </div>
+        <div class="mask-box" style="display:block;">
+          <div id="s1b-h2" class="mask-inner" style="font-size:138px;font-weight:900;letter-spacing:-0.04em;line-height:0.93;color:#111111;">ADALAH</div>
+        </div>
+        <div class="mask-box" style="display:block;">
+          <div id="s1b-h3" class="mask-inner" style="font-size:138px;font-weight:900;letter-spacing:-0.04em;line-height:0.93;color:#111111;">STRUKTUR.</div>
+        </div>
+
+        <div id="s1b-redbar" style="height:20px;background:#D92B20;margin-top:42px;width:0px;"></div>
+
+        <div class="mask-box" style="display:block;margin-top:34px;">
+          <div id="s1b-body" class="mask-inner" style="font-family:'Instrument Serif','AntiSlop Serif',Georgia,serif;font-size:48px;font-weight:400;line-height:1.28;color:#222222;max-width:960px;">
+            Grid dan ruang kosong menuntun mata.<br/>Bukan teks kecil di dalam kartu blur melayang.
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Swiss metadata -->
+      <div id="s1b-meta" style="position:absolute;left:64px;top:985px;right:64px;display:flex;justify-content:space-between;font-family:'Space Mono','AntiSlop Mono',monospace;font-size:20px;font-weight:700;color:#111;">
+        <span>RULE 01 / HIERARCHY OVER DECORATION</span>
+        <span>GRID: 6-COL ASYMMETRIC</span>
+        <span>GLOW: 0% // BLUR: 0%</span>
+      </div>
+    </div>
+
+    <!-- Scene 1C: Saul Bass Paper-Cut Sequence (10.5 - 15.5s) -->
+    <div id="s1c" style="display:none;background:#D9531E;">
+      <svg id="s1c-svg" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px;">
+        <!-- Hand-cut background blocks -->
+        <polygon id="s1c-blk1" points="70,80 540,60 510,540 90,520" fill="#161616" />
+        <polygon id="s1c-blk2" points="1340,120 1850,90 1820,620 1370,590" fill="#161616" />
+        <polygon id="s1c-blk3" points="120,630 620,650 590,1010 95,990" fill="#F4EFE6" />
+        <polygon id="s1c-blk4" points="1290,680 1830,660 1860,1010 1320,985" fill="#F4EFE6" />
+
+        <!-- Center paper cutout slab -->
+        <g id="s1c-center-cut">
+          <polygon points="410,235 1510,205 1485,845 435,875" fill="#F4EFE6" />
+        </g>
+
+        <!-- Saul Bass stylized hand-cut blade / slash cutting a generic purple slop card -->
+        <g id="s1c-slop-top">
+          <rect x="760" y="340" width="400" height="175" rx="22" fill="#5B4BFF" />
+          <text x="960" y="445" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, AntiSlop Sans, sans-serif" font-size="36" font-weight="700">AI GLOW CARD</text>
+        </g>
+        <g id="s1c-slop-bot">
+          <rect x="760" y="518" width="400" height="175" rx="22" fill="#8E3BFF" />
+          <text x="960" y="620" text-anchor="middle" fill="#E0D8FF" font-family="Space Mono, AntiSlop Mono, monospace" font-size="24" font-weight="700">FADE-UP TEMPLATE</text>
+        </g>
+
+        <!-- Hand-cut slash line -->
+        <polygon id="s1c-slash" points="350,530 1570,485 1570,522 350,565" fill="#111111" />
+      </svg>
+
+      <!-- Paper-cut slanted headline strips -->
+      <div id="s1c-strip1" style="position:absolute;left:470px;top:310px;background:#111111;color:#F4EFE6;padding:18px 44px;font-size:102px;font-weight:700;letter-spacing:-0.03em;transform:rotate(-2.4deg);">POTONG EFEK</div>
+      <div id="s1c-strip2" style="position:absolute;left:530px;top:510px;background:#D92B20;color:#F4EFE6;padding:18px 44px;font-size:102px;font-weight:700;letter-spacing:-0.03em;transform:rotate(1.8deg);">TANPA TUJUAN.</div>
+      <div id="s1c-cap" style="position:absolute;left:560px;top:705px;font-family:'Space Mono','AntiSlop Mono',monospace;font-size:28px;font-weight:700;color:#111111;background:#F4EFE6;padding:8px 18px;">STEPPED 12FPS // RASA BUATAN TANGAN</div>
+    </div>
+
+    <!-- Scene 1D: Rapid Swiss Punchout (15.5 - 20.0s) -->
+    <div id="s1d" style="display:none;background:#111111;color:#F4EFE6;">
+      <div id="s1d-word" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:270px;font-weight:900;letter-spacing:-0.05em;">GRID.</div>
+      <div id="s1d-bar" style="position:absolute;bottom:120px;left:160px;height:24px;background:#D92B20;width:0px;"></div>
+    </div>
+
+    <!-- Stepped Paper Grain (fast pre-baked canvas tile) -->
+    <div class="grain-overlay" id="a1-grain"></div>
+  </div>
+
+  <!-- =========================================================
+       ACT 2: RECIPE B // NEO-BRUTALISM + 1-BIT OS (20.0s - 40.0s)
+       ========================================================= -->
+  <div id="act2" class="act">
+    <div class="dither-bg"></div>
+
+    <!-- Retro wireframe perspective SVG -->
+    <svg id="a2-wire" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px;opacity:0.22;">
+      <rect x="320" y="180" width="1280" height="720" fill="none" stroke="#0A0A0A" stroke-width="2" />
+      <rect x="520" y="290" width="880" height="500" fill="none" stroke="#0A0A0A" stroke-width="2" />
+      <rect x="680" y="380" width="560" height="320" fill="none" stroke="#0A0A0A" stroke-width="2" />
+      <line x1="0" y1="0" x2="680" y2="380" stroke="#0A0A0A" stroke-width="2" />
+      <line x1="1920" y1="0" x2="1240" y2="380" stroke="#0A0A0A" stroke-width="2" />
+      <line x1="0" y1="1080" x2="680" y2="700" stroke="#0A0A0A" stroke-width="2" />
+      <line x1="1920" y1="1080" x2="1240" y2="700" stroke="#0A0A0A" stroke-width="2" />
+      <line x1="960" y1="0" x2="960" y2="380" stroke="#0A0A0A" stroke-width="2" />
+      <line x1="960" y1="1080" x2="960" y2="700" stroke="#0A0A0A" stroke-width="2" />
+    </svg>
+
+    <!-- Persistent Recipe B Top Bar -->
+    <div style="position:absolute;top:0;left:0;right:0;height:68px;background:#0A0A0A;color:#F2F2EE;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-family:'Space Mono','AntiSlop Mono',monospace;font-size:22px;font-weight:700;z-index:40;border-bottom:4px solid #0A0A0A;">
+      <div><span style="background:#C8FF00;color:#0A0A0A;padding:4px 12px;margin-right:16px;">RECIPE B</span> NEO-BRUTALISM + 1-BIT OS</div>
+      <div id="a2-clock">FRAME 0480 // 24FPS // BLUR: OFF</div>
+    </div>
+
+    <!-- Scene 2A: System Override Slam (20.0 - 25.0s) -->
+    <div id="s2a" style="position:absolute;inset:0;top:68px;">
+      <!-- Acid accent rectangles & starburst SVG -->
+      <svg viewBox="0 0 1920 1012" style="position:absolute;inset:0;width:1920px;height:1012px;">
+        <rect x="1280" y="90" width="460" height="230" fill="#C8FF00" />
+        <rect x="130" y="650" width="420" height="240" fill="#C8FF00" />
+        <rect x="120" y="210" width="460" height="120" fill="url(#halftoneDots)" opacity="0.45" />
+        <rect x="1220" y="610" width="540" height="130" fill="url(#halftoneDots)" opacity="0.45" />
+        <polygon id="s2a-star1" points="290,110 322,205 420,175 352,250 435,315 332,305 315,405 270,315 170,340 232,262 155,195 255,205" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="5" />
+        <polygon id="s2a-star2" points="1630,680 1656,746 1726,730 1676,782 1732,832 1660,824 1644,894 1612,830 1544,846 1588,792 1536,742 1606,748" fill="#0A0A0A" />
+      </svg>
+
+      <div id="s2a-card" class="acid-border" style="position:absolute;left:280px;top:240px;width:1360px;padding:64px 72px;text-align:center;">
+        <div style="font-size:150px;font-weight:900;letter-spacing:-0.04em;line-height:0.92;color:#0A0A0A;">SYSTEM<br/>OVERRIDE</div>
+      </div>
+
+      <div id="s2a-sub" class="acid-border" style="position:absolute;left:760px;top:675px;padding:20px 44px;background:#FFFFFF;font-family:'Space Mono','AntiSlop Mono',monospace;font-size:48px;font-weight:700;letter-spacing:0.04em;">
+        02 // MATIKAN GLOW
+      </div>
+    </div>
+
+    <!-- Scene 2B: Retro OS Windows + Live Pixel Cursor (25.0 - 33.0s) -->
+    <div id="s2b" style="position:absolute;inset:0;top:68px;display:none;">
+      <!-- Window 1: SLOP_DETECTOR.EXE -->
+      <div id="s2b-win1" class="os-win" style="left:110px;top:95px;width:820px;height:560px;">
+        <div class="os-titlebar">
+          <div class="os-close"></div>
+          <div class="os-stripes"></div>
+          <div class="os-title-label">SLOP_DETECTOR.EXE</div>
+          <div class="os-stripes"></div>
+        </div>
+        <div class="os-body" style="font-size:28px;line-height:1.95;font-weight:700;">
+          <div style="font-size:20px;color:#555;margin-bottom:10px;">SCANNING VIDEO TIMELINE...</div>
+          <div id="slop-i1">[!] PURPLE-BLUE RADIAL GLOW</div>
+          <div id="slop-i2">[!] GLASSMORPHISM BENTO CARDS</div>
+          <div id="slop-i3">[!] GENERIC FADE-UP BOUNCE</div>
+          <div id="slop-i4">[!] FAKE 99.9% STAT COUNTER</div>
+          <div style="margin-top:26px;">
+            <div id="purge-btn" class="acid-btn">[ PURGE AI SLOP ]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Window 2: MOTION_RULES.SYS -->
+      <div id="s2b-win2" class="os-win" style="left:1020px;top:160px;width:780px;height:490px;">
+        <div class="os-titlebar">
+          <div class="os-close"></div>
+          <div class="os-stripes"></div>
+          <div class="os-title-label">MOTION_RULES.SYS</div>
+          <div class="os-stripes"></div>
+        </div>
+        <div class="os-body" style="font-size:26px;line-height:1.85;font-weight:700;">
+          <div style="background:#0A0A0A;color:#C8FF00;padding:8px 16px;display:inline-block;margin-bottom:18px;">ACTIVE CONFIG</div>
+          <div>EASING   : <span style="background:#C8FF00;padding:2px 8px;">HARD-SNAP</span></div>
+          <div>BORDER   : 4PX SOLID #0A0A0A</div>
+          <div>SHADOW   : 10PX OFFSET (0 BLUR)</div>
+          <div>PALETTE  : 2 INK + 1 ACID</div>
+          <div>RENDER   : HTML + SVG -> FFMPEG</div>
+        </div>
+      </div>
+
+      <!-- Window 3: STATUS LOG -->
+      <div id="s2b-win3" class="os-win" style="left:430px;top:705px;width:1060px;height:210px;">
+        <div class="os-titlebar">
+          <div class="os-close"></div>
+          <div class="os-stripes"></div>
+          <div class="os-title-label">OUTPUT_LOG</div>
+          <div class="os-stripes"></div>
+        </div>
+        <div class="os-body" id="s2b-log" style="font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:space-between;">
+          <span>WAITING FOR USER CLICK...</span>
+          <span style="background:#0A0A0A;color:#FFFFFF;padding:6px 16px;">STANDBY</span>
+        </div>
+      </div>
+
+      <!-- Pixel Mouse Cursor SVG -->
+      <svg id="s2b-cursor" width="64" height="64" viewBox="0 0 32 32" style="position:absolute;left:1400px;top:760px;z-index:60;filter:drop-shadow(4px 4px 0 rgba(0,0,0,0.4));">
+        <polygon points="4,2 4,26 11,20 16,30 20,28 15,18 24,18" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.6" stroke-linejoin="miter" />
+      </svg>
+    </div>
+
+    <!-- Scene 2C: Brutalist Stamp Sequence (33.0 - 40.0s) -->
+    <div id="s2c" style="position:absolute;inset:0;top:68px;display:none;">
+      <div id="s2c-b1" class="acid-border" style="position:absolute;left:110px;top:110px;padding:34px 56px;background:#C8FF00;font-size:112px;font-weight:900;letter-spacing:-0.04em;">TEPI TEGAS.</div>
+      <div id="s2c-b2" class="acid-border" style="position:absolute;left:490px;top:375px;padding:34px 56px;background:#FFFFFF;font-size:112px;font-weight:900;letter-spacing:-0.04em;">BAYANGAN SOLID.</div>
+      <div id="s2c-b3" class="acid-border" style="position:absolute;left:190px;top:640px;padding:34px 56px;background:#0A0A0A;color:#C8FF00;font-size:112px;font-weight:900;letter-spacing:-0.04em;border-color:#0A0A0A;box-shadow:10px 10px 0 #C8FF00;">NOL EFEK PLASTIK.</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 3: RECIPE C // GRUNGE + KINETIC TYPE (40.0s - 60.0s)
+       ========================================================= -->
+  <div id="act3" class="act">
+    <!-- Xerox grain backdrop (fast pre-baked canvas tile) -->
+    <div id="a3-xerox" style="position:absolute;inset:-40px;width:2000px;height:1160px;opacity:0.15;pointer-events:none;z-index:60;"></div>
+
+    <!-- Scene 3A: MTV Grunge Torn-Paper Slam (40.0 - 46.0s) -->
+    <div id="s3a" style="position:absolute;inset:0;background:#141414;">
+      <!-- Photocopied background blocks -->
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(-45deg,#1C1C1C 0px,#1C1C1C 24px,#111111 24px,#111111 48px);opacity:0.7;"></div>
+      <svg viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:1920px;height:1080px;opacity:0.25;">
+        <rect x="0" y="0" width="1920" height="1080" fill="url(#halftoneDots)" />
+      </svg>
+
+      <div id="s3a-p1" class="torn-strip" style="left:210px;top:170px;transform:rotate(-3.2deg);">
+        <div style="font-family:'Space Mono','AntiSlop Mono',monospace;font-size:34px;font-weight:700;letter-spacing:0.14em;color:#E02424;">RECIPE C // GRUNGE + KINETIC TYPE</div>
+      </div>
+      <div id="s3a-tape1" class="tape-strip" style="left:170px;top:155px;transform:rotate(-24deg);"></div>
+
+      <div id="s3a-p2" class="torn-strip" style="left:260px;top:330px;transform:rotate(2.1deg);background:#F5F2EA;">
+        <div style="font-family:'Space Grotesk','AntiSlop Sans','Impact','Arial Black',sans-serif;font-weight:700;font-size:190px;line-height:0.95;letter-spacing:-0.02em;">GRUNGE</div>
+      </div>
+      <div id="s3a-tape2" class="tape-strip" style="left:750px;top:315px;transform:rotate(18deg);"></div>
+
+      <div id="s3a-p3" class="torn-strip" style="left:620px;top:565px;transform:rotate(-2.4deg);background:#080808;color:#F5F2EA;">
+        <div style="font-family:'Space Grotesk','AntiSlop Sans','Impact','Arial Black',sans-serif;font-weight:700;font-size:185px;line-height:0.95;letter-spacing:-0.01em;">KINETIC!</div>
+      </div>
+      <div id="s3a-tape3" class="tape-strip" style="left:1410px;top:545px;transform:rotate(-16deg);"></div>
+
+      <div id="s3a-p4" class="torn-strip" style="left:250px;top:820px;transform:rotate(1.1deg);background:#E02424;color:#F5F2EA;">
+        <div style="font-family:'Space Mono','AntiSlop Mono',monospace;font-size:38px;font-weight:700;letter-spacing:0.06em;">03 // PECAH KEMULUSAN AI YANG TERASA PLASTIK</div>
+      </div>
+    </div>
+
+    <!-- Scene 3B: Pure Monochrome Kinetic Typography (46.0 - 53.5s) -->
+    <div id="s3b" style="position:absolute;inset:0;background:#F2F2EE;display:none;">
+      <!-- Moving giant geometric corner blocks (inspired by KINETIC MOTION reference) -->
+      <div id="s3b-blk-tr" style="position:absolute;top:0;right:0;width:540px;height:360px;background:#080808;"></div>
+      <div id="s3b-blk-bl" style="position:absolute;bottom:0;left:0;width:620px;height:310px;background:#080808;"></div>
+
+      <!-- Horizontal slicing bars -->
+      <div id="s3b-slice1" style="position:absolute;left:0;top:508px;height:14px;width:1920px;background:#080808;z-index:20;"></div>
+      <div id="s3b-slice2" style="position:absolute;left:0;top:556px;height:10px;width:1920px;background:#F2F2EE;z-index:20;"></div>
+
+      <!-- Giant kinetic words -->
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;">
+        <div class="mask-box">
+          <div id="s3b-w1" class="mask-inner kinetic-giant" style="font-size:255px;color:#080808;">KINETIC</div>
+        </div>
+        <div class="mask-box" style="margin-top:-10px;">
+          <div id="s3b-w2" class="mask-inner kinetic-giant" style="font-size:255px;color:#080808;">MOTION</div>
+        </div>
+      </div>
+
+      <!-- Bottom-left stamp inside black block -->
+      <div id="s3b-stamp" style="position:absolute;left:56px;bottom:68px;background:#F2F2EE;color:#080808;padding:12px 24px;font-family:'Space Mono','AntiSlop Mono',monospace;font-size:28px;font-weight:700;letter-spacing:0.1em;z-index:30;">
+        100% CODE // 0% TEMPLATE
+      </div>
+    </div>
+
+    <!-- Scene 3C: Tri-Recipe Split Comparison + Final Lockup (53.5 - 60.0s) -->
+    <div id="s3c" style="position:absolute;inset:0;display:none;background:#0A0A0A;">
+      <div id="s3c-split" style="position:absolute;inset:0;display:flex;">
+        <!-- Col 1: RECIPE A // SWISS + PAPER-CUT -->
+        <div id="s3c-c1" style="flex:1;background:#F4EFE6;color:#111111;border-right:6px solid #0A0A0A;padding:70px 48px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="font-family:'Space Mono','AntiSlop Mono',monospace;font-size:24px;font-weight:700;color:#D92B20;">RECIPE A / EDITORIAL</div>
+          <div>
+            <div style="font-size:84px;font-weight:700;letter-spacing:-0.04em;line-height:0.94;">SWISS<br/>PAPER</div>
+            <div style="height:14px;width:160px;background:#D92B20;margin-top:28px;"></div>
+          </div>
+          <div style="font-family:'Space Mono','AntiSlop Mono',monospace;font-size:22px;font-weight:700;line-height:1.5;">Grid + Paper-Cut<br/>Cocok: Explainer,<br/>Bisnis, Edukasi</div>
+        </div>
+
+        <!-- Col 2: RECIPE B // NEO-BRUTALISM + 1-BIT OS -->
+        <div id="s3c-c2" style="flex:1;background:#C8FF00;color:#0A0A0A;border-right:6px solid #0A0A0A;padding:70px 48px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="font-family:'Space Mono','AntiSlop Mono',monospace;font-size:24px;font-weight:700;background:#0A0A0A;color:#C8FF00;padding:6px 14px;align-self:flex-start;">RECIPE B / TECH-RAW</div>
+          <div style="background:#FFFFFF;border:5px solid #0A0A0A;box-shadow:10px 10px 0 #0A0A0A;padding:28px 32px;">
+            <div style="font-size:82px;font-weight:700;letter-spacing:-0.04em;line-height:0.94;">1-BIT<br/>BRUTAL</div>
+          </div>
+          <div style="font-family:'Space Mono','AntiSlop Mono',monospace;font-size:22px;font-weight:700;line-height:1.5;">Brutalist + 1-Bit OS<br/>Cocok: Tech, Opini,<br/>Hook Cepat</div>
+        </div>
+
+        <!-- Col 3: RECIPE C // GRUNGE + KINETIC TYPE -->
+        <div id="s3c-c3" style="flex:1;background:#111111;color:#F5F2EA;padding:70px 48px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="font-family:'Space Mono','AntiSlop Mono',monospace;font-size:24px;font-weight:700;color:#E02424;">RECIPE C / HIGH-ENERGY</div>
+          <div style="background:#F5F2EA;color:#080808;padding:24px 30px;transform:rotate(-2deg);">
+            <div style="font-family:'Space Grotesk','AntiSlop Sans','Impact','Arial Black',sans-serif;font-weight:700;font-size:82px;line-height:0.95;">GRUNGE<br/>KINETIC</div>
+          </div>
+          <div style="font-family:'Space Mono','AntiSlop Mono',monospace;font-size:22px;font-weight:700;line-height:1.5;">Grunge + Kinetic Type<br/>Cocok: Storytelling,<br/>Musik, Reels</div>
+        </div>
+      </div>
+
+      <!-- Final Lockup Overlay (57.2 - 60.0s) -->
+      <div id="s3c-final" style="position:absolute;inset:0;background:#0A0A0A;color:#F4EFE6;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+        <div style="font-family:'Space Mono','AntiSlop Mono',monospace;font-size:28px;font-weight:700;color:#C8FF00;letter-spacing:0.18em;margin-bottom:26px;">ANTI-SLOP MOTION ENGINE // 100% CODE</div>
+        <div class="mask-box">
+          <div id="s3c-ftitle" class="mask-inner" style="font-size:168px;font-weight:700;letter-spacing:-0.045em;line-height:0.92;">PILIH GAYAMU.</div>
+        </div>
+        <div style="margin-top:44px;display:flex;gap:18px;font-family:'Space Mono','AntiSlop Mono',monospace;font-size:20px;font-weight:700;">
+          <span style="background:#D92B20;color:#F4EFE6;padding:10px 20px;">RECIPE A // SWISS + PAPER-CUT</span>
+          <span style="background:#C8FF00;color:#0A0A0A;padding:10px 20px;">RECIPE B // NEO-BRUTALISM + 1-BIT OS</span>
+          <span style="background:#F4EFE6;color:#0A0A0A;padding:10px 20px;">RECIPE C // GRUNGE + KINETIC TYPE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global transitions -->
+  <div id="shutter"></div>
+  <div id="invert-flash"></div>
+</div>
+
+<!-- Preview controls (auto-hidden when ?render=1) -->
+<div id="preview-ui">
+  <button id="play-btn">PLAY</button>
+  <input id="scrubber" type="range" min="0" max="60" step="0.0333" value="0" />
+  <span id="time-readout">00.00s / 60.00s</span>
+</div>
+
+<script>
+(() => {
+  const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+  const prog = (t, t0, t1) => clamp((t - t0) / (t1 - t0), 0, 1);
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const easeOutExpo = (x) => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
+  const easeOutQuart = (x) => 1 - Math.pow(1 - x, 4);
+  const easeInOutQuart = (x) => (x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2);
+  const easeOutBack = (x) => {
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  };
+  const stepTime = (t, fps) => Math.floor(t * fps) / fps;
+  const hash = (n) => {
+    const x = Math.sin(n * 127.1) * 43758.5453;
+    return x - Math.floor(x);
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  // Cache DOM refs
+  const act1 = $('act1'), act2 = $('act2'), act3 = $('act3');
+  const shutter = $('shutter'), invFlash = $('invert-flash');
+  const a1Grain = $('a1-grain'), a3Xerox = $('a3-xerox');
+
+  // Act 1 refs
+  const s1a = $('s1a'), s1b = $('s1b'), s1c = $('s1c'), s1d = $('s1d');
+  const a1Time = $('a1-time');
+  const s1aBar1 = $('s1a-bar1'), s1aBar2 = $('s1a-bar2');
+  const s1aT1 = $('s1a-t1'), s1aT2 = $('s1a-t2'), s1aSub = $('s1a-sub');
+  const s1aRing1 = $('s1a-ring1'), s1aGear = $('s1a-gear');
+  const s1bVlines = Array.from(document.querySelectorAll('.swiss-vline'));
+  const s1bHlines = Array.from(document.querySelectorAll('.swiss-hline'));
+  const s1bColhl = $('s1b-colhl'), s1bNum = $('s1b-num');
+  const s1bH1 = $('s1b-h1'), s1bH2 = $('s1b-h2'), s1bH3 = $('s1b-h3');
+  const s1bRedbar = $('s1b-redbar'), s1bBody = $('s1b-body'), s1bMeta = $('s1b-meta');
+  const s1cCenter = $('s1c-center-cut'), s1cTop = $('s1c-slop-top'), s1cBot = $('s1c-slop-bot');
+  const s1cSlash = $('s1c-slash'), s1cStrip1 = $('s1c-strip1'), s1cStrip2 = $('s1c-strip2'), s1cCap = $('s1c-cap');
+  const s1dWord = $('s1d-word'), s1dBar = $('s1d-bar');
+
+  // Act 2 refs
+  const a2Clock = $('a2-clock');
+  const s2a = $('s2a'), s2b = $('s2b'), s2c = $('s2c');
+  const s2aCard = $('s2a-card'), s2aSub = $('s2a-sub'), s2aStar1 = $('s2a-star1'), s2aStar2 = $('s2a-star2');
+  const s2bWin1 = $('s2b-win1'), s2bWin2 = $('s2b-win2'), s2bWin3 = $('s2b-win3');
+  const s2bCursor = $('s2b-cursor'), purgeBtn = $('purge-btn'), s2bLog = $('s2b-log');
+  const slopItems = [$('slop-i1'), $('slop-i2'), $('slop-i3'), $('slop-i4')];
+  const slopOrigText = [
+    '[!] PURPLE-BLUE RADIAL GLOW',
+    '[!] GLASSMORPHISM BENTO CARDS',
+    '[!] GENERIC FADE-UP BOUNCE',
+    '[!] FAKE 99.9% STAT COUNTER'
+  ];
+  const s2cB1 = $('s2c-b1'), s2cB2 = $('s2c-b2'), s2cB3 = $('s2c-b3');
+
+  // Act 3 refs
+  const s3a = $('s3a'), s3b = $('s3b'), s3c = $('s3c');
+  const s3aP1 = $('s3a-p1'), s3aP2 = $('s3a-p2'), s3aP3 = $('s3a-p3'), s3aP4 = $('s3a-p4');
+  const s3aT1 = $('s3a-tape1'), s3aT2 = $('s3a-tape2'), s3aT3 = $('s3a-tape3');
+  const s3bBlkTR = $('s3b-blk-tr'), s3bBlkBL = $('s3b-blk-bl');
+  const s3bSlice1 = $('s3b-slice1'), s3bSlice2 = $('s3b-slice2');
+  const s3bW1 = $('s3b-w1'), s3bW2 = $('s3b-w2'), s3bStamp = $('s3b-stamp');
+  const s3cSplit = $('s3c-split'), s3cC1 = $('s3c-c1'), s3cC2 = $('s3c-c2'), s3cC3 = $('s3c-c3');
+  const s3cFinal = $('s3c-final'), s3cFtitle = $('s3c-ftitle');
+
+  function renderAt(t) {
+    t = clamp(t, 0, 60);
+    const frame = Math.round(t * 24);
+    const st12 = stepTime(t, 12);
+    const st10 = stepTime(t, 10);
+
+    // Reset global overlays
+    shutter.style.transform = 'translateY(-100%)';
+    invFlash.style.opacity = '0';
+
+    // Determine active Act
+    act1.style.display = t < 20.0 ? 'block' : 'none';
+    act2.style.display = (t >= 20.0 && t < 40.0) ? 'block' : 'none';
+    act3.style.display = t >= 40.0 ? 'block' : 'none';
+
+    // =========================================================
+    // ACT 1: RECIPE A // SWISS + PAPER-CUT (0.0 - 20.0s)
+    // =========================================================
+    if (t < 20.0) {
+      // Stepped 12fps subtle paper grain shift
+      const gx = (hash(st12 * 13.1) - 0.5) * 28;
+      const gy = (hash(st12 * 29.7) - 0.5) * 28;
+      a1Grain.style.transform = `translate(${gx.toFixed(1)}px, ${gy.toFixed(1)}px)`;
+      a1Time.textContent = `${t.toFixed(2).padStart(5, '0')}s // SWISS + BAUHAUS + SAUL BASS`;
+      a1Time.style.color = (t >= 15.5) ? '#F4EFE6' : '#111111';
+
+      s1a.style.display = t < 4.5 ? 'block' : 'none';
+      s1b.style.display = (t >= 4.5 && t < 10.5) ? 'block' : 'none';
+      s1c.style.display = (t >= 10.5 && t < 15.5) ? 'block' : 'none';
+      s1d.style.display = (t >= 15.5 && t < 20.0) ? 'block' : 'none';
+
+      // --- Scene 1A (0.0 - 4.5s) ---
+      if (t < 4.5) {
+        const pBar1 = easeOutExpo(prog(t, 0.0, 0.55));
+        const pBar2 = easeOutExpo(prog(t, 0.12, 0.65));
+        s1aBar1.style.transform = `translateX(${lerp(-1800, 0, pBar1)}px) rotate(-26deg)`;
+        s1aBar2.style.transform = `translateX(${lerp(1800, 0, pBar2)}px) rotate(19deg)`;
+
+        const pT1 = easeOutExpo(prog(t, 0.35, 0.95));
+        const pT2 = easeOutExpo(prog(t, 0.60, 1.20));
+        const pSub = easeOutExpo(prog(t, 1.15, 1.75));
+        s1aT1.style.transform = `translateY(${lerp(115, 0, pT1)}%)`;
+        s1aT2.style.transform = `translateY(${lerp(115, 0, pT2)}%)`;
+        s1aSub.style.transform = `translateY(${lerp(120, 0, pSub)}%)`;
+
+        // Stepped 12fps gear rotation
+        const rot = st12 * 38;
+        s1aGear.setAttribute('transform', `translate(1420, 760) rotate(${rot.toFixed(1)})`);
+        s1aRing1.setAttribute('transform', `rotate(${(-st12 * 18).toFixed(1)} 560 540)`);
+
+        // Exit wipe at 4.15 - 4.5s
+        if (t > 4.15) {
+          const pw = easeInOutQuart(prog(t, 4.15, 4.5));
+          shutter.style.transform = `translateY(${lerp(-100, 0, pw)}%)`;
+        }
+      }
+
+      // --- Scene 1B (4.5 - 10.5s) ---
+      if (t >= 4.5 && t < 10.5) {
+        const lt = t - 4.5;
+        if (lt < 0.35) {
+          const pw = easeInOutQuart(prog(lt, 0, 0.35));
+          shutter.style.transform = `translateY(${lerp(0, 100, pw)}%)`;
+        }
+
+        // Sequential Swiss grid line draw-in
+        s1bVlines.forEach((el, i) => {
+          const p = easeOutExpo(prog(lt, 0.1 + i * 0.06, 0.65 + i * 0.06));
+          el.style.transform = `scaleY(${p})`;
+        });
+        s1bHlines.forEach((el, i) => {
+          const p = easeOutExpo(prog(lt, 0.2 + i * 0.08, 0.75 + i * 0.08));
+          el.style.transform = `scaleX(${p})`;
+        });
+
+        // Column highlight shifts across columns
+        const colIdx = lt < 2.4 ? 1 : (lt < 4.2 ? 2 : 3);
+        const colX = [64, 384, 704, 1024][colIdx];
+        s1bColhl.style.left = `${colX}px`;
+        s1bColhl.style.opacity = lt > 0.3 ? '1' : '0';
+
+        s1bNum.style.transform = `translateY(${lerp(110, 0, easeOutExpo(prog(lt, 0.3, 0.95)))}%)`;
+        s1bH1.style.transform = `translateY(${lerp(115, 0, easeOutExpo(prog(lt, 0.55, 1.1)))}%)`;
+        s1bH2.style.transform = `translateY(${lerp(115, 0, easeOutExpo(prog(lt, 0.72, 1.25)))}%)`;
+        s1bH3.style.transform = `translateY(${lerp(115, 0, easeOutExpo(prog(lt, 0.88, 1.4)))}%)`;
+        s1bRedbar.style.width = `${lerp(0, 960, easeOutExpo(prog(lt, 1.35, 2.05)))}px`;
+        s1bBody.style.transform = `translateY(${lerp(120, 0, easeOutExpo(prog(lt, 1.7, 2.4)))}%)`;
+        s1bMeta.style.opacity = lt > 1.9 ? '1' : '0';
+      }
+
+      // --- Scene 1C: Saul Bass Paper-Cut (10.5 - 15.5s) ---
+      if (t >= 10.5 && t < 15.5) {
+        const lt = t - 10.5;
+        // 10fps stop-motion jitter
+        const jx = (hash(st10 * 7.3) - 0.5) * 6;
+        const jy = (hash(st10 * 11.9) - 0.5) * 6;
+        const jrot = (hash(st10 * 17.1) - 0.5) * 1.4;
+        s1cCenter.setAttribute('transform', `translate(${jx.toFixed(1)}, ${jy.toFixed(1)}) rotate(${jrot.toFixed(2)} 960 540)`);
+
+        // 0 - 1.3s: purple slop card sits in center, then gets sliced!
+        const pSlash = easeOutExpo(prog(lt, 1.0, 1.35));
+        const pSplit = easeOutQuart(prog(lt, 1.25, 2.35));
+        s1cSlash.setAttribute('transform', `translate(${lerp(-1600, 0, pSlash)}, 0)`);
+        s1cSlash.setAttribute('opacity', lt < 2.2 ? '1' : '0');
+
+        const topY = lerp(0, -560, pSplit);
+        const topR = lerp(0, -16, pSplit);
+        const botY = lerp(0, 560, pSplit);
+        const botR = lerp(0, 14, pSplit);
+        s1cTop.setAttribute('transform', `translate(${lerp(0, -140, pSplit)}, ${topY}) rotate(${topR} 960 430)`);
+        s1cBot.setAttribute('transform', `translate(${lerp(0, 140, pSplit)}, ${botY}) rotate(${botR} 960 600)`);
+        const cardVis = lt < 2.3 ? '1' : '0';
+        s1cTop.setAttribute('opacity', cardVis);
+        s1cBot.setAttribute('opacity', cardVis);
+
+        // Paper-cut strips slap in after slice (lt >= 1.95)
+        const pSt1 = easeOutBack(prog(lt, 1.95, 2.35));
+        const pSt2 = easeOutBack(prog(lt, 2.30, 2.70));
+        s1cStrip1.style.opacity = lt >= 1.95 ? '1' : '0';
+        s1cStrip1.style.transform = `rotate(${(-2.4 + jrot * 0.5).toFixed(2)}deg) scale(${lerp(1.45, 1, pSt1)})`;
+        s1cStrip2.style.opacity = lt >= 2.30 ? '1' : '0';
+        s1cStrip2.style.transform = `rotate(${(1.8 - jrot * 0.5).toFixed(2)}deg) scale(${lerp(1.45, 1, pSt2)})`;
+        s1cCap.style.opacity = lt >= 2.85 ? '1' : '0';
+      }
+
+      // --- Scene 1D: Rapid Swiss Punchout (15.5 - 20.0s) ---
+      if (t >= 15.5 && t < 20.0) {
+        const lt = t - 15.5;
+        if (lt < 1.35) {
+          s1d.style.background = '#111111';
+          s1dWord.style.color = '#F4EFE6';
+          s1dWord.textContent = 'GRID.';
+          s1dBar.style.width = `${lerp(0, 520, easeOutExpo(prog(lt, 0, 0.35)))}px`;
+        } else if (lt < 2.70) {
+          s1d.style.background = '#F4EFE6';
+          s1dWord.style.color = '#111111';
+          s1dWord.textContent = 'KONTRAS.';
+          s1dBar.style.width = `${lerp(520, 1100, easeOutExpo(prog(lt, 1.35, 1.7)))}px`;
+        } else {
+          s1d.style.background = '#D92B20';
+          s1dWord.style.color = '#F4EFE6';
+          s1dWord.textContent = 'NIAT.';
+          s1dBar.style.background = '#111111';
+          s1dBar.style.width = `${lerp(1100, 1600, easeOutExpo(prog(lt, 2.7, 3.1)))}px`;
+        }
+        // Shutter close into Act 2
+        if (lt > 4.15) {
+          const pw = easeInOutQuart(prog(lt, 4.15, 4.5));
+          shutter.style.transform = `translateY(${lerp(-100, 0, pw)}%)`;
+        }
+      }
+    }
+
+    // =========================================================
+    // ACT 2: RECIPE B // NEO-BRUTALISM + 1-BIT OS (20.0 - 40.0s)
+    // =========================================================
+    if (t >= 20.0 && t < 40.0) {
+      const at = t - 20.0;
+      a2Clock.textContent = `FRAME ${String(frame).padStart(4, '0')} // 24FPS // BLUR: OFF`;
+
+      // 2-frame B&W inversion flash at entry (20.00 - 20.10s) and click (29.85 - 29.95s)
+      if ((at >= 0.0 && at < 0.10) || (at >= 9.85 && at < 9.96) || (at >= 13.0 && at < 13.09)) {
+        invFlash.style.opacity = '1';
+      }
+
+      s2a.style.display = at < 5.0 ? 'block' : 'none';
+      s2b.style.display = (at >= 5.0 && at < 13.0) ? 'block' : 'none';
+      s2c.style.display = at >= 13.0 ? 'block' : 'none';
+
+      // --- Scene 2A: System Override (20.0 - 25.0s) ---
+      if (at < 5.0) {
+        const pCard = easeOutExpo(prog(at, 0.1, 0.45));
+        const pSub = easeOutExpo(prog(at, 0.65, 1.0));
+        s2aCard.style.transform = `scale(${lerp(0.84, 1, pCard)})`;
+        s2aSub.style.transform = `translateX(${lerp(420, 0, pSub)}px)`;
+        // Stepped star rotation
+        s2aStar1.setAttribute('transform', `rotate(${(st10 * 30).toFixed(1)} 290 255)`);
+        s2aStar2.setAttribute('transform', `rotate(${(-st10 * 40).toFixed(1)} 1630 785)`);
+      }
+
+      // --- Scene 2B: Retro OS Windows + Live Pixel Cursor (25.0 - 33.0s) ---
+      if (at >= 5.0 && at < 13.0) {
+        const lt = at - 5.0; // 0..8s
+        // Hard-snap pop-in for the 3 windows
+        s2bWin1.style.display = lt >= 0.15 ? 'block' : 'none';
+        s2bWin2.style.display = lt >= 0.65 ? 'block' : 'none';
+        s2bWin3.style.display = lt >= 1.15 ? 'block' : 'none';
+
+        // Cursor moves mechanically from (1420, 740) -> button center (340, 520) during lt 2.0 -> 4.3
+        const pCur = easeInOutQuart(prog(lt, 1.9, 4.35));
+        const cx = lerp(1420, 320, pCur);
+        const cy = lerp(740, 525, pCur);
+        s2bCursor.style.left = `${cx}px`;
+        s2bCursor.style.top = `${cy}px`;
+
+        // Click at lt = 4.65 -> 4.85 (at = 9.85 triggers inversion flash!)
+        const clicked = lt >= 4.85;
+        const pressing = lt >= 4.62 && lt < 4.92;
+        purgeBtn.className = pressing ? 'acid-btn pressed' : 'acid-btn';
+        purgeBtn.textContent = clicked ? '[ AI SLOP PURGED ]' : '[ PURGE AI SLOP ]';
+
+        slopItems.forEach((el, idx) => {
+          if (clicked) {
+            el.style.textDecoration = 'line-through';
+            el.style.color = '#777777';
+            el.innerHTML = `<span style="background:#C8FF00;color:#0A0A0A;padding:0 8px;margin-right:10px;text-decoration:none;display:inline-block;">OK</span>${slopOrigText[idx]}`;
+          } else {
+            el.style.textDecoration = 'none';
+            el.style.color = '#0A0A0A';
+            el.textContent = slopOrigText[idx];
+          }
+        });
+
+        if (clicked) {
+          s2bLog.innerHTML = `<span>SLOP REMOVED. HARD-SNAP MOTION ACTIVE.</span><span style="background:#C8FF00;color:#0A0A0A;border:3px solid #0A0A0A;padding:6px 18px;">CLEAN</span>`;
+        } else {
+          s2bLog.innerHTML = `<span>WAITING FOR COMMAND [PURGE AI SLOP]...</span><span style="background:#0A0A0A;color:#FFFFFF;padding:6px 18px;">STANDBY</span>`;
+        }
+      }
+
+      // --- Scene 2C: Brutalist Stamps (33.0 - 40.0s) ---
+      if (at >= 13.0) {
+        const lt = at - 13.0; // 0..7s
+        s2cB1.style.display = lt >= 0.15 ? 'block' : 'none';
+        s2cB2.style.display = lt >= 1.45 ? 'block' : 'none';
+        s2cB3.style.display = lt >= 2.75 ? 'block' : 'none';
+        // Slight crisp snap-in
+        s2cB1.style.transform = `translateX(${lerp(-180, 0, easeOutExpo(prog(lt, 0.15, 0.45)))}px)`;
+        s2cB2.style.transform = `translateX(${lerp(220, 0, easeOutExpo(prog(lt, 1.45, 1.75)))}px)`;
+        s2cB3.style.transform = `translateY(${lerp(180, 0, easeOutExpo(prog(lt, 2.75, 3.05)))}px)`;
+
+        // Hard wipe to Act 3
+        if (lt > 6.65) {
+          const pw = easeInOutQuart(prog(lt, 6.65, 7.0));
+          shutter.style.transform = `translateY(${lerp(100, 0, pw)}%)`;
+        }
+      }
+    }
+
+    // =========================================================
+    // ACT 3: RECIPE C // GRUNGE + KINETIC TYPE (40.0 - 60.0s)
+    // =========================================================
+    if (t >= 40.0) {
+      const at = t - 40.0; // 0..20s
+
+      // Stepped 12fps xerox jitter
+      const xj = (hash(st12 * 19.3) - 0.5) * 26;
+      const yj = (hash(st12 * 31.7) - 0.5) * 26;
+      a3Xerox.style.transform = `translate(${xj.toFixed(1)}px, ${yj.toFixed(1)}px)`;
+
+      s3a.style.display = at < 6.0 ? 'block' : 'none';
+      s3b.style.display = (at >= 6.0 && at < 13.5) ? 'block' : 'none';
+      s3c.style.display = at >= 13.5 ? 'block' : 'none';
+
+      // --- Scene 3A: MTV Grunge Torn-Paper Slam (40.0 - 46.0s) ---
+      if (at < 6.0) {
+        if (at < 0.3) {
+          const pw = easeInOutQuart(prog(at, 0, 0.3));
+          shutter.style.transform = `translateY(${lerp(0, -100, pw)}%)`;
+        }
+        const j1 = (hash(st10 * 3.1) - 0.5) * 1.4;
+        const j2 = (hash(st10 * 5.7) - 0.5) * 1.4;
+
+        const show = (el, t0, baseRot, extraScale = true) => {
+          if (at < t0) { el.style.opacity = '0'; return; }
+          el.style.opacity = '1';
+          const p = easeOutExpo(prog(at, t0, t0 + 0.28));
+          const sc = extraScale ? lerp(1.38, 1.0, p) : 1.0;
+          el.style.transform = `rotate(${(baseRot + j1 * 0.4).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        };
+        show(s3aP1, 0.25, -3.2);
+        show(s3aT1, 0.40, -24, false);
+        show(s3aP2, 0.90, 2.1);
+        show(s3aT2, 1.05, 18, false);
+        show(s3aP3, 1.55, -2.4);
+        show(s3aT3, 1.70, -16, false);
+        show(s3aP4, 2.55, 1.1 + j2 * 0.3);
+      }
+
+      // --- Scene 3B: Pure Monochrome Kinetic Typography (46.0 - 53.5s) ---
+      if (at >= 6.0 && at < 13.5) {
+        const lt = at - 6.0; // 0..7.5s
+        // 3 beat-synced kinetic phrases (2.5s each)
+        const beatIdx = lt < 2.5 ? 0 : (lt < 5.0 ? 1 : 2);
+        const bt = lt - beatIdx * 2.5;
+
+        const pairs = [
+          ['PECAH', 'POLA.', '01 // BREAK THE SMOOTHNESS', false],
+          ['12 FPS', 'NYATA.', '02 // TACTILE DIGITAL MOTION', true],
+          ['100%', 'KODE.', '03 // ZERO AI TEMPLATE SLOP', false]
+        ];
+        const [w1, w2, stmp, invert] = pairs[beatIdx];
+
+        s3b.style.background = invert ? '#080808' : '#F2F2EE';
+        s3bW1.style.color = invert ? '#F2F2EE' : '#080808';
+        s3bW2.style.color = invert ? '#F2F2EE' : '#080808';
+        s3bBlkTR.style.background = invert ? '#F2F2EE' : '#080808';
+        s3bBlkBL.style.background = invert ? '#F2F2EE' : '#080808';
+        s3bSlice1.style.background = invert ? '#F2F2EE' : '#080808';
+        s3bSlice2.style.background = invert ? '#080808' : '#F2F2EE';
+        s3bStamp.style.background = invert ? '#080808' : '#F2F2EE';
+        s3bStamp.style.color = invert ? '#F2F2EE' : '#080808';
+
+        s3bW1.textContent = w1;
+        s3bW2.textContent = w2;
+        s3bStamp.textContent = stmp;
+
+        const pIn1 = easeOutExpo(prog(bt, 0.0, 0.45));
+        const pIn2 = easeOutExpo(prog(bt, 0.14, 0.58));
+        s3bW1.style.transform = `translateY(${lerp(115, 0, pIn1)}%)`;
+        s3bW2.style.transform = `translateY(${lerp(-115, 0, pIn2)}%)`;
+
+        // Corner blocks slide in aggressively
+        const pBlk = easeOutExpo(prog(bt, 0.0, 0.5));
+        s3bBlkTR.style.transform = `translateX(${lerp(560, 0, pBlk)}px)`;
+        s3bBlkBL.style.transform = `translateX(${lerp(-640, 0, pBlk)}px)`;
+
+        // Horizontal slice bar sweeps across
+        const pSl = easeOutQuart(prog(bt, 0.25, 0.9));
+        s3bSlice1.style.transform = `translateX(${lerp(-1920, 0, pSl)}px)`;
+        s3bSlice2.style.transform = `translateX(${lerp(1920, 0, pSl)}px)`;
+
+        // 2-frame inversion hit on beat switch
+        if (bt < 0.07) invFlash.style.opacity = '1';
+      }
+
+      // --- Scene 3C: 3-Column Comparison + Ending Lockup (53.5 - 60.0s) ---
+      if (at >= 13.5) {
+        const lt = at - 13.5; // 0..6.5s
+        if (lt < 3.7) {
+          s3cSplit.style.display = 'flex';
+          s3cFinal.style.display = 'none';
+          s3cC1.style.transform = `translateY(${lerp(1080, 0, easeOutExpo(prog(lt, 0.0, 0.48)))}px)`;
+          s3cC2.style.transform = `translateY(${lerp(-1080, 0, easeOutExpo(prog(lt, 0.22, 0.70)))}px)`;
+          s3cC3.style.transform = `translateY(${lerp(1080, 0, easeOutExpo(prog(lt, 0.44, 0.92)))}px)`;
+        } else {
+          s3cSplit.style.display = 'none';
+          s3cFinal.style.display = 'flex';
+          const ft = lt - 3.7;
+          if (ft < 0.08) invFlash.style.opacity = '1';
+          s3cFtitle.style.transform = `translateY(${lerp(115, 0, easeOutExpo(prog(ft, 0.05, 0.65)))}%)`;
+        }
+      }
+    }
+  }
+
+  // Pre-bake fast 256x256 paper & xerox noise tiles once at startup (100x faster than full-screen feTurbulence)
+  function makeNoiseDataURL(highContrast) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(256, 256);
+    let seed = highContrast ? 918273 : 133742;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i = 0; i < img.data.length; i += 4) {
+      const r = rand();
+      const v = highContrast ? (r > 0.72 ? 0 : 255) : Math.floor(r * 255);
+      img.data[i] = v;
+      img.data[i + 1] = v;
+      img.data[i + 2] = v;
+      img.data[i + 3] = highContrast ? (r > 0.72 ? 220 : 0) : 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    return c.toDataURL('image/png');
+  }
+  a1Grain.style.backgroundImage = `url(${makeNoiseDataURL(false)})`;
+  a1Grain.style.backgroundRepeat = 'repeat';
+  a3Xerox.style.backgroundImage = `url(${makeNoiseDataURL(true)})`;
+  a3Xerox.style.backgroundRepeat = 'repeat';
+
+  window.renderAt = renderAt;
+
+  // Responsive scaling for browser preview & fast headless render
+  function fitStage() {
+    const wrap = $('stage-wrap');
+    const params = new URLSearchParams(location.search);
+    const isRender = params.get('render') === '1';
+    if (isRender) {
+      $('preview-ui').style.display = 'none';
+      const targetW = parseInt(params.get('w') || '1920', 10);
+      const targetH = parseInt(params.get('h') || '1080', 10);
+      const s = Math.min(targetW / 1920, targetH / 1080);
+      const offsetX = Math.round((targetW - 1920 * s) / 2);
+      const offsetY = Math.round((targetH - 1080 * s) / 2);
+      document.documentElement.style.width = `${targetW}px`;
+      document.documentElement.style.height = `${targetH}px`;
+      document.body.style.width = `${targetW}px`;
+      document.body.style.height = `${targetH}px`;
+      document.body.style.display = 'block';
+      document.body.style.position = 'relative';
+      wrap.style.position = 'absolute';
+      wrap.style.left = `${offsetX}px`;
+      wrap.style.top = `${offsetY}px`;
+      wrap.style.transformOrigin = 'top left';
+      wrap.style.transform = s === 1 ? 'none' : `scale(${s})`;
+      return;
+    }
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    wrap.style.position = 'relative';
+    wrap.style.left = '0';
+    wrap.style.top = '0';
+    wrap.style.transformOrigin = 'center center';
+    wrap.style.transform = `scale(${s})`;
+  }
+  window.addEventListener('resize', fitStage);
+  fitStage();
+
+  // Interactive preview controls
+  const scrubber = $('scrubber');
+  const playBtn = $('play-btn');
+  const readout = $('time-readout');
+  let playing = false, curT = 0, lastTs = 0;
+
+  function tick(ts) {
+    if (!playing) return;
+    if (lastTs) curT += (ts - lastTs) / 1000;
+    lastTs = ts;
+    if (curT >= 60) { curT = 0; }
+    scrubber.value = curT;
+    readout.textContent = `${curT.toFixed(2).padStart(5, '0')}s / 60.00s`;
+    renderAt(curT);
+    requestAnimationFrame(tick); // preflight-allow: interactive preview only
+  }
+  playBtn.addEventListener('click', () => {
+    playing = !playing;
+    playBtn.textContent = playing ? 'PAUSE' : 'PLAY';
+    lastTs = 0;
+    if (playing) requestAnimationFrame(tick); // preflight-allow: interactive preview only
+  });
+  scrubber.addEventListener('input', () => {
+    playing = false;
+    playBtn.textContent = 'PLAY';
+    curT = parseFloat(scrubber.value);
+    readout.textContent = `${curT.toFixed(2).padStart(5, '0')}s / 60.00s`;
+    renderAt(curT);
+  });
+
+  renderAt(0);
+})();
+</script>
+</body>
+</html>

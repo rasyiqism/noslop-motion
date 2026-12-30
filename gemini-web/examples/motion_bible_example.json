@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "identity": {
+    "series_name": "Editorial Tech Essays",
+    "default_backend": "tier1_html_svg_canvas",
+    "default_fps": 24,
+    "formats": ["16:9", "9:16"]
+  },
+  "pantry_anchors": {
+    "base_style": "#39 Swiss Style",
+    "surface_flavor": "#60 Tactile Print-in-Motion",
+    "motion_school": "MG04 Swiss / Editorial Grid-Reflow",
+    "master_influence": "M09 Josef Muller-Brockmann",
+    "character_system": "NONE"
+  },
+  "palette": {
+    "id": "P01",
+    "ground_light": "#F3EFE6",
+    "ground_dark": "#0A0A0B",
+    "ink_primary": "#141413",
+    "ink_on_dark": "#F3EFE6",
+    "accent": "#E03124",
+    "highlight": "#F5D547",
+    "ratio": "60-30-10"
+  },
+  "typography": {
+    "display": "Space Grotesk",
+    "editorial_serif": "Instrument Serif",
+    "mono_telemetry": "Space Mono",
+    "fonts_css": "references/typography_pantry.md",
+    "min_headline_contrast": 7.0,
+    "max_words_per_headline": 7
+  },
+  "motion_physics": {
+    "primary_easing": "easeOutExpo",
+    "secondary_easing": "easeInOutQuart",
+    "tactile_step_fps": 12,
+    "hook_motion_deadline_s": 0.25
+  },
+  "signature_transitions": ["T01", "T02", "T03"],
+  "layout_family": {
+    "preferred": ["L01", "L02", "L03", "L04", "L05", "L11", "L13"],
+    "no_repeat_consecutive": true,
+    "min_whitespace_pct": 30
+  },
+  "lighting": {
+    "primary_2d_3d": "LT06",
+    "dramatic_accent": "LT01",
+    "bloom_intensity": 0.0,
+    "auto_exposure": false
+  },
+  "textures": {
+    "primary": "TX01",
+    "primary_opacity": 0.08,
+    "secondary": "TX03",
+    "secondary_scope": "shadows_only"
+  },
+  "audio_vo": {
+    "language": "id",
+    "tts_voice": "Charon",
+    "max_wps": 2.6,
+    "target_clip_lufs": -16.0,
+    "target_master_lufs": -14.0,
+    "true_peak_dbtp": -2.0,
+    "vo_duck_db": -12.0,
+    "bpm_range": [96, 124],
+    "default_groove": "editorial"
+  },
+  "safe_zones": {
+    "16:9": { "top": 64, "bottom": 64, "left": 80, "right": 80 },
+    "9:16": { "top": 220, "bottom": 360, "left": 64, "right": 150 },
+    "1:1": { "top": 72, "bottom": 72, "left": 72, "right": 72 }
+  },
+  "anti_slop_locks": {
+    "ban_em_dash": true,
+    "ban_backdrop_blur": true,
+    "ban_soft_card_shadow": true,
+    "ban_fe_turbulence": true,
+    "ban_math_random": true,
+    "ban_fade_up_only": true,
+    "require_preflight_pass": true,
+    "require_contact_sheet_qa": true
+  }
+}

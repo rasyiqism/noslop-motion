@@ -128,15 +128,26 @@ class FontBank(dict):
         return self.font("mono_bold", size)
 
 
+def _discover_system_ttfs() -> List[Path]:
+    roots = [Path("/usr/share/fonts"), Path("/usr/local/share/fonts"), Path.home() / ".fonts"]
+    found: List[Path] = []
+    for r in roots:
+        if r.exists():
+            found.extend(sorted(r.rglob("*.ttf")))
+    return found
+
+
 def load_fonts(fonts_dir: Optional[os.PathLike | str] = None) -> FontBank:
     """
-    Auto-load bundled offline OFL .ttf fonts from ../assets/fonts/.
+    Auto-load bundled offline OFL .ttf fonts from ../assets/fonts/, with automatic
+    fallback to installed Linux system TrueType fonts in Chrome-less/Gemini Web sandboxes.
     Returns a FontBank with keys: sans, sans_bold, serif, mono, mono_bold,
     plus every discovered stem name.
     """
     base = Path(fonts_dir).resolve() if fonts_dir else DEFAULT_FONTS_DIR
     ttfs = sorted(base.glob("*.ttf")) if base.exists() else []
-    by_lower = {p.name.lower(): p for p in ttfs}
+    search_pool = ttfs if ttfs else _discover_system_ttfs()
+    by_lower = {p.name.lower(): p for p in search_pool}
 
     def pick(*candidates: str) -> Optional[Path]:
         for c in candidates:
@@ -146,15 +157,30 @@ def load_fonts(fonts_dir: Optional[os.PathLike | str] = None) -> FontBank:
             for name, path in by_lower.items():
                 if cl in name:
                     return path
-        return ttfs[0] if ttfs else None
+        return search_pool[0] if search_pool else None
 
     mapping: Dict[str, Path] = {}
     role_picks = {
-        "sans": pick("SpaceGrotesk-Regular.ttf", "Inter-Regular.ttf", "Syne-Regular.ttf", "regular"),
-        "sans_bold": pick("SpaceGrotesk-Bold.ttf", "Inter-Bold.ttf", "Syne-Bold.ttf", "bold"),
-        "serif": pick("InstrumentSerif-Regular.ttf", "PlayfairDisplay-Bold.ttf", "serif"),
-        "mono": pick("SpaceMono-Regular.ttf", "JetBrainsMono-Regular.ttf", "mono"),
-        "mono_bold": pick("SpaceMono-Bold.ttf", "JetBrainsMono-Bold.ttf", "mono"),
+        "sans": pick(
+            "SpaceGrotesk-Regular.ttf", "Inter-Regular.ttf", "LiberationSans-Regular.ttf",
+            "NotoSans-Regular.ttf", "DejaVuSans.ttf", "FreeSans.ttf", "regular",
+        ),
+        "sans_bold": pick(
+            "SpaceGrotesk-Bold.ttf", "Inter-Bold.ttf", "LiberationSans-Bold.ttf",
+            "NotoSans-Bold.ttf", "DejaVuSans-Bold.ttf", "FreeSansBold.ttf", "bold",
+        ),
+        "serif": pick(
+            "InstrumentSerif-Regular.ttf", "PlayfairDisplay-Bold.ttf", "LiberationSerif-Regular.ttf",
+            "NotoSerif-Regular.ttf", "DejaVuSerif.ttf", "FreeSerif.ttf", "serif",
+        ),
+        "mono": pick(
+            "SpaceMono-Regular.ttf", "JetBrainsMono-Regular.ttf", "LiberationMono-Regular.ttf",
+            "NotoSansMono-Regular.ttf", "DejaVuSansMono.ttf", "FreeMono.ttf", "mono",
+        ),
+        "mono_bold": pick(
+            "SpaceMono-Bold.ttf", "JetBrainsMono-Bold.ttf", "LiberationMono-Bold.ttf",
+            "NotoSansMono-Bold.ttf", "DejaVuSansMono-Bold.ttf", "FreeMonoBold.ttf", "mono",
+        ),
     }
     for k, v in role_picks.items():
         if v is not None:

@@ -2,6 +2,15 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.7.0] - 2026-12-30
+
+Added a dedicated **`gemini-web/`** edition and flat-root **`noslop-motion-gemini-web.zip`** engineered to pass all **Gemini Web Skills** (`gemini.google.com -> Customize -> Skills -> Upload`) validation gates.
+
+### Gemini Web Native Edition (`gemini-web/` + `noslop-motion-gemini-web.zip`)
+- **Strict Google Support `17094296` Compliance:** Placed `SKILL.md` directly at the package root (`name: noslop-motion` kebab-case, colon-free single-line `description`), removed disallowed extensions (`.mp4`, `.ttf`, `.mjs`, `.gitignore`, extensionless `LICENSE`), removed external URL strings from `.py` scripts, and kept total file count at **`62` files** (`< 100` limit) and **`2.97 MiB`** (`< 100 MB` limit; largest file `162.9 KiB`).
+- **29 Labeled Contact-Sheet Boards (`gemini-web/assets/boards/*.jpg`):** Consolidated all `256` verified visual reference plates (`16` style boards, `4` master boards, `4` character boards, `1` motion board, `1` layout wireframe board, `1` lighting board, `1` texture board, `1` camera shot-scale diagram) with zero broken internal paths.
+- **System TrueType Font Fallback (`scripts/render_py.py`):** Upgraded `load_fonts()` to auto-discover installed Linux system TrueType fonts (`Liberation`, `Noto`, `DejaVu`, `FreeFont`) whenever bundled `.ttf` binaries are omitted.
+
 ## [1.6.0] - 2026-12-30
 
 Added the **Mandatory User Preview Gate** and converted `#56` / `#57` into `MIX-ONLY` active ingredients (`140/140` usable styles).

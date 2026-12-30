@@ -1,0 +1,805 @@
+#!/usr/bin/env python3
+"""
+Pure-Python Pillow + FFmpeg fallback video renderer for noslop-motion.
+Designed for Chrome-less / offline sandboxes (e.g. Gemini Web, ChatGPT Code Interpreter).
+
+Dependencies: Pillow (PIL) + ffmpeg (optional numpy for faster grain generation).
+
+Usage:
+  python3 scripts/render_py.py --demo --duration 2 --contact-sheet sheet.jpg
+  python3 scripts/render_py.py --demo --duration 2 --out demo.mp4
+  python3 scripts/render_py.py --scene my_scene.py --out out.mp4 \
+      [--duration 10] [--fps 24] [--aspect 16:9|9:16|1:1] \
+      [--audio audio.wav] [--contact-sheet sheet.jpg]
+
+Custom scene module interface:
+  Optional:
+    def setup(width, height, duration, fps, ctx): ...
+  Required:
+    def render_frame(t, duration, width, height, ctx) -> PIL.Image.Image
+    (Also supports 3-arg render_frame(t, width, height) or 2-arg render_frame(t, ctx).)
+"""
+
+from __future__ import annotations
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import argparse
+import hashlib
+import importlib.util
+import inspect
+import math
+import os
+import random
+import shutil
+import subprocess
+import time
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+from PIL import Image, ImageChops, ImageDraw, ImageFont
+
+try:
+    import numpy as np  # type: ignore
+except ImportError:
+    np = None  # Pure-Python fallback is used automatically
+
+
+ASPECT_PRESETS: Dict[str, Tuple[int, int]] = {
+    "16:9": (1280, 720),
+    "9:16": (720, 1280),
+    "1:1": (720, 720),
+}
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEFAULT_FONTS_DIR = (SCRIPT_DIR / ".." / "assets" / "fonts").resolve()
+
+
+# ---------------------------------------------------------------------------
+# Easing & Timing Helpers (importable by custom --scene modules)
+# ---------------------------------------------------------------------------
+
+def clamp(x: float, lo: float = 0.0, hi: float = 1.0) -> float:
+    return lo if x < lo else (hi if x > hi else x)
+
+
+def ease_out_expo(p: float) -> float:
+    """Snappy exponential ease-out, clamped to [0, 1]."""
+    p = clamp(p)
+    return 1.0 if p >= 1.0 else 1.0 - math.pow(2.0, -10.0 * p)
+
+
+def ease_out_back(p: float, overshoot: float = 1.70158) -> float:
+    """Editorial spring-like ease-out with subtle overshoot."""
+    p = clamp(p)
+    c3 = overshoot + 1.0
+    pm1 = p - 1.0
+    return 1.0 + c3 * (pm1 ** 3) + overshoot * (pm1 ** 2)
+
+
+def stepped_t(t: float, fps: float = 12.0) -> float:
+    """Quantize continuous time `t` to a stepped cadence (e.g. 12fps on-twos)."""
+    if fps <= 0:
+        return t
+    return math.floor(t * fps) / fps
+
+
+# ---------------------------------------------------------------------------
+# Offline Font Loader (auto-loads ../assets/fonts/*.ttf)
+# ---------------------------------------------------------------------------
+
+class FontBank(dict):
+    """
+    Dict of {role: Path} with cached PIL ImageFont helpers.
+    Supports both dict access (fonts['sans_bold']) and callable helpers (fonts.sans_bold(64)).
+    """
+
+    def __init__(self, mapping: Dict[str, Path]):
+        super().__init__(mapping)
+        self._cache: Dict[Tuple[str, int], ImageFont.FreeTypeFont] = {}
+
+    def font(self, role: str, size: int) -> ImageFont.FreeTypeFont:
+        size = max(6, int(round(size)))
+        key = (role, size)
+        if key not in self._cache:
+            path = self.get(role) or self.get("sans") or self.get("sans_bold")
+            if path and Path(path).exists():
+                self._cache[key] = ImageFont.truetype(str(path), size)
+            else:
+                self._cache[key] = ImageFont.load_default()
+        return self._cache[key]
+
+    def sans(self, size: int) -> ImageFont.FreeTypeFont:
+        return self.font("sans", size)
+
+    def sans_bold(self, size: int) -> ImageFont.FreeTypeFont:
+        return self.font("sans_bold", size)
+
+    def serif(self, size: int) -> ImageFont.FreeTypeFont:
+        return self.font("serif", size)
+
+    def mono(self, size: int) -> ImageFont.FreeTypeFont:
+        return self.font("mono", size)
+
+    def mono_bold(self, size: int) -> ImageFont.FreeTypeFont:
+        return self.font("mono_bold", size)
+
+
+def _discover_system_ttfs() -> List[Path]:
+    roots = [Path("/usr/share/fonts"), Path("/usr/local/share/fonts"), Path.home() / ".fonts"]
+    found: List[Path] = []
+    for r in roots:
+        if r.exists():
+            found.extend(sorted(r.rglob("*.ttf")))
+    return found
+
+
+def load_fonts(fonts_dir: Optional[os.PathLike | str] = None) -> FontBank:
+    """
+    Auto-load bundled offline OFL .ttf fonts from ../assets/fonts/, with automatic
+    fallback to installed Linux system TrueType fonts in Chrome-less/Gemini Web sandboxes.
+    Returns a FontBank with keys: sans, sans_bold, serif, mono, mono_bold,
+    plus every discovered stem name.
+    """
+    base = Path(fonts_dir).resolve() if fonts_dir else DEFAULT_FONTS_DIR
+    ttfs = sorted(base.glob("*.ttf")) if base.exists() else []
+    search_pool = ttfs if ttfs else _discover_system_ttfs()
+    by_lower = {p.name.lower(): p for p in search_pool}
+
+    def pick(*candidates: str) -> Optional[Path]:
+        for c in candidates:
+            cl = c.lower()
+            if cl in by_lower:
+                return by_lower[cl]
+            for name, path in by_lower.items():
+                if cl in name:
+                    return path
+        return search_pool[0] if search_pool else None
+
+    mapping: Dict[str, Path] = {}
+    role_picks = {
+        "sans": pick(
+            "SpaceGrotesk-Regular.ttf", "Inter-Regular.ttf", "LiberationSans-Regular.ttf",
+            "NotoSans-Regular.ttf", "DejaVuSans.ttf", "FreeSans.ttf", "regular",
+        ),
+        "sans_bold": pick(
+            "SpaceGrotesk-Bold.ttf", "Inter-Bold.ttf", "LiberationSans-Bold.ttf",
+            "NotoSans-Bold.ttf", "DejaVuSans-Bold.ttf", "FreeSansBold.ttf", "bold",
+        ),
+        "serif": pick(
+            "InstrumentSerif-Regular.ttf", "PlayfairDisplay-Bold.ttf", "LiberationSerif-Regular.ttf",
+            "NotoSerif-Regular.ttf", "DejaVuSerif.ttf", "FreeSerif.ttf", "serif",
+        ),
+        "mono": pick(
+            "SpaceMono-Regular.ttf", "JetBrainsMono-Regular.ttf", "LiberationMono-Regular.ttf",
+            "NotoSansMono-Regular.ttf", "DejaVuSansMono.ttf", "FreeMono.ttf", "mono",
+        ),
+        "mono_bold": pick(
+            "SpaceMono-Bold.ttf", "JetBrainsMono-Bold.ttf", "LiberationMono-Bold.ttf",
+            "NotoSansMono-Bold.ttf", "DejaVuSansMono-Bold.ttf", "FreeMonoBold.ttf", "mono",
+        ),
+    }
+    for k, v in role_picks.items():
+        if v is not None:
+            mapping[k] = v
+    for p in ttfs:
+        mapping[p.stem] = p
+
+    return FontBank(mapping)
+
+
+# ---------------------------------------------------------------------------
+# Deterministic Pre-Baked Film Grain (numpy accelerated + pure-Python fallback)
+# ---------------------------------------------------------------------------
+
+def make_grain_tile(w: int, h: int, seed: int = 42, intensity: int = 12) -> Image.Image:
+    """
+    Generate a deterministic monochrome grain tile (RGB, centered at 128)
+    suitable for soft-light / multiply-style subtle compositing via apply_grain().
+    Pre-bake once at startup for fast per-frame rendering.
+    """
+    intensity = max(1, min(64, int(intensity)))
+    if np is not None:
+        rng = np.random.default_rng(seed)
+        noise = rng.integers(-intensity, intensity + 1, size=(h, w), dtype=np.int16)
+        val = np.clip(128 + noise, 0, 255).astype(np.uint8)
+        rgb = np.stack([val, val, val], axis=-1)
+        return Image.fromarray(rgb, mode="RGB")
+
+    # Fast pure-Python fallback: tile a deterministic 128x128 patch across (w, h)
+    tw, th = min(w, 128), min(h, 128)
+    rng = random.Random(seed)
+    patch_bytes = bytes(
+        max(0, min(255, 128 + rng.randint(-intensity, intensity)))
+        for _ in range(tw * th)
+    )
+    patch = Image.frombytes("L", (tw, th), patch_bytes).convert("RGB")
+    if tw == w and th == h:
+        return patch
+    tile = Image.new("RGB", (w, h))
+    for y in range(0, h, th):
+        for x in range(0, w, tw):
+            tile.paste(patch, (x, y))
+    return tile
+
+
+def apply_grain(
+    img: Image.Image,
+    grain_tile: Image.Image,
+    offset: Tuple[int, int] = (0, 0),
+    strength: float = 1.0,
+) -> Image.Image:
+    """Composite a pre-baked centered-128 grain tile onto an RGB image."""
+    w, h = img.size
+    gw, gh = grain_tile.size
+    ox, oy = offset[0] % gw, offset[1] % gh
+    if (gw, gh) == (w, h) and ox == 0 and oy == 0:
+        shifted = grain_tile
+    else:
+        shifted = ImageChops.offset(grain_tile, ox, oy)
+        if (gw, gh) != (w, h):
+            shifted = shifted.resize((w, h), Image.Resampling.NEAREST)
+    # Soft additive/subtractive film grain around neutral 128:
+    # result = img + (shifted - 128) * strength
+    if np is not None:
+        a = np.asarray(img, dtype=np.int16)
+        g = np.asarray(shifted, dtype=np.int16) - 128
+        if strength != 1.0:
+            g = (g * strength).astype(np.int16)
+        out = np.clip(a + g, 0, 255).astype(np.uint8)
+        return Image.fromarray(out, mode="RGB")
+
+    # Pure-Python / PIL ImageChops fallback (zero per-pixel loops)
+    light = ImageChops.subtract(shifted, Image.new("RGB", (w, h), (128, 128, 128)))
+    dark = ImageChops.subtract(Image.new("RGB", (w, h), (128, 128, 128)), shifted)
+    if strength < 1.0:
+        light = light.point(lambda v: int(v * strength))
+        dark = dark.point(lambda v: int(v * strength))
+    return ImageChops.subtract(ImageChops.add(img, light), dark)
+
+
+# ---------------------------------------------------------------------------
+# Typography Helper: draw_text_fit
+# ---------------------------------------------------------------------------
+
+def _wrap_lines(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    max_width: int,
+) -> List[str]:
+    lines: List[str] = []
+    for para in text.split("\n"):
+        words = para.split(" ")
+        cur = ""
+        for word in words:
+            trial = word if not cur else f"{cur} {word}"
+            bbox = draw.textbbox((0, 0), trial, font=font)
+            if (bbox[2] - bbox[0]) <= max_width or not cur:
+                cur = trial
+            else:
+                lines.append(cur)
+                cur = word
+        lines.append(cur)
+    return lines
+
+
+def draw_text_fit(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    box: Tuple[int, int, int, int],
+    font_path: os.PathLike | str,
+    max_size: int = 120,
+    min_size: int = 12,
+    fill: Tuple[int, int, int] | str = (20, 20, 20),
+    align: str = "left",
+    valign: str = "top",
+    line_spacing: float = 1.15,
+    wrap: bool = True,
+) -> Tuple[ImageFont.FreeTypeFont, Tuple[int, int, int, int]]:
+    """
+    Fit text cleanly inside `box = (x, y, w, h)` using binary search on font size,
+    then draw it with zero clipping/overflow.
+    Returns (chosen_font, drawn_bbox).
+    """
+    bx, by, bw, bh = box
+    font_str = str(font_path)
+
+    def measure(sz: int) -> Tuple[ImageFont.FreeTypeFont, List[str], int, int, int]:
+        f = ImageFont.truetype(font_str, sz) if os.path.exists(font_str) else ImageFont.load_default()
+        lines = _wrap_lines(draw, text, f, bw) if wrap else text.split("\n")
+        ascent, descent = f.getmetrics() if hasattr(f, "getmetrics") else (sz, int(sz * 0.25))
+        line_h = max(1, int(round((ascent + descent) * line_spacing)))
+        max_w = 0
+        for ln in lines:
+            bb = draw.textbbox((0, 0), ln, font=f)
+            max_w = max(max_w, bb[2] - bb[0])
+        total_h = line_h * max(0, len(lines) - 1) + (ascent + descent)
+        return f, lines, max_w, total_h, line_h
+
+    lo, hi = min_size, max_size
+    best = measure(min_size)
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        cand = measure(mid)
+        if cand[2] <= bw and cand[3] <= bh:
+            best = cand
+            lo = mid + 1
+        else:
+            hi = mid - 1
+
+    font, lines, max_w, total_h, line_h = best
+    if valign == "center":
+        y = by + (bh - total_h) // 2
+    elif valign == "bottom":
+        y = by + bh - total_h
+    else:
+        y = by
+
+    start_y = y
+    for ln in lines:
+        bb = draw.textbbox((0, 0), ln, font=font)
+        lw = bb[2] - bb[0]
+        if align == "center":
+            x = bx + (bw - lw) // 2
+        elif align == "right":
+            x = bx + bw - lw
+        else:
+            x = bx
+        draw.text((x, y), ln, font=font, fill=fill)
+        y += line_h
+
+    return font, (bx, start_y, bx + max_w, start_y + total_h)
+
+
+# ---------------------------------------------------------------------------
+# Built-In --demo Scene (Swiss / Editorial Kinetic Typography)
+# ---------------------------------------------------------------------------
+
+def make_demo_scene() -> Tuple[Callable, Callable]:
+    """
+    Returns (setup_fn, render_fn) for a crisp 2-second Swiss/Editorial
+    typographic demo exercising all 3 bundled offline fonts, stepped motion,
+    ease_out_expo, ease_out_back, draw_text_fit, and pre-baked film grain.
+    """
+    state: Dict[str, Any] = {}
+
+    def setup(width: int, height: int, duration: float, fps: int, ctx: Dict[str, Any]) -> None:
+        state["grain"] = make_grain_tile(width, height, seed=42, intensity=9)
+
+    def render_frame(
+        t: float,
+        duration: float,
+        width: int,
+        height: int,
+        ctx: Dict[str, Any],
+    ) -> Image.Image:
+        fonts: FontBank = ctx["fonts"]
+        # Editorial warm archival paper palette
+        BG = (244, 241, 234)       # #F4F1EA warm stone paper
+        INK = (20, 20, 20)         # #141414 deep ink
+        MUTED = (108, 104, 96)     # #6C6860 archival slate
+        RULE = (212, 206, 194)     # #D4CEC2 hairline rule
+        ACCENT = (217, 56, 30)     # #D9381E Swiss vermilion
+
+        img = Image.new("RGB", (width, height), BG)
+        draw = ImageDraw.Draw(img)
+
+        pad = max(36, int(min(width, height) * 0.065))
+        progress = clamp(t / max(duration, 1e-6))
+        t_step = stepped_t(t, fps=12.0)
+
+        # Normalized phase curves
+        p_grid = ease_out_expo(t / 0.45)
+        p_title = ease_out_expo((t - 0.12) / 0.65)
+        p_serif = ease_out_expo((t - 0.35) / 0.65)
+        p_badge = ease_out_back((t - 0.55) / 0.55)
+        p_footer = ease_out_expo((t - 0.75) / 0.50)
+
+        # Top & bottom Swiss hairline grid rules animating across width
+        rule_w = int((width - 2 * pad) * p_grid)
+        top_y = pad + int(height * 0.065)
+        bot_y = height - pad - int(height * 0.075)
+        draw.line([(pad, top_y), (pad + rule_w, top_y)], fill=INK, width=2)
+        draw.line([(pad, bot_y), (pad + rule_w, bot_y)], fill=RULE, width=2)
+
+        # Subtle vertical column guide (1/3 Swiss grid)
+        col_x = pad + int((width - 2 * pad) * 0.68)
+        if width >= height:
+            col_h = int((bot_y - top_y) * p_grid)
+            draw.line([(col_x, top_y), (col_x, top_y + col_h)], fill=RULE, width=1)
+
+        # Header metadata (Space Mono Bold / Regular)
+        meta_size = max(14, int(min(width, height) * 0.022))
+        f_mono_b = fonts.mono_bold(meta_size)
+        f_mono = fonts.mono(meta_size)
+        draw.text((pad, pad), "NOSLOP // MOTION ENGINE", font=f_mono_b, fill=INK)
+        tc_text = f"OFFLINE PY  {t:05.2f}s / {duration:04.1f}s"
+        tc_bb = draw.textbbox((0, 0), tc_text, font=f_mono)
+        draw.text((width - pad - (tc_bb[2] - tc_bb[0]), pad), tc_text, font=f_mono, fill=MUTED)
+
+        # Vermilion kinetic index block (stepped pulse on 12fps)
+        dot_r = max(6, int(min(width, height) * 0.012))
+        pulse = 1.0 + 0.14 * math.sin(t_step * math.pi * 4.0)
+        r = int(dot_r * pulse * clamp(p_badge, 0.0, 1.3))
+        if r > 0:
+            cx, cy = pad + dot_r, top_y + int((bot_y - top_y) * 0.11)
+            draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=ACCENT)
+            draw.text(
+                (cx + dot_r * 2 + 6, cy - meta_size // 2 - 2),
+                "ISSUE 01  ·  PURE-PYTHON FALLBACK",
+                font=f_mono_b,
+                fill=ACCENT,
+            )
+
+        # Hero Display Headline (Space Grotesk Bold) with crisp vertical reveal
+        hero_top = top_y + int((bot_y - top_y) * 0.21)
+        hero_h = int((bot_y - top_y) * 0.36)
+        hero_w = (col_x - pad - 28) if width >= height else (width - 2 * pad)
+        slide_y = int((1.0 - p_title) * 42)
+        draw_text_fit(
+            draw,
+            "ZERO-CHROME\nEDITORIAL MOTION",
+            (pad, hero_top + slide_y, hero_w, hero_h),
+            fonts["sans_bold"],
+            max_size=110,
+            min_size=24,
+            fill=INK,
+            align="left",
+            valign="top",
+            line_spacing=1.02,
+            wrap=False,
+        )
+
+        # Editorial Serif Sub-statement (Instrument Serif)
+        serif_top = hero_top + int(hero_h * 0.96) + int((1.0 - p_serif) * 28)
+        serif_h = int((bot_y - top_y) * 0.26)
+        if p_serif > 0.02:
+            draw_text_fit(
+                draw,
+                "Crafted with bundled OFL typography, deterministic film grain, and direct FFmpeg piping.",
+                (pad, serif_top, hero_w, serif_h),
+                fonts["serif"],
+                max_size=46,
+                min_size=18,
+                fill=MUTED,
+                align="left",
+                valign="top",
+                line_spacing=1.18,
+                wrap=True,
+            )
+
+        # Right-hand Swiss Spec Column (landscape) or Accent Bar (portrait/square)
+        if width >= height:
+            rx = col_x + 28
+            rw = width - pad - rx
+            ry = top_y + int((bot_y - top_y) * 0.10)
+            specs = [
+                ("SANS", "Space Grotesk 400/700"),
+                ("SERIF", "Instrument Serif 400"),
+                ("MONO", "Space Mono 400/700"),
+                ("PIPE", f"{width}x{height} @ {ctx['fps']}fps"),
+            ]
+            row_h = int((bot_y - top_y) * 0.17)
+            for idx, (label, val) in enumerate(specs):
+                p_row = ease_out_expo((t - (0.20 + idx * 0.12)) / 0.45)
+                if p_row <= 0.01:
+                    continue
+                y_pos = ry + idx * row_h + int((1.0 - p_row) * 18)
+                draw.text((rx, y_pos), label, font=fonts.mono_bold(max(12, meta_size - 2)), fill=ACCENT)
+                draw_text_fit(
+                    draw,
+                    val,
+                    (rx, y_pos + meta_size + 4, rw, row_h - meta_size),
+                    fonts["sans"],
+                    max_size=24,
+                    min_size=13,
+                    fill=INK,
+                    wrap=True,
+                )
+                if idx < len(specs) - 1:
+                    line_y = y_pos + row_h - 10
+                    draw.line([(rx, line_y), (rx + int(rw * p_row), line_y)], fill=RULE, width=1)
+
+        # Footer progress rail + kinetic counter
+        rail_y = bot_y + int((height - pad - bot_y) * 0.45)
+        rail_w = width - 2 * pad
+        draw.rectangle([pad, rail_y, pad + rail_w, rail_y + 4], fill=RULE)
+        fill_w = max(4, int(rail_w * progress))
+        draw.rectangle([pad, rail_y, pad + fill_w, rail_y + 4], fill=ACCENT)
+
+        if p_footer > 0.01:
+            foot_y = rail_y + 12
+            draw.text(
+                (pad, foot_y),
+                "PIL + FFMPEG  //  100% OFFLINE",
+                font=fonts.mono(max(12, meta_size - 2)),
+                fill=MUTED,
+            )
+            pct_str = f"{int(round(progress * 100)):03d}%"
+            pbb = draw.textbbox((0, 0), pct_str, font=f_mono_b)
+            draw.text((width - pad - (pbb[2] - pbb[0]), foot_y), pct_str, font=f_mono_b, fill=INK)
+
+        # Apply subtle stepped deterministic grain (shifts at 12fps for organic celluloid feel)
+        grain = state.get("grain")
+        if grain is not None:
+            step_idx = int(t_step * 12.0)
+            img = apply_grain(img, grain, offset=((step_idx * 37) % width, (step_idx * 53) % height), strength=0.85)
+
+        return img
+
+    return setup, render_frame
+
+
+# ---------------------------------------------------------------------------
+# Scene Loader & Invocation Wrapper
+# ---------------------------------------------------------------------------
+
+def load_scene_module(scene_path: str) -> Tuple[Optional[Callable], Callable, str]:
+    p = Path(scene_path).resolve()
+    if not p.exists():
+        raise FileNotFoundError(f"Scene file not found: {p}")
+    spec = importlib.util.spec_from_file_location("noslop_user_scene", str(p))
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Could not load scene module: {p}")
+    mod = importlib.util.module_from_spec(spec)
+    # Allow user scene to `import render_py` effortlessly
+    if str(SCRIPT_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPT_DIR))
+    spec.loader.exec_module(mod)
+    if not hasattr(mod, "render_frame"):
+        raise AttributeError(f"Scene {p.name} must define a render_frame(...) function")
+    setup_fn = getattr(mod, "setup", None)
+    return setup_fn, mod.render_frame, p.name
+
+
+def invoke_render_frame(
+    render_fn: Callable,
+    t: float,
+    duration: float,
+    width: int,
+    height: int,
+    ctx: Dict[str, Any],
+) -> Image.Image:
+    sig = inspect.signature(render_fn)
+    params = list(sig.parameters.values())
+    has_varargs = any(p.kind == inspect.Parameter.VAR_POSITIONAL for p in params)
+    n = 5 if has_varargs else len(params)
+    if n >= 5:
+        frame = render_fn(t, duration, width, height, ctx)
+    elif n == 4:
+        frame = render_fn(t, duration, width, height)
+    elif n == 3:
+        frame = render_fn(t, width, height)
+    elif n == 2:
+        frame = render_fn(t, ctx)
+    else:
+        frame = render_fn(t)
+
+    if not isinstance(frame, Image.Image):
+        raise TypeError(f"render_frame must return PIL.Image.Image, got {type(frame)}")
+    if frame.mode != "RGB":
+        frame = frame.convert("RGB")
+    if frame.size != (width, height):
+        frame = frame.resize((width, height), Image.Resampling.LANCZOS)
+    return frame
+
+
+# ---------------------------------------------------------------------------
+# 3x3 QA Contact Sheet Renderer (< 1 second)
+# ---------------------------------------------------------------------------
+
+def render_contact_sheet(
+    render_fn: Callable,
+    out_path: str,
+    duration: float,
+    fps: int,
+    width: int,
+    height: int,
+    ctx: Dict[str, Any],
+    scene_label: str,
+) -> float:
+    t0 = time.perf_counter()
+    total_frames = max(1, int(round(duration * fps)))
+    n_tiles = 9
+    cols, rows = 3, 3
+
+    # Choose 9 evenly spaced frame indices across [0, total_frames - 1]
+    if total_frames == 1:
+        indices = [0] * n_tiles
+    else:
+        indices = [int(round(i * (total_frames - 1) / (n_tiles - 1))) for i in range(n_tiles)]
+
+    # Tile dimensions scaled to crisp ~420px wide (or proportional for 9:16)
+    tile_w = 420 if width >= height else 270
+    tile_h = max(120, int(round(tile_w * (height / width))))
+    label_h = 28
+    gap = 12
+    header_h = 44
+
+    sheet_w = cols * tile_w + (cols + 1) * gap
+    sheet_h = header_h + rows * (tile_h + label_h) + (rows + 1) * gap
+    sheet = Image.new("RGB", (sheet_w, sheet_h), (18, 18, 20))
+    draw = ImageDraw.Draw(sheet)
+
+    fonts: FontBank = ctx["fonts"]
+    f_hdr = fonts.mono_bold(15)
+    f_lbl = fonts.mono(13)
+
+    header_txt = f"QA CONTACT SHEET  |  {scene_label}  |  {width}x{height} @ {fps}fps  |  {duration:.2f}s"
+    draw.text((gap, 13), header_txt, font=f_hdr, fill=(238, 235, 228))
+
+    for i, f_idx in enumerate(indices):
+        t = f_idx / float(fps)
+        frame = invoke_render_frame(render_fn, t, duration, width, height, ctx)
+        thumb = frame.resize((tile_w, tile_h), Image.Resampling.BILINEAR)
+
+        r, c = divmod(i, cols)
+        x = gap + c * (tile_w + gap)
+        y = header_h + gap + r * (tile_h + label_h + gap)
+        sheet.paste(thumb, (x, y))
+
+        # Tile label strip
+        draw.rectangle([x, y + tile_h, x + tile_w, y + tile_h + label_h], fill=(28, 28, 32))
+        lbl = f"#{i + 1:02d}  f{f_idx:04d}  t={t:05.2f}s"
+        draw.text((x + 8, y + tile_h + 6), lbl, font=f_lbl, fill=(210, 206, 198))
+
+    out_p = Path(out_path)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(str(out_p), format="JPEG", quality=92, optimize=True)
+    return time.perf_counter() - t0
+
+
+# ---------------------------------------------------------------------------
+# Streaming RGB -> FFmpeg MP4 Pipe (zero temp PNG bloat)
+# ---------------------------------------------------------------------------
+
+def render_video_pipe(
+    render_fn: Callable,
+    out_path: str,
+    duration: float,
+    fps: int,
+    width: int,
+    height: int,
+    ctx: Dict[str, Any],
+    audio_path: Optional[str] = None,
+) -> Tuple[int, float]:
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        raise RuntimeError("ffmpeg binary not found in PATH")
+
+    out_p = Path(out_path)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+
+    cmd = [
+        ffmpeg_bin,
+        "-y",
+        "-loglevel", "error",
+        "-f", "rawvideo",
+        "-vcodec", "rawvideo",
+        "-pix_fmt", "rgb24",
+        "-s", f"{width}x{height}",
+        "-r", str(fps),
+        "-i", "-",
+    ]
+
+    if audio_path:
+        ap = Path(audio_path)
+        if not ap.exists():
+            raise FileNotFoundError(f"Audio file not found: {ap}")
+        cmd += ["-i", str(ap)]
+
+    cmd += [
+        "-c:v", "libx264",
+        "-pix_fmt", "yuv420p",
+        "-crf", "18",
+        "-preset", "fast",
+        "-movflags", "+faststart",
+    ]
+
+    if audio_path:
+        cmd += ["-c:a", "aac", "-b:a", "192k", "-ac", "2", "-shortest"]
+
+    cmd += [str(out_p)]
+
+    total_frames = max(1, int(round(duration * fps)))
+    t0 = time.perf_counter()
+
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+    assert proc.stdin is not None
+    try:
+        for f_idx in range(total_frames):
+            t = f_idx / float(fps)
+            frame = invoke_render_frame(render_fn, t, duration, width, height, ctx)
+            proc.stdin.write(frame.tobytes())
+        proc.stdin.close()
+    except BrokenPipeError:
+        pass
+
+    stderr_bytes = proc.stderr.read() if proc.stderr else b""
+    ret = proc.wait()
+    if ret != 0:
+        raise RuntimeError(f"ffmpeg failed (code {ret}): {stderr_bytes.decode('utf-8', errors='replace')}")
+
+    return total_frames, time.perf_counter() - t0
+
+
+# ---------------------------------------------------------------------------
+# CLI Entrypoint
+# ---------------------------------------------------------------------------
+
+def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Pure-Python Pillow + FFmpeg renderer for noslop-motion (Chrome-less fallback)."
+    )
+    parser.add_argument("--scene", type=str, default=None, help="Path to custom Python scene module (.py)")
+    parser.add_argument("--demo", action="store_true", help="Render built-in Swiss/Editorial typographic demo scene")
+    parser.add_argument("--out", type=str, default=None, help="Output MP4 file path")
+    parser.add_argument("--duration", type=float, default=10.0, help="Duration in seconds (default: 10)")
+    parser.add_argument("--fps", type=int, default=24, help="Frames per second (default: 24)")
+    parser.add_argument("--aspect", choices=list(ASPECT_PRESETS.keys()), default="16:9", help="Aspect preset (default: 16:9)")
+    parser.add_argument("--width", type=int, default=None, help="Override output width (even integer)")
+    parser.add_argument("--height", type=int, default=None, help="Override output height (even integer)")
+    parser.add_argument("--audio", type=str, default=None, help="Optional audio file (.wav/.mp3/.m4a) muxed as AAC stereo")
+    parser.add_argument("--contact-sheet", type=str, default=None, help="Render a 9-frame labeled 3x3 QA contact sheet (.jpg)")
+    parser.add_argument("--fonts-dir", type=str, default=None, help="Override offline fonts directory")
+    return parser.parse_args(argv)
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    args = parse_args(argv)
+
+    if not args.demo and not args.scene:
+        print("Error: specify either --scene <scene.py> or --demo", file=sys.stderr)
+        return 2
+    if not args.out and not args.contact_sheet:
+        print("Error: specify at least one of --out <out.mp4> or --contact-sheet <sheet.jpg>", file=sys.stderr)
+        return 2
+
+    preset_w, preset_h = ASPECT_PRESETS[args.aspect]
+    width = args.width or preset_w
+    height = args.height or preset_h
+    # Enforce even dimensions for H.264 yuv420p
+    width -= width % 2
+    height -= height % 2
+
+    fonts = load_fonts(args.fonts_dir)
+    ctx: Dict[str, Any] = {
+        "fonts": fonts,
+        "width": width,
+        "height": height,
+        "duration": args.duration,
+        "fps": args.fps,
+        "aspect": args.aspect,
+        "numpy": np is not None,
+    }
+
+    if args.demo:
+        setup_fn, render_fn = make_demo_scene()
+        scene_label = "built-in --demo"
+    else:
+        setup_fn, render_fn, scene_label = load_scene_module(args.scene)
+
+    if setup_fn is not None:
+        setup_fn(width, height, args.duration, args.fps, ctx)
+
+    if args.contact_sheet:
+        elapsed = render_contact_sheet(
+            render_fn, args.contact_sheet, args.duration, args.fps, width, height, ctx, scene_label
+        )
+        print(f"[contact-sheet] {args.contact_sheet} (9 frames, 3x3) in {elapsed:.2f}s")
+
+    if args.out:
+        n_frames, elapsed = render_video_pipe(
+            render_fn, args.out, args.duration, args.fps, width, height, ctx, audio_path=args.audio
+        )
+        print(f"[video] {args.out} ({width}x{height} @ {args.fps}fps, {n_frames} frames) in {elapsed:.2f}s")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -94,19 +94,26 @@ git clone https://github.com/rasyiqism/noslop-motion.git .claude/skills/noslop-m
 
 For Cursor or Codex, copy the same directory into your configured workspace skill folder (for example `.agents/skills/noslop-motion` or `.cursor/skills/noslop-motion`).
 
-### Gemini Web or ChatGPT Code Interpreter
+### Gemini Web (`gemini.google.com` -> Customize -> Skills)
 
-Chrome is usually unavailable in browser-hosted code sandboxes. Package the repository as a zip and use the pure-Python Pillow renderer:
+Gemini Web Skills has strict upload rules: `SKILL.md` must sit directly in the root folder (not nested inside a wrapper directory), `name` must be lowercase kebab-case (`noslop-motion`), total files must stay under `100`, and `.mp4`, `.ttf`, `.mjs`, and dotfiles are disallowed.
 
-```bash
-zip -r noslop-motion.zip noslop-motion -x "*/.git/*"
-```
+Use the dedicated **`gemini-web/`** edition (`62` files, `2.97 MiB`, all `256` visual plates consolidated into `29` labeled boards in `gemini-web/assets/boards/`):
 
-Upload `noslop-motion.zip` to your chat session, ask the agent to unzip it and follow `SKILL.md`, and render with `scripts/render_py.py`:
+- **Option A (1-Click ZIP Upload):** Download [**`noslop-motion-gemini-web.zip`**](https://github.com/rasyiqism/noslop-motion/releases/latest/download/noslop-motion-gemini-web.zip) from the latest GitHub Release, then open `gemini.google.com -> Customize -> Skills -> Create -> Upload` and select the `.zip` file.
+- **Option B (Direct Folder Upload):** Clone this repo, open `gemini.google.com -> Customize -> Skills -> Create -> Upload`, and select the **`gemini-web/`** folder directly (do **not** select the outer repo root).
+- **Option C (Build Flat-Root ZIP Locally):**
+  ```bash
+  cd gemini-web && zip -r ../noslop-motion-gemini-web.zip .
+  ```
+
+### ChatGPT Code Interpreter / Other Browser Python Sandboxes
+
+Upload `noslop-motion-gemini-web.zip` into your chat session and render via `scripts/render_py.py` (auto-discovers installed Linux system TrueType fonts when `.ttf` files are omitted):
 
 ```bash
 python3 scripts/render_py.py --scene scene.py --aspect 16:9 --duration 30 --contact-sheet qa_sheet.jpg
-# Inspect qa_sheet.jpg before rendering the full MP4
+# Inspect qa_sheet.jpg and confirm User Preview Gate before rendering the full MP4
 python3 scripts/render_py.py --scene scene.py --aspect 16:9 --duration 30 --audio audio.wav --out video.mp4
 ```
 
