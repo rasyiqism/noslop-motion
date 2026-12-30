@@ -108,6 +108,29 @@ The following 12 3-beat motion choreography storyboard references (`640x260`, JP
 | `assets/motion/mg11_fui_telemetry.jpg` | MG11 FUI & Telemetry Motion 3-beat storyboard (Boot Cascade -> Radial HUD Lock -> Wireframe Live) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
 | `assets/motion/mg12_acid_brutalist.jpg` | MG12 Anti-Design / Acid & Brutalist Motion 3-beat storyboard (Acid Slab -> 2F Invert Flash -> Edge Collision) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
 
+## Anti-Slop Layout Wireframes (`assets/layouts/`)
+
+The following 16 Swiss-editorial architectural wireframe references (`640x360`, JPEG q85) were authored and rendered locally with HTML/SVG + Chrome CDP under CC0:
+
+| Local Asset | Description | License | Source |
+|---|---|---|---|
+| `assets/layouts/l01_swiss_6col.jpg` | L01 Asymmetric 6-Col Swiss architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l02_split_50_50.jpg` | L02 Hard Split 50/50 architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l03_split_70_30.jpg` | L03 Asymmetric Split 70/30 architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l04_scale_contrast.jpg` | L04 Extreme Scale Contrast architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l05_negative_space.jpg` | L05 Negative Space Ma > 60% architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l06_diagonal_tension.jpg` | L06 Diagonal Axis Tension architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l07_frame_in_frame.jpg` | L07 Frame-Within-Frame architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l08_poster_bleed.jpg` | L08 Full-Bleed Poster Edge architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l09_editorial_zflow.jpg` | L09 Editorial Z-Flow architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l10_stacked_bands.jpg` | L10 Stacked Monumental Bands architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l11_data_band.jpg` | L11 Full-Bleed Data Band architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l12_archival_pinboard.jpg` | L12 Archival Pinboard Collage architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l13_l_frame.jpg` | L13 L-Frame Caption Anchor architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l14_comic_panels.jpg` | L14 Comic Gutter Multi-Panel architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l15_rule_of_thirds.jpg` | L15 Rule-of-Thirds Hero architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/layouts/l16_corner_index.jpg` | L16 Offset Corner Index architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+
 ## Bundled Offline Fonts (`assets/fonts/`)
 
 The bundled offline font families in `assets/fonts/` (wired via `assets/fonts/fonts.css`) are distributed under the SIL Open Font License 1.1. Full license text and copyright notices are included in `assets/fonts/OFL_LICENSES.txt`.

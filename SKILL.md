@@ -24,9 +24,9 @@ A portable, engine-agnostic **art direction & cooking engine** for studio-grade 
 | Shelf | File | What You Pick From It |
 |---|---|---|
 | **1. Visual Art Styles (140)** | `references/140_art_styles.md` + `assets/styles/` | 1 Structural Base + 1 Surface Flavor + 1 Motion Spice (max 3; never `#56`/`#57`); 138 verified JPGs (`#001-#102`, `#105-#140`) + 2 text recipes (`#103-#104`; inspect only the 2-3 chosen JPGs; see `assets/ATTRIBUTION.md`) |
-| **2. Motion & Transitions** | `references/motion_and_transitions.md` + `assets/motion/` | **12 Motion Graphic Choreography Schools (`MG01 - MG12`)** with 12 verified 3-beat storyboard JPGs (`mg01..mg12`), physics (`easeOutExpo`, `hardSnap`, `12fps`), 7 transitions (`match-cut`, `shutter`, `inversion-flash`, `whip-pan`), 2D `#camera` grammar (3D camera rules live in `references/engine_adapters.md`) |
+| **2. Motion & Transitions** | `references/motion_and_transitions.md` + `assets/motion/` | **12 Motion Graphic Choreography Schools (`MG01 - MG12`)** with 12 verified 3-beat storyboard JPGs (`mg01..mg12`), physics (`easeOutExpo`, `hardSnap`, `12fps`), **16 transitions (`T01 - T16`)** + Anti-Monotony Rotation Rule, 2D `#camera` grammar (3D camera rules live in `references/engine_adapters.md`) |
 | **3. Pacing & Story** | `references/pacing_and_story.md` | `Fast-Fast-Hold` rhythm, 0-3s Hook rule, Story Blueprints (60s Explainer, 15-30s Reels, Vox Data Story) |
-| **4. Framing & Formats** | `references/framing_and_formats.md` | 6 anti-centered layouts + `16:9` / `9:16` / `1:1` safe-zone margins |
+| **4. Framing & Formats** | `references/framing_and_formats.md` + `assets/layouts/` | **16 Anti-Slop Layout Blueprints (`L01 - L16`)** with 16 verified wireframe JPGs (`l01..l16`), Anti-Slop Layout Gate (`No-Repeat`, `>= 30%` whitespace), and `16:9` / `9:16` / `1:1` safe-zone margins |
 | **5. Explainer Primitives** | `references/explainer_primitives.md` | Stepped charts, timelines, node-flow diagrams, before/after wipes, highlighters |
 | **6. Audio & VO Sync** | `references/vo_directing.md` + `scripts/vo_assemble.py` + `scripts/audio_synth.py` + `examples/vo_script_example.json` + `examples/cues_example.json` + `examples/vo_timestamps_example.json` | Studio VO pacing (`2.2-2.8 wps`, breath air), `--check-script` linter, per-act EBU R128 (`-16 LUFS`) `locked`/`vo-first` WAV assembly (WAV/MP3/M4A + raw 24kHz PCM), 9 procedural SFX (`slam`, `click`, `swish`, `paper_tear`, `retro_click`, `chime`, `snare`, `riser`, `tape_stop`), room-tone, `--vo` auto-ducking |
 | **7. Typography Pantry** | `references/typography_pantry.md` + `assets/fonts/fonts.css` | Bundled offline OFL fonts (`Space Grotesk`, `Instrument Serif`, `Space Mono`), offline-safe system font pairings, tight display leading/tracking ratios, `fc-list` check |
@@ -43,15 +43,15 @@ Never reuse a canned template. Cook every video fresh from the 13 shelves:
 
 1. **Visual Ingredients (`references/140_art_styles.md` + `assets/styles/`):** Pick **1 Structural Base + 1 Surface Flavor + 1 Optional Motion Spice** (max 3; never `#56`/`#57` unless parodying slop). Open ONLY those 2-3 individual JPGs (`#001-#102`, `#105-#140`; `#103-#104` are text recipes).
 2. **Master Technique (`references/50_master_artists.md` + `assets/masters/`):** Pick **1 Master Technique** (`M01 - M50`) and inspect its individual JPG (`M01-M30`, `M47`; remaining 19 are text recipes).
-3. **Motion Choreography School (`references/motion_and_transitions.md` + `assets/motion/`):** Pick **1 Choreography School (`MG01 - MG12`)** as raw motion direction (inspect its 3-beat storyboard JPG in `assets/motion/`, plus timing DNA, camera/cut mechanics, and code primitives), 1 Physics Profile, and 2-3 transitions.
-4. **Palette, Fonts & Format:** Pick 1 palette (`references/color_palettes.md`, 60-30-10), 1 font pairing (`references/typography_pantry.md`), and 1 format (`16:9`, `9:16`, or `1:1` per `references/framing_and_formats.md`).
+3. **Motion Choreography School (`references/motion_and_transitions.md` + `assets/motion/`):** Pick **1 Choreography School (`MG01 - MG12`)** as raw motion direction (inspect its 3-beat storyboard JPG in `assets/motion/`, plus timing DNA, camera/cut mechanics, and code primitives), 1 Physics Profile, and 2-4 rotating transitions (`T01 - T16`).
+4. **Layout, Palette, Fonts & Format:** Pick alternating **Layout Blueprints (`L01 - L16`)** from `references/framing_and_formats.md` (inspect chosen wireframes in `assets/layouts/`; never repeat consecutively), 1 palette (`references/color_palettes.md`, 60-30-10), 1 font pairing (`references/typography_pantry.md`), and 1 format (`16:9`, `9:16`, or `1:1`).
 5. **Optional Character (`references/character_rigging.md` + `assets/characters/`):** Pick 1 skeleton/style and skin it fresh to match your recipe. Pure abstract styles use **NONE** (or `C08`).
    - **2D code & sprite pipelines:** `C01-C22`, `C33-C44`, `C47-C48`, `C54-C56`.
    - **3D / DCC-only engines (Tier 3/4: Blender, Unreal, Godot, Three.js):** `C23-C32`, `C45-C46`, `C49-C53` (never fake in SVG!).
 6. **Execution Backend (`references/engine_adapters.md`):** Default to **Tier 1 (Zero-Dep HTML/SVG -> Chrome CDP -> FFmpeg)** unless the user explicitly asks for or has installed **Tier 2** (Remotion/Motion Canvas/Manim), **Tier 3** (Three.js/Babylon/PlayCanvas), or **Tier 4** (Blender `bpy`/MCP, Unreal MRQ/MCP, Godot 4).
 
 Declare your recipe in 1 line before building:
-> `Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN] | Backend: [Tier/Engine] | Format: 16:9/9:16/1:1 | Palette: [name/hex].`
+> `Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN] | Layout: [LNN/LNN...] | Transitions: [TNN/TNN...] | Backend: [Tier/Engine] | Format: 16:9/9:16/1:1 | Palette: [name/hex].`
 
 ## Step 2: Execute on Chosen Backend
 
@@ -91,7 +91,7 @@ Before delivering any video or scene code, verify ALL items pass:
 
 - **Zero 2D Slop Surfaces:** No `#0F172A` slate dark default, no blue/purple radial glow, no `backdrop-filter` glassmorphism, no soft floating `box-shadow`, no 40px tech background grid.
 - **Zero 3D/DCC Slop (Tiers 3-4):** No default plastic glossy PBR, no aimless 360-degree camera orbit, no generic dark-void cyan/purple rim lights, no unmotivated bloom (`BloomIntensity = 0.0` default).
-- **Zero Slop Copy & Motion:** Max 4-7 words per headline, zero AI buzzwords/emoji/em-dashes, no `opacity` + `translateY(40px)` fade-ups, no two consecutive scenes sharing identical layout/ground, motion starts within `0.25s`.
+- **Zero Slop Copy, Layout & Motion:** Max 4-7 words per headline, zero AI buzzwords/emoji/em-dashes, no `opacity` fade-ups or cross-dissolves, no consecutive `LNN` layout or `TNN` transition repeats (`>= 30%` whitespace floor), motion starts within `0.25s`.
 - **Recipe & Safe-Zone Discipline:** Max 3 visual ingredients; 60-30-10 color balance; text stays strictly inside format safe zones (`9:16` avoids bottom `360px` and right `150px`).
 - **Pre-Render QA & Verification:** `scripts/preflight_check.py` exits `0`, `qa_sheet.jpg` was visually inspected via `read_file` with zero clipped or overlapping elements, video includes synced stereo audio (`audio.wav`), and `ffprobe` confirms exact duration and streams.
 

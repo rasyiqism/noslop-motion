@@ -18,17 +18,17 @@ Most agent-generated motion graphics converge on the same look: `#0F172A` dark s
 `noslop-motion` ships zero canned scene presets. Before writing a line of animation code, the agent cooks a fresh 1-line recipe from raw pantry ingredients:
 
 ```text
-Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN] | Backend: [Tier/Engine] | Format: 16:9/9:16/1:1 | Palette: [name/hex]
+Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN] | Layout: [LNN/LNN...] | Transitions: [TNN/TNN...] | Backend: [Tier/Engine] | Format: 16:9/9:16/1:1 | Palette: [name/hex]
 ```
 
-- **2-3 Ingredient Mixing Law:** Pick 1 Structural Base, 1 Surface Flavor, and at most 1 Optional Motion Spice from `references/140_art_styles.md` (maximum 3 visual styles; never `#56` or `#57` unless explicitly parodying slop). Open only those 2-3 individual JPG references instead of scanning the entire catalog. Combine them with 1 Master Technique (`M01`-`M50`), 1 Motion Choreography School (`MG01`-`MG12`), 1 WCAG AA palette (`60-30-10` ground/ink/accent balance), 1 font pairing, and an optional Character System.
+- **2-3 Ingredient Mixing Law:** Pick 1 Structural Base, 1 Surface Flavor, and at most 1 Optional Motion Spice from `references/140_art_styles.md` (maximum 3 visual styles; never `#56` or `#57` unless explicitly parodying slop). Open only those 2-3 individual JPG references instead of scanning the entire catalog. Combine them with 1 Master Technique (`M01`-`M50`), 1 Motion Choreography School (`MG01`-`MG12`), alternating Layout Blueprints (`L01`-`L16`), rotating Transitions (`T01`-`T16`), 1 WCAG AA palette (`60-30-10` ground/ink/accent balance), 1 font pairing, and an optional Character System.
 - **Anti-Slop Gate (2D):** Rejects `#0F172A` dark defaults, blue/purple radial glow, `backdrop-filter` glassmorphism, floating `box-shadow` cards, 40px tech grids, full-screen `<feTurbulence>`, and `opacity + translateY` fade-ups. Requires motion within `0.25s`, 4-7 words per headline, zero AI buzzwords, zero em dashes, and strict format safe zones (`9:16` clears the bottom `360px` and right `150px`).
 - **Anti-Slop Gate (3D / DCC):** Rejects default glossy plastic PBR (`roughness: 0.5`), aimless 360-degree camera orbits, pitch-black cyan/purple rim lighting, and unmotivated bloom (`BloomIntensity = 0.0` by default). Favors toon/print/matte materials, motivated camera moves, and stepped 12fps keyframing on twos when matching tactile styles.
 - **Why Zero Canned Presets Matters:** Because the agent composes structure, surface, typography, and choreography from separate shelves on every run, two videos built with this skill do not share the same layout, easing curve, or palette.
 
 ## What's Inside
 
-13 creative pantry shelves (14 reference docs in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and 215 verified visual reference JPGs resized to `<= 640px` wide.
+13 creative pantry shelves (14 reference docs in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and 231 verified visual reference JPGs resized to `<= 640px` wide.
 
 ### Pantry Shelves & Verified Assets
 
@@ -37,14 +37,14 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 | **140 Art Styles** | `references/140_art_styles.md` + `assets/styles/` | 138 verified JPGs (`#001`-`#102`, `#105`-`#140`, `<= 640px`) + 2 text recipes (`#103`-`#104`) |
 | **50 Master Artists** | `references/50_master_artists.md` + `assets/masters/` | 31 verified JPGs (`M01`-`M30`, `M47`) + 19 text recipes covering film title, print, and motion masters |
 | **56 Character Systems** | `references/character_rigging.md` + `assets/characters/` | 22 code-native 2D rigs (`C01`-`C22`), 10 3D/DCC archetypes (`C23`-`C32`), 8 master styles (`C33`-`C40`), 16 game/streaming/hybrid pipelines (`C41`-`C56`); 34 verified JPGs + 22 text recipes |
-| **12 Motion Schools** | `references/motion_and_transitions.md` + `assets/motion/` | `MG01`-`MG12` choreography schools with 12 verified 3-beat storyboard JPGs, physics profiles (`easeOutExpo`, `hardSnap`, `12fps`), 7 transitions, and 2D `#camera` grammar |
-| **Pacing, Framing & Copy** | `references/pacing_and_story.md`, `framing_and_formats.md`, `video_copywriting.md` | `Fast-Fast-Hold` rhythm, 0-3s hook rules, 6 anti-centered layouts, `16:9` / `9:16` / `1:1` safe zones, micro-copy caps |
+| **12 Motion Schools & 16 Transitions** | `references/motion_and_transitions.md` + `assets/motion/` | `MG01`-`MG12` choreography schools with 12 verified 3-beat storyboard JPGs, physics profiles (`easeOutExpo`, `hardSnap`, `12fps`), 16 transitions (`T01`-`T16`) with Anti-Monotony Rotation Rule, and 2D `#camera` grammar |
+| **Pacing, Framing & Copy** | `references/pacing_and_story.md`, `framing_and_formats.md` + `assets/layouts/`, `video_copywriting.md` | `Fast-Fast-Hold` rhythm, 0-3s hook rules, 16 Anti-Slop Layout Blueprints (`L01`-`L16`) with 16 verified wireframe JPGs and Anti-Slop Layout Gate, `16:9` / `9:16` / `1:1` safe zones, micro-copy caps |
 | **Explainer, SVG & Code Primitives** | `references/explainer_primitives.md`, `svg_motif_bank.md`, `code_primitives.md` | Stepped charts, timelines, node-flow diagrams, sharp SVG motifs, 10 deterministic Canvas/JS algorithms |
 | **Typography & Offline Fonts** | `references/typography_pantry.md` + `assets/fonts/` | 3 bundled SIL OFL 1.1 offline font families (`Space Grotesk`, `Instrument Serif`, `Space Mono`) via `assets/fonts/fonts.css`, plus leading/tracking ratios |
 | **Curated Palettes** | `references/color_palettes.md` | 14 WCAG AA hex palettes (`P01`-`P14`) with strict 60-30-10 color distribution rules |
 | **Audio, VO Directing & Engine Adapters** | `references/vo_directing.md`, `references/engine_adapters.md`, `scripts/vo_assemble.py`, `scripts/audio_synth.py`, `examples/` | Anti-slop VO pacing/TTS guide, per-act broadcast VO assembler (`locked`/`vo-first`), 4-tier engine playbooks, 9 procedural SFX + 5 grooves + `--vo` auto-ducking, `reference_engine.html`, `vo_script_example.json`, `cues_example.json`, `vo_timestamps_example.json` |
 
-Total verified visual assets: **215 JPGs `<= 640px`** (`138` styles + `31` masters + `34` characters + `12` motion storyboards) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
+Total verified visual assets: **231 JPGs `<= 640px`** (`138` styles + `31` masters + `34` characters + `12` motion storyboards + `16` layout wireframes) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
 
 ### Bundled Pipeline Scripts
 

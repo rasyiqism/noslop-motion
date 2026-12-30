@@ -1,6 +1,6 @@
 # Motion Choreography, Easing & Transition Pantry
 
-Motion is 50% of a video's personality. Never default to linear slides or `opacity: 0 -> 1` fade-ups. Pick **1 Choreography School (`MG01 - MG12`)** + **1 Physics Profile** + **2-3 Transitions** + **1 Camera Move** that match your chosen art ingredients.
+Motion is 50% of a video's personality. Never default to linear slides or `opacity: 0 -> 1` fade-ups. Pick **1 Choreography School (`MG01 - MG12`)** + **1 Physics Profile** + **2-4 Rotating Transitions (`T01 - T16`)** + **1 Camera Move** that match your chosen art ingredients.
 
 ---
 
@@ -36,17 +36,32 @@ const stepTime = (t, fps = 12) => Math.floor(t * fps) / fps;
 
 ---
 
-## 2. Scene Transitions (Zero Cross-Dissolve Slop)
+## 2. 16 Cinematic & Editorial Transitions (`T01 - T16`, Zero Cross-Dissolve Slop)
 
-| Transition | How to Code It | Best For |
-|---|---|---|
-| **Black/Accent Shutter Wipe** | Full-stage solid `div` translating `-100% -> 0% -> 100%` over `0.35s` with `easeInOutQuart` | Clean act breaks (`#39 Swiss + #38 Paper-Cut`, `#65 Blueprint`) |
-| **2-Frame Inversion Flash** | Full-stage `#FFFFFF` overlay with `mix-blend-mode: difference` ON for `0.08s` (2 frames @ 24fps) | Beat hits, OS clicks (`#58 Neo-Brutalism / Acid`, `#48 Grunge + #59 Kinetic Type`) |
-| **Match-Cut Morph** | Keep 1 geometric anchor (circle, square, bar) at the exact `(x, y)` across cut; scale/recolor it into the next scene's hero | Seamless storytelling (`Bauhaus`, `Suprematism`, `Explainers`) |
-| **Split-Curtain Open** | Two half-width solid panels sliding left (`-100%`) and right (`+100%`) from center seam | Dramatic reveals (`Art Deco`, `Kinetic Type`) |
-| **Geometric Iris / Clip Wipe** | `clip-path: circle(0% -> 150% at 50% 50%)` or diagonal `polygon(...)` sweep | Bold tonal shifts (`Hard-Edge`, `Saul Bass`, `Pop Art`) |
-| **Whip-Pan** | Outgoing scene slides `-100%` X while incoming slides `100% -> 0%` X in `0.28s` `easeInOutQuart` | High-energy lists, before/after comparisons |
-| **Frame-Freeze Impact** | Hold all motion static for `0.25s - 0.40s` right after a slam before the next beat | Emphasis on punchlines & key numbers |
+| Code | Transition | Code / Mechanic | Duration | Best For |
+|---|---|---|---|---|
+| `T01` | **Solid Shutter Wipe** | Full-stage opaque `div` translating `-100% -> 0% -> 100%` along X or Y with `easeInOutQuart`; swap underlying scene at midpoint `p = 0.5` | `0.30s - 0.40s` | Clean act breaks (`MG03`, `MG04`, `#39 Swiss`, `#65 Blueprint`) |
+| `T02` | **2-Frame Inversion Flash** | Full-stage `#FFFFFF` overlay with `mix-blend-mode: difference` switched ON via `hardSnap` for exactly 2 frames @ 24fps at the cut boundary | `0.08s` (2 frames) | Beat hits, OS clicks (`MG12`, `#58 Neo-Brutalism / Acid`, `#48 Grunge`) |
+| `T03` | **Match-Cut Anchor Morph** | Hold 1 geometric anchor (circle, square, bar) at exact `(x, y)` across the cut; scale, rotate, or recolor it via `lerp` into the next scene's hero | `0.35s - 0.55s` | Continuous narrative handoffs (`MG02`, `MG08`, `MG09`, `#28 Suprematism`, `#33 Bauhaus`) |
+| `T04` | **Split-Curtain Open** | Two half-width solid panels sliding outward (`-100%` left, `+100%` right) or top/bottom from a center seam using `easeOutExpo` | `0.30s - 0.45s` | Theatrical reveals, chapter titles (`MG02`, `#34 Art Deco`, `#59 Kinetic Type`) |
+| `T05` | **Geometric Iris / Diagonal Clip Wipe** | Animate `clip-path: circle(0% -> 150% at 50% 50%)` or diagonal `polygon(...)` sweep revealing the incoming scene layer | `0.25s - 0.40s` | Bold tonal or palette shifts (`MG01`, `#37 Hard-Edge`, `#38 Saul Bass`, `#40 Pop Art`) |
+| `T06` | **Whip-Pan** | Outgoing stage slides `0% -> -100%` X while incoming slides `100% -> 0%` X on the same `easeInOutQuart` curve (optional 1-frame directional smear bar) | `0.22s - 0.30s` | High-energy lists, before/after comparisons (`MG03`, `MG10`, `#27 Futurism`) |
+| `T07` | **Frame-Freeze Impact** | Hold all transforms and stepped animations completely static right after a kinetic slam before cutting or starting the next beat | `0.25s - 0.40s` | Emphasis on punchlines, big metrics, logo lockups (`MG02`, `MG03`, `MG12`) |
+| `T08` | **Type-Through Zoom** | Pin `#camera` `transform-origin` inside a giant display letter counter (`O`, `A`, `0`, `D`) and scale `1.0 -> 28.0` (`easeInOutQuart`) until the counter fills the frame and reveals the incoming scene | `0.40s - 0.60s` | Title-to-body entries, chapter dives (`MG02`, `MG05`, `#59 Kinetic Type`) |
+| `T09` | **J-Cut / L-Cut** | Offset audio and visual cuts: incoming VO or SFX leads the hard visual cut (J-Cut) or outgoing ambience/VO trails past the cut (L-Cut) via `cues.json` / `vo_assemble.py` | `0.20s - 0.50s` audio lead/trail | Editorial explainers, narration flow (`MG06`, `MG08`, `MG10`) |
+| `T10` | **Paper-Tear / Ripped Edge Wipe** | Slide the incoming scene clipped by a pre-baked jagged SVG `<clipPath>` edge plus a `4px` off-white paper deckle highlight strip at `stepTime(t, 12)` | `0.25s - 0.42s` (12fps) | Physical collage and zine cuts (`MG06`, `MG07`, `#44 Risograph`, `#48 Grunge`) |
+| `T11` | **Mask-Slice Venetian Blind** | Partition the incoming layer into `6 - 10` parallel vertical or horizontal strips (`clip-path: inset(...)`) expanding `0% -> 100%` with `0.03s` per-strip stagger | `0.30s - 0.45s` | Architectural grids, Swiss type reveals (`MG04`, `MG05`, `#39 Swiss`) |
+| `T12` | **Liquid / Ink Bleed Matte** | Expand an organic SVG `<mask>` or multi-circle Canvas ink-blot silhouette (deterministic seeded radii) from `0% -> 140%` stage coverage at `12fps` or `24fps` | `0.35s - 0.55s` | Brushwork, print, and cel transitions (`MG07`, `#11 Sumi-e`, `#10 Ukiyo-e`, `#44 Risograph`) |
+| `T13` | **Glitch Horizontal Slice Shift** | Split outgoing/incoming layers into `4 - 8` horizontal bands shifted abruptly (`+-40px` to `+-180px` X via `hardSnap` and deterministic hash) with 1-frame RGB channel offset before locking | `0.12s - 0.25s` | Telemetry resets, digital jolts (`MG11`, `MG12`, `#49 Retro OS`, `#58 Neo-Brutalism`) |
+| `T14` | **Strobe Match-Cut** | Alternate 3 high-contrast silhouettes or visual states on exact 1-frame or 2-frame intervals (3-frame rhythmic swap) centered on a locked anchor point before landing on the new scene | `0.12s - 0.25s` (3-6 frames) | High-tempo hooks, montage escalations (`MG01`, `MG03`, `MG12`, `#30 Dadaism`) |
+| `T15` | **Foreground Pass-By Wipe** | Sweep an oversized opaque foreground silhouette (pillar, card edge, vehicle, bold bar) across `100%` of the stage, cutting the background behind its trailing edge | `0.20s - 0.35s` | Spatial camera-motivated transitions (`MG02`, `MG07`, `MG09`, `#38 Saul Bass`) |
+| `T16` | **Hard Cut on Action / Beat** | Zero-frame instant swap timed precisely to peak motion velocity (mid-swing, mid-pan) or a downbeat / SFX `slam` onset in `cues.json` | `0.00s` (instant) | Tight rhythmic pacing, beat-locked edits (`MG01`, `MG04`, `MG06`, `MG11`) |
+
+### Anti-Monotony Transition Rotation Rule
+
+- **Zero default `opacity` cross-dissolves:** Never fall back to alpha cross-fades between scenes; they flatten rhythm and create muddy mid-transition frames. Reserve alpha fades strictly for intentional final-frame outro fades to black/paper.
+- **No consecutive repeats & 2x cap per 30s:** Never use the same `TNN` transition on 2 consecutive cuts, and never use the same `TNN` transition more than twice in a 30-second video (exception: `T16 Hard Cut on Action / Beat` as the neutral structural cut).
+- **Align cut duration to your `MGNN` school:** Pair snappy `0.00s - 0.25s` cuts (`T02`, `T06`, `T13`, `T14`, `T16`) with high-tempo schools (`MG01`, `MG03`, `MG11`, `MG12`), stepped `12fps` physical wipes (`T10`, `T12`, `T15`) with tactile schools (`MG02`, `MG07`), and deliberate `0.30s - 0.55s` spatial handoffs (`T01`, `T03`, `T08`, `T09`, `T11`) with editorial/explainer schools (`MG04`, `MG05`, `MG06`, `MG08`, `MG09`, `MG10`).
 
 ---
 

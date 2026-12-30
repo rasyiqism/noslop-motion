@@ -2,6 +2,22 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.2.0] - 2026-12-30
+
+Expanded the composition and transition shelves with **16 Anti-Slop Layout Blueprints (`L01 - L16`)**, 16 Swiss-editorial layout wireframe JPGs, the **Anti-Slop Layout Gate**, and **16 Cinematic & Editorial Transitions (`T01 - T16`)**.
+
+### Layout Blueprints & Visual Wireframes (`L01 - L16`)
+- **16 Anti-Slop Layout Blueprints (`references/framing_and_formats.md`):** Replaced the 6-item list with a 16-entry blueprint table (`L01 Asymmetric 6-Col Swiss` through `L16 Offset Corner Index`) defining grid proportions, `9:16` vertical adaptation rules, and wireframe asset paths while keeping `16:9` / `9:16` / `1:1` platform safe-zone specs intact.
+- **16 Layout Wireframe Assets (`assets/layouts/`):** Bundled 16 architectural wireframe reference JPGs (`l01_swiss_6col.jpg` through `l16_corner_index.jpg`, `640x360`), bringing verified visual assets from `215` to **231 JPGs** (`138` styles + `31` masters + `34` characters + `12` motion storyboards + `16` layout wireframes).
+- **Anti-Slop Layout Gate:** Added three mandatory composition rules: **No-Repeat Law** (never repeat the same `LNN` layout on 2 consecutive scenes), **Minimum Whitespace Floor** (`>= 30%` uncluttered breathing area, with explicit exceptions for `#64 Maximalism`, `#72 Madhubani`, and `L12` paired with a high-contrast anchor band), and **Banned Slop Layouts** (dead-center rounded title boxes, 3 identical horizontal icon+title+text cards, centered bullet lists, uniform scene-wide navbar/header chrome).
+
+### Cinematic & Editorial Transitions (`T01 - T16`)
+- **16 Coded Transitions (`references/motion_and_transitions.md`):** Upgraded Section 2 from 7 transitions to 16 transitions (`T01 Solid Shutter Wipe` through `T16 Hard Cut on Action / Beat`) with deterministic code mechanics, duration ranges, and style/school pairings while preserving Physics & Easing, 2D Camera Grammar, and `MG01 - MG12`.
+- **Anti-Monotony Transition Rotation Rule:** Added strict rotation discipline blocking default `opacity` cross-dissolves, disallowing consecutive `TNN` repeats or more than 2 uses of any non-hard-cut transition in a 30s video, and aligning transition durations to the active `MGNN` choreography school.
+
+### Skill & Repository Documentation
+- **Recipe & Pantry Updates (`SKILL.md`, `README.md`):** Updated Shelf 2 (`T01 - T16`), Shelf 4 (`L01 - L16` + `assets/layouts/`), Step 1 1-line recipe format (`Layout: [LNN/LNN...]` and `Transitions: [TNN/TNN...]`), Step 4 Anti-Slop Gate, and README asset totals (`231 verified JPGs`).
+
 ## [1.1.0] - 2026-12-30
 
 Added the **Anti-Slop VO & TTS Directing System** for beat-locked, broadcast-normalized narration without timing drift or karaoke subtitles.
