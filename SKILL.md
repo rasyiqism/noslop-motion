@@ -59,9 +59,9 @@ Declare your recipe in 1 line before building:
 - **If Tier 1 (Default Zero-Dep HTML/SVG/Canvas):** Author a single `scene.html` (see `examples/reference_engine.html`) with `?render=1&w=<W>&h=<H>` scaling, pure deterministic `window.renderAt(t)` (never `requestAnimationFrame` or `@keyframes`), `12fps` stepped tactile elements, a **pre-baked 256x256 canvas grain tile** (NEVER full-screen SVG `<feTurbulence>`), and offline fonts from `assets/fonts/fonts.css` (`Space Grotesk`, `Instrument Serif`, `Space Mono` / `AntiSlop Sans`, `AntiSlop Serif`, `AntiSlop Mono`) so offline/headless renders never fall back to system DejaVu/Times. From a user workspace, either copy `assets/fonts/` beside `scene.html` (`<link rel="stylesheet" href="assets/fonts/fonts.css">`) or link the relative path from `scene.html` to this skill's `assets/fonts/fonts.css`.
 - **If Tier 2 / Tier 3 / Tier 4 (Remotion, Manim, Three.js, Blender MCP, Unreal MCP, Godot 4):** Follow the exact shader, stepped-keyframe, lighting, and headless CLI playbooks in `references/engine_adapters.md`.
 
-## Step 3: Mandatory Pre-Render QA Loop, Audio Synth & MP4 Render
+## Step 3: Mandatory Pre-Render QA, User Preview Gate & MP4 Render
 
-Never render a full MP4 blind and never ship a silent motion graphic. Run the **mandatory 5-step Pre-Render QA, Audio & Render Loop**:
+Never render a full MP4 blind and never ship a silent motion graphic. Run the **mandatory 6-step Pre-Render QA, User Preview & Render Loop**:
 
 ```bash
 # 1. Static preflight check (MUST exit 0; --strict treats warnings as errors)
@@ -70,12 +70,14 @@ python3 scripts/preflight_check.py scene.html --cues cues.json --duration 30 --s
 # 2. Fast contact-sheet render (9 timestamped keyframes in ~2-5s; match --aspect 16:9, 9:16, or 1:1)
 node scripts/render.mjs --html scene.html --aspect 16:9 --duration 30 --contact-sheet qa_sheet.jpg
 
-# 3. Blind Visual Critic QA (references/critic_rubric.md): inspect qa_sheet.jpg in a fresh reviewer context, fix the 2 weakest details, re-verify BEFORE full render
+# 3. Blind Visual Critic QA (references/critic_rubric.md): inspect qa_sheet.jpg in a fresh reviewer context, fix the 2 weakest details, re-verify until SHIP
 
-# 4. Generate synced 48kHz stereo WAV (add --vo vo_master.wav for auto-ducked narration)
+# 4. MANDATORY USER PREVIEW GATE: present verified qa_sheet.jpg + 1-line Recipe (+ VO draft & playable scene.html) to the user for approval BEFORE burning TTS quota or full render (skip pause ONLY if user explicitly asked for direct full render, in which case STILL attach qa_sheet.jpg with final MP4)
+
+# 5. Generate synced 48kHz stereo WAV (add --vo vo_master.wav for auto-ducked narration)
 python3 scripts/audio_synth.py --cues cues.json --out audio.wav [--vo vo_master.wav]
 
-# 5. Tier 1 Full Render via 4 parallel headless Chrome CDP workers -> FFmpeg (0 npm packages)
+# 6. Tier 1 Full Render via 4 parallel headless Chrome CDP workers -> FFmpeg (0 npm packages)
 node scripts/render.mjs --html scene.html --audio audio.wav --out video.mp4 --aspect 16:9 --duration 30 --fps 24 --workers 4
 ```
 
@@ -93,7 +95,7 @@ Before delivering any video or scene code, verify ALL items pass:
 - **Zero 3D/DCC Slop (Tiers 3-4):** No default plastic glossy PBR, no aimless 360-degree camera orbit, no generic dark-void cyan/purple rim lights, no unmotivated bloom (`BloomIntensity = 0.0` default).
 - **Zero Slop Copy, Layout & Motion:** Max 4-7 words per headline, zero AI buzzwords/emoji/em-dashes, no `opacity` fade-ups or cross-dissolves, no consecutive `LNN` layout or `TNN` transition repeats (`>= 30%` whitespace floor), motion starts within `0.25s`.
 - **Recipe & Safe-Zone Discipline:** Max 3 visual ingredients; 60-30-10 color balance; text stays strictly inside format safe zones (`9:16` avoids bottom `360px` and right `150px`).
-- **Pre-Render QA & Evidence-Before-Claim:** `scripts/preflight_check.py --strict` exits `0`, `qa_sheet.jpg` passed `references/critic_rubric.md` (Blind Visual Critic + minimum 1 fix pass if any flaw found), report measured numbers (layouts, contrast, LUFS, `ffprobe` stats) instead of hollow `[x]` checkboxes.
+- **Pre-Render QA, User Preview & Evidence-Before-Claim:** `scripts/preflight_check.py --strict` exits `0`, `qa_sheet.jpg` passed `references/critic_rubric.md`, **User Preview Gate** honored (show `qa_sheet.jpg` + `Recipe` before full render by default, and always deliver `qa_sheet.jpg` alongside final MP4), report measured numbers (layouts, contrast, LUFS, `ffprobe` stats) instead of hollow `[x]` checkboxes.
 
 ## Examples & Showcase
 

@@ -2,6 +2,14 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.6.0] - 2026-12-30
+
+Added the **Mandatory User Preview Gate** and converted `#56` / `#57` into `MIX-ONLY` active ingredients (`140/140` usable styles).
+
+### User Preview Gate & Full 140-Style Pantry
+- **Mandatory User Preview Gate (`SKILL.md`, `references/critic_rubric.md`, `README.md`):** Upgraded the pre-render workflow to a 6-step loop requiring agents to present the Critic-approved `qa_sheet.jpg`, 1-line `Recipe`, and draft VO script (plus playable `scene.html`) to the user *before* burning TTS quota or full MP4/3D renders (and still requiring `qa_sheet.jpg` alongside final MP4s in direct/autonomous mode).
+- **`MIX-ONLY` Upgrade for `#56` & `#57` (`references/140_art_styles.md`, `references/character_rigging.md`):** Replaced `AVOID` bans on `#56 Corporate Memphis` and `#57 Dark Bento` with `MIX-ONLY` cross-mixing instructions so all 140 styles serve as active raw ingredients when stripped of lazy SaaS defaults.
+
 ## [1.5.0] - 2026-12-30
 
 Added hard anti-slop enforcement gates and a **Blind Visual Critic** rubric to counter LLM self-evaluation bias.

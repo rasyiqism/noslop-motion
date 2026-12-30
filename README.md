@@ -110,24 +110,28 @@ python3 scripts/render_py.py --scene scene.py --aspect 16:9 --duration 30 --cont
 python3 scripts/render_py.py --scene scene.py --aspect 16:9 --duration 30 --audio audio.wav --out video.mp4
 ```
 
-### 5-Step Pre-Render QA Loop (Tier 1 Default)
+### 6-Step Pre-Render QA, User Preview & Render Loop (Tier 1 Default)
 
-Never render a full MP4 blind and never ship a silent video. Run all 5 steps in order:
+Never render a full MP4 blind and never ship a silent video. Run all 6 steps in order:
 
 ```bash
-# 1. Static preflight check (must exit 0)
-python3 scripts/preflight_check.py scene.html --cues cues.json --duration 30
+# 1. Static preflight check (must exit 0; --strict treats warnings as errors)
+python3 scripts/preflight_check.py scene.html --cues cues.json --duration 30 --strict
 
 # 2. Render a 9-frame timestamped contact sheet (~2-5s; match --aspect 16:9, 9:16, or 1:1)
 node scripts/render.mjs --html scene.html --aspect 16:9 --duration 30 --contact-sheet qa_sheet.jpg
 
-# 3. Inspect qa_sheet.jpg visually before full render
-# Fix any text clipping, overlap, safe-zone violation, or framing issue before encoding video.
+# 3. Blind Visual Critic QA (references/critic_rubric.md)
+# Fix any text clipping, overlap, safe-zone violation, or framing issue and re-verify qa_sheet.jpg.
 
-# 4. Synthesize synced 48kHz stereo WAV (omit --vo if rendering without narration)
-python3 scripts/audio_synth.py --cues cues.json --out audio.wav --vo voiceover.mp3
+# 4. Mandatory User Preview Gate
+# Show Critic-approved qa_sheet.jpg + 1-line Recipe (+ VO draft & playable scene.html) to the user
+# before burning TTS quota or full render (even in direct-render mode, always attach qa_sheet.jpg).
 
-# 5. Full parallel MP4 render via headless Chrome CDP -> FFmpeg
+# 5. Synthesize synced 48kHz stereo WAV (omit --vo if rendering without narration)
+python3 scripts/audio_synth.py --cues cues.json --out audio.wav --vo vo_master.wav
+
+# 6. Full parallel MP4 render via headless Chrome CDP -> FFmpeg
 # (--aspect 16:9 defaults to 1280x720; add --width 1920 --height 1080 for Full HD)
 node scripts/render.mjs \
   --html scene.html --audio audio.wav --out video.mp4 \

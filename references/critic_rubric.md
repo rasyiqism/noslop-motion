@@ -42,12 +42,15 @@ If ANY trigger appears in `qa_sheet.jpg`, the video **cannot** proceed to full M
 
 ---
 
-## 3. Mandatory Minimum 1 Revision Rule
+## 3. Mandatory Minimum 1 Revision Rule & User Preview Gate
 
 After inspecting the **first** `qa_sheet.jpg`:
 1. List the **2 weakest visual details** (even if there are zero crashes or errors).
 2. Fix them in code, re-run `scripts/preflight_check.py --strict`, and re-render `qa_sheet.jpg`.
-3. Only proceed to full MP4 render after the **Blind Visual Critic** returns `SHIP` (or all Negative Triggers are `NO` with zero clipping).
+3. Confirm the **Blind Visual Critic** returns `SHIP` (all Negative Triggers are `NO` with zero clipping).
+4. **Mandatory User Preview Gate:**
+   - **Default Interactive Mode:** Present the Critic-approved `qa_sheet.jpg`, 1-line `Recipe`, and draft VO script (plus playable `scene.html` link in Tier 1) to the user and ask for confirmation *before* synthesizing TTS VO or running the full MP4 / 3D render.
+   - **Direct / Autonomous Mode (only when the user explicitly requests immediate full MP4 output):** You may proceed straight to full render without pausing, **but you MUST still present `qa_sheet.jpg`** alongside the final `.mp4` so the user can inspect every act at a glance.
 
 ---
 
