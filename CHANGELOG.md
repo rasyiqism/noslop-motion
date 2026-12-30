@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to `noslop-motion` are documented in this file.
+
+## [1.0.0] - 2026-12-30
+
+Initial public release of `noslop-motion`, a code-native, engine-agnostic art direction and motion graphics cooking skill for AI coding agents.
+
+### Pantry Shelves & Raw Ingredients (13 Shelves, 258 Ingredients)
+- **Visual Art Styles (140):** Added `references/140_art_styles.md` covering 140 distinct visual styles with the 2-3 ingredient mixing law (1 Structural Base + 1 Surface Flavor + 1 Optional Motion Spice; `#56` and `#57` reserved as anti-patterns).
+- **Master Artists (50):** Added `references/50_master_artists.md` cataloging 50 film title, graphic design, print, and motion directors (`M01`-`M50`).
+- **Character Systems (56):** Added `references/character_rigging.md` covering 22 code-native 2D rigs (`C01`-`C22`), 10 3D/DCC archetypes (`C23`-`C32`), 8 master-signature styles (`C33`-`C40`), and 16 game, streaming, and hybrid pipelines (`C41`-`C56`) with a Style-to-Skeleton mapping matrix.
+- **Motion Choreography Schools (12):** Added `references/motion_and_transitions.md` defining 12 choreography schools (`MG01`-`MG12`), physics profiles (`easeOutExpo`, `hardSnap`, `12fps`), 7 non-slop transitions, and 2D `#camera` grammar.
+- **Supporting Direction Shelves:** Added `references/pacing_and_story.md`, `references/framing_and_formats.md`, `references/explainer_primitives.md`, `references/typography_pantry.md`, `references/color_palettes.md` (14 WCAG AA hex palettes + 60-30-10 rule), `references/video_copywriting.md`, `references/svg_motif_bank.md`, `references/code_primitives.md` (10 deterministic Canvas/JS algorithms), and `references/engine_adapters.md` (4-tier backend playbooks and Anti-Slop 3D/DCC Gate).
+
+### Verified Visual Assets & Offline Fonts
+- **215 Audited Visual Reference JPGs (`<= 640px`):** Bundled `138` art style plates (`assets/styles/`), `31` master plates (`assets/masters/`), `34` character reference plates (`assets/characters/`), and `12` 3-beat motion choreography storyboards (`assets/motion/`), all documented in `assets/ATTRIBUTION.md`.
+- **Bundled SIL OFL 1.1 Offline Fonts:** Bundled `Space Grotesk` (Regular, Bold), `Instrument Serif` (Regular), and `Space Mono` (Regular, Bold) in `assets/fonts/` with `assets/fonts/fonts.css` and `assets/fonts/OFL_LICENSES.txt` so headless and offline renders never fall back to system defaults.
+
+### Pipeline Scripts & Mandatory Pre-Render QA Loop
+- `scripts/preflight_check.py`: Python 3 stdlib static validator that blocks `Math.random()`, `requestAnimationFrame`, `<feTurbulence>`, `backdrop-filter: blur`, missing `window.renderAt(t)`, and pacing gaps.
+- `scripts/render.mjs`: Zero-npm-dependency parallel headless Chrome CDP to FFmpeg renderer with `--aspect 16:9 | 9:16 | 1:1`, custom `--width`/`--height`, and 9-frame `--contact-sheet` preview generation.
+- `scripts/render_py.py`: Pure-Python Pillow + FFmpeg fallback renderer and contact-sheet generator for Chrome-less environments (Gemini Web, ChatGPT Code Interpreter).
+- `scripts/audio_synth.py`: 48kHz stereo WAV procedural sound-design synthesizer with 9 SFX (`slam`, `click`, `swish`, `paper_tear`, `retro_click`, `chime`, `snare`, `riser`, `tape_stop`), 5 grooves, room tone, and `--vo` auto-ducking.
+- **Reference Harness & Cue Schemas:** Included `examples/reference_engine.html`, `examples/cues_example.json`, and `examples/vo_timestamps_example.json`.
+
+### Flagship Showcase Promos
+- Added `examples/showcase/noslop_motion_promo_16x9.mp4` (`1920x1080`, 24fps, 32s) and `examples/showcase/noslop_motion_promo_9x16.mp4` (`1080x1920`, 24fps, 32s), plus preview strips `examples/showcase/promo_16x9_preview.jpg` and `examples/showcase/promo_9x16_preview.jpg`, cooked from raw pantry ingredients with Indonesian Gemini TTS narration and auto-ducked procedural SFX.

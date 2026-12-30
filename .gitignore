@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Node.js
+node_modules/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Secrets and credentials
+.env
+.env.*
+*.key
+*.pem
+
+# Temporary render outputs and QA artifacts
+*.tmp.mp4
+qa_sheet*.jpg
+out/
+dist/

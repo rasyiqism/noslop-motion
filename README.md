@@ -1,0 +1,152 @@
+# noslop-motion
+
+Code-native, engine-agnostic anti-slop motion graphics skill for AI coding agents. Zero canned presets: 258 raw visual, master, character, and choreography ingredients.
+
+## Flagship Showcase
+
+Both 32-second Full HD promo videos below were cooked 100% from raw pantry ingredients in this repository, paired with Indonesian Gemini TTS narration and auto-ducked procedural SFX from `scripts/audio_synth.py`. They are demonstration outputs rather than fixed templates.
+
+### Widescreen (16:9, 1920x1080, 24fps, 32s)
+
+[![noslop-motion 16:9 promo preview strip](examples/showcase/promo_16x9_preview.jpg)](examples/showcase/noslop_motion_promo_16x9.mp4)
+
+Watch or download: [examples/showcase/noslop_motion_promo_16x9.mp4](examples/showcase/noslop_motion_promo_16x9.mp4)
+
+### Vertical (9:16, 1080x1920, 24fps, 32s)
+
+[![noslop-motion 9:16 promo preview strip](examples/showcase/promo_9x16_preview.jpg)](examples/showcase/noslop_motion_promo_9x16.mp4)
+
+Watch or download: [examples/showcase/noslop_motion_promo_9x16.mp4](examples/showcase/noslop_motion_promo_9x16.mp4)
+
+## Philosophy: Cooking Engine, Not Templates
+
+Most agent-generated motion graphics converge on the same look: `#0F172A` dark slate backgrounds, blue-to-purple radial glows, frosted glass cards, and slow `opacity` fade-ups. Templates only swap one repetition for another.
+
+`noslop-motion` ships zero canned scene presets. Before writing a line of animation code, the agent cooks a fresh 1-line recipe from raw pantry ingredients:
+
+```text
+Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN] | Backend: [Tier/Engine] | Format: 16:9/9:16/1:1 | Palette: [name/hex]
+```
+
+- **2-3 Ingredient Mixing Law:** Pick 1 Structural Base, 1 Surface Flavor, and at most 1 Optional Motion Spice from `references/140_art_styles.md` (maximum 3 visual styles; never `#56` or `#57` unless explicitly parodying slop). Open only those 2-3 individual JPG references instead of scanning the entire catalog. Combine them with 1 Master Technique (`M01`-`M50`), 1 Motion Choreography School (`MG01`-`MG12`), 1 WCAG AA palette (`60-30-10` ground/ink/accent balance), 1 font pairing, and an optional Character System.
+- **Anti-Slop Gate (2D):** Rejects `#0F172A` dark defaults, blue/purple radial glow, `backdrop-filter` glassmorphism, floating `box-shadow` cards, 40px tech grids, full-screen `<feTurbulence>`, and `opacity + translateY` fade-ups. Requires motion within `0.25s`, 4-7 words per headline, zero AI buzzwords, zero em dashes, and strict format safe zones (`9:16` clears the bottom `360px` and right `150px`).
+- **Anti-Slop Gate (3D / DCC):** Rejects default glossy plastic PBR (`roughness: 0.5`), aimless 360-degree camera orbits, pitch-black cyan/purple rim lighting, and unmotivated bloom (`BloomIntensity = 0.0` by default). Favors toon/print/matte materials, motivated camera moves, and stepped 12fps keyframing on twos when matching tactile styles.
+- **Why Zero Canned Presets Matters:** Because the agent composes structure, surface, typography, and choreography from separate shelves on every run, two videos built with this skill do not share the same layout, easing curve, or palette.
+
+## What's Inside
+
+13 creative pantry shelves (`references/` plus bundled fonts, audio cues, and visual references), 4 deterministic pipeline scripts, and 215 verified visual reference JPGs resized to `<= 640px` wide.
+
+### Pantry Shelves & Verified Assets
+
+| Component | Location | Contents |
+|---|---|---|
+| **140 Art Styles** | `references/140_art_styles.md` + `assets/styles/` | 138 verified JPGs (`#001`-`#102`, `#105`-`#140`, `<= 640px`) + 2 text recipes (`#103`-`#104`) |
+| **50 Master Artists** | `references/50_master_artists.md` + `assets/masters/` | 31 verified JPGs (`M01`-`M30`, `M47`) + 19 text recipes covering film title, print, and motion masters |
+| **56 Character Systems** | `references/character_rigging.md` + `assets/characters/` | 22 code-native 2D rigs (`C01`-`C22`), 10 3D/DCC archetypes (`C23`-`C32`), 8 master styles (`C33`-`C40`), 16 game/streaming/hybrid pipelines (`C41`-`C56`); 34 verified JPGs + 22 text recipes |
+| **12 Motion Schools** | `references/motion_and_transitions.md` + `assets/motion/` | `MG01`-`MG12` choreography schools with 12 verified 3-beat storyboard JPGs, physics profiles (`easeOutExpo`, `hardSnap`, `12fps`), 7 transitions, and 2D `#camera` grammar |
+| **Pacing, Framing & Copy** | `references/pacing_and_story.md`, `framing_and_formats.md`, `video_copywriting.md` | `Fast-Fast-Hold` rhythm, 0-3s hook rules, 6 anti-centered layouts, `16:9` / `9:16` / `1:1` safe zones, micro-copy caps |
+| **Explainer, SVG & Code Primitives** | `references/explainer_primitives.md`, `svg_motif_bank.md`, `code_primitives.md` | Stepped charts, timelines, node-flow diagrams, sharp SVG motifs, 10 deterministic Canvas/JS algorithms |
+| **Typography & Offline Fonts** | `references/typography_pantry.md` + `assets/fonts/` | 3 bundled SIL OFL 1.1 offline font families (`Space Grotesk`, `Instrument Serif`, `Space Mono`) via `assets/fonts/fonts.css`, plus leading/tracking ratios |
+| **Curated Palettes** | `references/color_palettes.md` | 14 WCAG AA hex palettes (`P01`-`P14`) with strict 60-30-10 color distribution rules |
+| **Audio, Engine Adapters & Examples** | `references/engine_adapters.md`, `scripts/audio_synth.py`, `examples/` | 4-tier engine playbooks, 9 procedural SFX + 5 grooves + `--vo` auto-ducking, `reference_engine.html`, `cues_example.json`, `vo_timestamps_example.json` |
+
+Total verified visual assets: **215 JPGs `<= 640px`** (`138` styles + `31` masters + `34` characters + `12` motion storyboards) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
+
+### Bundled Pipeline Scripts
+
+| Script | Runtime | Role |
+|---|---|---|
+| `scripts/preflight_check.py` | Python 3 stdlib | Static HTML and cue JSON check: catches `Math.random()`, `requestAnimationFrame`, `<feTurbulence>`, `backdrop-filter: blur`, missing `window.renderAt(t)`, and pacing gaps |
+| `scripts/render.mjs` | Node.js + Chrome CDP + FFmpeg | Zero-npm-dependency parallel headless renderer (`--workers 4`) and 9-frame `--contact-sheet` generator (`16:9`, `9:16`, `1:1`, or custom `--width`/`--height`) |
+| `scripts/render_py.py` | Python + Pillow + FFmpeg | Pure-Python fallback renderer and `--contact-sheet` generator for Chrome-less sandboxes |
+| `scripts/audio_synth.py` | Python + NumPy + FFmpeg | Procedural 48kHz stereo WAV synthesizer with 9 SFX (`slam`, `click`, `swish`, `paper_tear`, `retro_click`, `chime`, `snare`, `riser`, `tape_stop`), 5 grooves, room tone, and `--vo` auto-ducking |
+
+## 4-Tier Engine Support
+
+All 13 shelves are engine-agnostic. Pick the execution tier that fits the environment and visual target (full playbooks live in [references/engine_adapters.md](references/engine_adapters.md)):
+
+| Tier | Engines / Tools | Best For |
+|---|---|---|
+| **Tier 1 (Default)** | Zero-Dep `HTML + SVG + Canvas` -> Chrome CDP (`scripts/render.mjs`) -> `FFmpeg` | Fast 2D motion graphics, kinetic type, explainers, diagrams, zero `npm install` overhead |
+| **Tier 2** | `Remotion`, `Motion Canvas`, `Manim`, plus Python Pillow fallback (`scripts/render_py.py`) | Component pipelines, math/code explainers, or Chrome-less web sandboxes |
+| **Tier 3** | `Three.js` (`R3F`), `Babylon.js`, `PlayCanvas` | Web 3D diagrams, isometric scenes, stylized toon/flat-shaded geometry |
+| **Tier 4** | `Blender` (`bpy` / MCP), `Unreal Engine` (MRQ / Sequencer / MCP), `Godot 4` (Movie Maker) | Cinematic 3D, Grease Pencil 2.5D, stop-motion claymation, rigged 3D characters (`C23`-`C32`, `C45`-`C46`, `C49`-`C53`) |
+
+## Quick Start & Installation
+
+### Antigravity
+
+Clone or copy this repository into your Antigravity skills directory:
+
+```bash
+mkdir -p ~/.gemini/config/skills
+git clone https://github.com/rasyiqism/noslop-motion.git ~/.gemini/config/skills/noslop-motion
+```
+
+### Claude Code, Cursor, or Codex
+
+Clone into your project or global skills folder so the agent discovers `SKILL.md`:
+
+```bash
+# Claude Code (project-local; use ~/.claude/skills/noslop-motion for global)
+mkdir -p .claude/skills
+git clone https://github.com/rasyiqism/noslop-motion.git .claude/skills/noslop-motion
+```
+
+For Cursor or Codex, copy the same directory into your configured workspace skill folder (for example `.agents/skills/noslop-motion` or `.cursor/skills/noslop-motion`).
+
+### Gemini Web or ChatGPT Code Interpreter
+
+Chrome is usually unavailable in browser-hosted code sandboxes. Package the repository as a zip and use the pure-Python Pillow renderer:
+
+```bash
+zip -r noslop-motion.zip noslop-motion -x "*/.git/*"
+```
+
+Upload `noslop-motion.zip` to your chat session, ask the agent to unzip it and follow `SKILL.md`, and render with `scripts/render_py.py`:
+
+```bash
+python3 scripts/render_py.py --scene scene.py --aspect 16:9 --duration 30 --contact-sheet qa_sheet.jpg
+# Inspect qa_sheet.jpg before rendering the full MP4
+python3 scripts/render_py.py --scene scene.py --aspect 16:9 --duration 30 --audio audio.wav --out video.mp4
+```
+
+### 5-Step Pre-Render QA Loop (Tier 1 Default)
+
+Never render a full MP4 blind and never ship a silent video. Run all 5 steps in order:
+
+```bash
+# 1. Static preflight check (must exit 0)
+python3 scripts/preflight_check.py scene.html --cues cues.json --duration 30
+
+# 2. Render a 9-frame timestamped contact sheet (~2-5s; match --aspect 16:9, 9:16, or 1:1)
+node scripts/render.mjs --html scene.html --aspect 16:9 --duration 30 --contact-sheet qa_sheet.jpg
+
+# 3. Inspect qa_sheet.jpg visually before full render
+# Fix any text clipping, overlap, safe-zone violation, or framing issue before encoding video.
+
+# 4. Synthesize synced 48kHz stereo WAV (omit --vo if rendering without narration)
+python3 scripts/audio_synth.py --cues cues.json --out audio.wav --vo voiceover.mp3
+
+# 5. Full parallel MP4 render via headless Chrome CDP -> FFmpeg
+# (--aspect 16:9 defaults to 1280x720; add --width 1920 --height 1080 for Full HD)
+node scripts/render.mjs \
+  --html scene.html --audio audio.wav --out video.mp4 \
+  --aspect 16:9 --duration 30 --fps 24 --workers 4
+```
+
+## Requirements & Licenses
+
+### Requirements
+
+- **Node.js 18+** (Node 22+ recommended for `scripts/render.mjs`, which uses built-in `fetch` and `WebSocket` with zero npm dependencies)
+- **Python 3.10+** (`scripts/preflight_check.py` uses stdlib only; `scripts/audio_synth.py` requires `numpy`; `scripts/render_py.py` requires `Pillow`)
+- **FFmpeg** (for MP4 encoding, audio decoding, and muxing)
+- **Chromium or Google Chrome** (required for Tier 1 `scripts/render.mjs`; optional when using `scripts/render_py.py` or Tier 2-4 engines)
+
+### Licenses
+
+- **Code, scripts, and documentation:** [LICENSE](LICENSE) (MIT License)
+- **Visual reference JPGs (`assets/`):** [assets/ATTRIBUTION.md](assets/ATTRIBUTION.md) (CC0, Public Domain, CC BY, CC BY-SA, and open-license attributions)
+- **Bundled offline fonts (`assets/fonts/`):** [assets/fonts/OFL_LICENSES.txt](assets/fonts/OFL_LICENSES.txt) (SIL Open Font License 1.1)
