@@ -8,7 +8,7 @@ Do **not** mix more than **2-3 ingredients** per video. Always combine:
 2. **1 Surface/Texture Flavor** (palette, ink, grain, geometry)
 3. **1 Optional Motion Spice** (kinetic type, optical wave, stepped stop-motion, glitch, or OS interaction)
 
-> **Warning Ingredients (`SLOP-RISK`):** `#56 Corporate Memphis` and `#57 Dark Bento Neon` are included only as **negative references** (what to avoid). Never select them unless the user explicitly asks for parody or comparison.
+> **Mix-Only Raw Ingredients (`MIX-ONLY`):** `#56 Corporate Memphis` and `#57 Dark Bento` become slop **only when used solo with lazy SaaS defaults**. All 140 styles are active ingredients: when selecting `#56` or `#57`, always cross-mix with at least 1 contrasting tactile, historical, or typographic style (never `#56 + #57` alone) and enforce the Anti-Slop Gate (replace `#0F172A`, glass blur, and soft purple glow with an intentional `P01-P14` palette and crisp edges).
 
 ---
 
@@ -98,8 +98,8 @@ Do **not** mix more than **2-3 ingredients** per video. Always combine:
 ## Board 8: Contemporary & AI Era
 | # | Style | Asset | Visual DNA & Palette | How to Cook in Code (HTML/SVG/Canvas) |
 |---|---|---|---|---|
-| 56 | **Corporate Memphis** *(SLOP-RISK)* | `056_corporate_memphis.jpg` | Flat pastel elongated vector characters | **AVOID** unless parodying corporate slop |
-| 57 | **Dark Bento Neon** *(SLOP-RISK)* | `057_dark_bento_neon.jpg` | `#0F172A` dark slate, purple-blue glow, glass bento cards, 40px grid | **AVOID** unless parodying AI slop |
+| 56 | **Corporate Memphis** *(MIX-ONLY)* | `056_corporate_memphis.jpg` | Flat geometric modular figure proportions (slop if used solo with SaaS pastels) | Strip pastel SaaS defaults; cross-mix geometric limb modularity with `#44 Risograph` overprint grain or `#38 Saul Bass` `12fps` paper-cut for editorial print craft |
+| 57 | **Dark Bento** *(MIX-ONLY)* | `057_dark_bento_neon.jpg` | Modular asymmetric bento-grid compartments (slop if `#0F172A` + purple glass glow) | Strip `#0F172A` & blur glass; cook crisp `1px` hairline bento cells on `#0A0A0B` obsidian mixed with `#39 Swiss` or `#125 Data Minimalism` + `MG04` grid-reflow |
 | 58 | **Neo-Brutalism / Acid** | `058_neo_brutalism_acid.jpg` | Stark off-white + black + acid lime `#C8FF00`, 4px borders, 10px hard shadow | Zero-blur offset shadows, instant hard-snap pops, 2-frame `difference` flashes |
 | 59 | **Kinetic Typography** | `059_kinetic_typography.jpg` | Giant edge-to-edge monochrome sans-serif sliced by sliding black blocks | Massive `220px+` display type masked by sliding solid bars, beat-synced inversions |
 | 60 | **Tactile Print-in-Motion** | `060_tactile_print_motion.jpg` | Uncoated paper grain, ink-stamped editorial serif + grotesque, riso accent | Newspaper/magazine column layout + pre-baked paper grain + 12fps tactile steps |

@@ -1,6 +1,6 @@
 # Anti-Slop Character Rigging & Animation (100% Code)
 
-Never draw freehand realistic human anatomy in raw SVG `<path>` bezier curves (looks broken) and never use pastel rubber-limb proportions (`#56 Corporate Memphis` slop). Instead, pick **1 of 56 character systems & character visual styles (`C01 - C56`)** (22 code-native 2D rigs, 10 3D/DCC-only archetypes, 8 master-signature styles, and 16 digital game, streaming & hybrid pipelines) and animate it with **4 core motion laws**.
+Never draw freehand realistic human anatomy in raw SVG `<path>` bezier curves (looks broken) and never use unmixed pastel SaaS rubber-limb defaults (if borrowing `#56` flat geometric modularity, cross-mix it with tactile ink/print textures). Instead, pick **1 of 56 character systems & character visual styles (`C01 - C56`)** (22 code-native 2D rigs, 10 3D/DCC-only archetypes, 8 master-signature styles, and 16 digital game, streaming & hybrid pipelines) and animate it with **4 core motion laws**.
 
 ---
 
