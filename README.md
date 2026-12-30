@@ -56,16 +56,20 @@ Total verified visual assets: **215 JPGs `<= 640px`** (`138` styles + `31` maste
 | `scripts/vo_assemble.py` | Python 3 stdlib + FFmpeg | Dry-run VO script linter (`--check-script`: WPM budget, raw digits/symbols/`fps`, buzzwords, karaoke) and per-act EBU R128 (`-16 LUFS` / `-2 dBTP`) 48kHz stereo WAV assembler (`--mode locked` or `--mode vo-first --emit-timeline`, WAV/MP3/M4A + raw 24kHz PCM) |
 | `scripts/audio_synth.py` | Python + NumPy + FFmpeg | Procedural 48kHz stereo WAV synthesizer with 9 SFX (`slam`, `click`, `swish`, `paper_tear`, `retro_click`, `chime`, `snare`, `riser`, `tape_stop`), 5 grooves, room tone, and `--vo` auto-ducking |
 
-## 4-Tier Engine Support
+## Engine & Method Agnostic (Bring Any Tool)
 
-All 13 shelves are engine-agnostic. Pick the execution tier that fits the environment and visual target (full playbooks live in [references/engine_adapters.md](references/engine_adapters.md)):
+`noslop-motion` is not locked to a single framework, renderer, or workflow. All 13 creative pantry shelves, Anti-Slop Gates (2D + 3D), and the audio/VO pipeline (`scripts/audio_synth.py`, `scripts/vo_assemble.py` outputting standard 48kHz stereo WAV) are decoupled from the rendering engine, so you can pair this skill with **any tool or method** that fits your setup:
 
 | Tier | Engines / Tools | Best For |
 |---|---|---|
 | **Tier 1 (Default)** | Zero-Dep `HTML + SVG + Canvas` -> Chrome CDP (`scripts/render.mjs`) -> `FFmpeg` | Fast 2D motion graphics, kinetic type, explainers, diagrams, zero `npm install` overhead |
-| **Tier 2** | `Remotion`, `Motion Canvas`, `Manim`, plus Python Pillow fallback (`scripts/render_py.py`) | Component pipelines, math/code explainers, or Chrome-less web sandboxes |
-| **Tier 3** | `Three.js` (`R3F`), `Babylon.js`, `PlayCanvas` | Web 3D diagrams, isometric scenes, stylized toon/flat-shaded geometry |
+| **Tier 2** | `Remotion`, `Motion Canvas`, `HyperFrames`, `Manim`, `p5.js`, Python Pillow fallback (`scripts/render_py.py`) | Component pipelines, math/code explainers, generative sketches, or Chrome-less web sandboxes |
+| **Tier 3** | `Three.js` (`R3F`), `Babylon.js`, `PlayCanvas`, custom WebGL/GLSL shaders | Web 3D diagrams, isometric scenes, procedural shaders, stylized toon/flat-shaded geometry |
 | **Tier 4** | `Blender` (`bpy` / MCP), `Unreal Engine` (MRQ / Sequencer / MCP), `Godot 4` (Movie Maker) | Cinematic 3D, Grease Pencil 2.5D, stop-motion claymation, rigged 3D characters (`C23`-`C32`, `C45`-`C46`, `C49`-`C53`) |
+
+You can also use any other method that produces frames or video (After Effects ExtendScript, Cinema 4D, Houdini, Unity, Cairo/Skia, Processing, or hybrid 2D+3D pipelines). Full adapter playbooks live in [references/engine_adapters.md](references/engine_adapters.md).
+
+> **Scope note:** Automated linting (`scripts/preflight_check.py`) and Chrome rendering (`scripts/render.mjs`) target Tier 1 HTML/SVG/Canvas out of the box. For Tiers 2-4 or custom tools, the agent still applies the same 13 pantry shelves, Anti-Slop Gates, contact-sheet visual QA, and 48kHz stereo audio/VO scripts.
 
 ## Quick Start & Installation
 
