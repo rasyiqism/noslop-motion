@@ -8,15 +8,15 @@ Both 32-second Full HD promo videos below were cooked 100% from raw pantry ingre
 
 ### Widescreen (16:9, 1920x1080, 24fps, 32s)
 
-[![noslop-motion 16:9 promo preview strip](examples/showcase/promo_16x9_preview.jpg)](examples/showcase/noslop_motion_promo_16x9.mp4)
+[![noslop-motion 16:9 promo preview strip](examples/showcase/promo_16x9_preview.jpg)](https://youtu.be/DZ2tmOcLxhw)
 
-Watch or download: [examples/showcase/noslop_motion_promo_16x9.mp4](examples/showcase/noslop_motion_promo_16x9.mp4)
+[Watch on YouTube](https://youtu.be/DZ2tmOcLxhw) | [Download MP4](examples/showcase/noslop_motion_promo_16x9.mp4)
 
-### Vertical (9:16, 1080x1920, 24fps, 32s)
+### Vertical Shorts (9:16, 1080x1920, 24fps, 32s)
 
-[![noslop-motion 9:16 promo preview strip](examples/showcase/promo_9x16_preview.jpg)](examples/showcase/noslop_motion_promo_9x16.mp4)
+[![noslop-motion 9:16 promo preview strip](examples/showcase/promo_9x16_preview.jpg)](https://youtube.com/shorts/9Hv6TdThTyk)
 
-Watch or download: [examples/showcase/noslop_motion_promo_9x16.mp4](examples/showcase/noslop_motion_promo_9x16.mp4)
+[Watch on YouTube Shorts](https://youtube.com/shorts/9Hv6TdThTyk) | [Download MP4](examples/showcase/noslop_motion_promo_9x16.mp4)
 
 ## Philosophy: Cooking Engine, Not Templates
 
