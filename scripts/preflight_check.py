@@ -313,6 +313,75 @@ def check_html(html_path: Path) -> tuple[list[dict], list[dict]]:
             "Remove backdrop-filter blur; use opaque editorial paper, solid borders, or high-contrast ink blocks.",
         )
 
+    # Default AI dark-slate background (#0F172A, #1E293B)
+    for hit in re.finditer(r"#(?:0f172a|1e293b)\b", clean_html, flags=re.IGNORECASE):
+        lineno = line_number_at(raw, hit.start())
+        if "preflight-allow" in line_text_at(raw_lines, lineno):
+            continue
+        add_err(
+            lineno,
+            "SLOP_DEFAULT_BG",
+            f"Default AI dark-slate color `{hit.group(0).upper()}` detected",
+            "Pick an intentional palette from references/color_palettes.md (e.g. #F3EFE6 archival paper or #0A0A0B obsidian ink).",
+        )
+
+    # Literal em dash (U+2014) in HTML/JS content
+    for hit in re.finditer("\u2014", clean_html):
+        lineno = line_number_at(raw, hit.start())
+        if "preflight-allow" in line_text_at(raw_lines, lineno):
+            continue
+        add_err(
+            lineno,
+            "SLOP_EM_DASH",
+            "Em dash (U+2014) detected in scene file",
+            "Replace em dashes with periods, colons, line breaks, or slashes (`//`).",
+        )
+
+    # Forbidden AI copywriting buzzwords in visible markup/strings
+    buzz_pat = re.compile(
+        r"\b(?:revolutionary|game[- ]chang(?:er|ing)|next[- ]generation|cutting[- ]edge|unlock the power|seamless(?:ly)?)\b"
+        r"|di era digital yang berkembang pesat",
+        flags=re.IGNORECASE,
+    )
+    visible_only = re.sub(r"<style\b[^>]*>.*?</style>", "", clean_html, flags=re.DOTALL | re.IGNORECASE)
+    for hit in buzz_pat.finditer(visible_only):
+        lineno = line_number_at(raw, raw.find(hit.group(0)))
+        if lineno > 0 and "preflight-allow" in line_text_at(raw_lines, lineno):
+            continue
+        add_err(
+            max(1, lineno),
+            "SLOP_BUZZWORD",
+            f"Forbidden AI buzzword `{hit.group(0)}` detected",
+            "Replace with concrete, verb-first copy (see references/video_copywriting.md).",
+        )
+
+    # Consecutive duplicate data-layout="LNN" / data-transition="TNN"
+    prev_layout = None
+    for hit in re.finditer(r'data-layout\s*=\s*["\']\s*(L\d{2})\s*["\']', clean_html, flags=re.IGNORECASE):
+        cur = hit.group(1).upper()
+        lineno = line_number_at(raw, hit.start())
+        if prev_layout == cur and "preflight-allow" not in line_text_at(raw_lines, lineno):
+            add_err(
+                lineno,
+                "LAYOUT_REPEAT",
+                f"Consecutive duplicate `data-layout=\"{cur}\"` detected",
+                "Alternate layout blueprints from references/framing_and_formats.md (No-Repeat Law).",
+            )
+        prev_layout = cur
+
+    prev_trans = None
+    for hit in re.finditer(r'data-transition\s*=\s*["\']\s*(T\d{2})\s*["\']', clean_html, flags=re.IGNORECASE):
+        cur = hit.group(1).upper()
+        lineno = line_number_at(raw, hit.start())
+        if prev_trans == cur and cur != "T16" and "preflight-allow" not in line_text_at(raw_lines, lineno):
+            add_err(
+                lineno,
+                "TRANSITION_REPEAT",
+                f"Consecutive duplicate `data-transition=\"{cur}\"` detected",
+                "Rotate transitions from references/motion_and_transitions.md (Anti-Monotony Rotation Rule).",
+            )
+        prev_trans = cur
+
     # Inline style blurred box-shadow check
     for m in re.finditer(r'style\s*=\s*(["\'])(.*?)\1', clean_html, flags=re.DOTALL | re.IGNORECASE):
         for offset, layer_s, is_glow, blur_tok in find_blurred_box_shadows(m.group(2)):
@@ -521,6 +590,7 @@ def main() -> int:
     parser.add_argument("html", help="Path to motion scene HTML file")
     parser.add_argument("--cues", help="Optional path to cues.json file")
     parser.add_argument("--duration", type=float, default=None, help="Scene duration in seconds (default: cues.json duration or 60)")
+    parser.add_argument("--strict", action="store_true", help="Treat warnings as errors (exit 1 if any warning exists)")
     args = parser.parse_args()
 
     html_path = Path(args.html)
@@ -545,8 +615,9 @@ def main() -> int:
         print(f"[ERROR] {loc} ({e['code']}): {e['msg']}")
         print(f"        Fix: {e['hint']}")
 
-    if errors:
-        print(f"\nPREFLIGHT FAIL: {len(errors)} error(s), {len(warnings)} warning(s)")
+    if errors or (args.strict and warnings):
+        mode = "STRICT " if (args.strict and not errors) else ""
+        print(f"\nPREFLIGHT {mode}FAIL: {len(errors)} error(s), {len(warnings)} warning(s)")
         return 1
 
     print(f"\nPREFLIGHT PASS: 0 errors, {len(warnings)} warning(s)")

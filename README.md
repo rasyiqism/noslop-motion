@@ -28,7 +28,7 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 
 ## What's Inside
 
-13 creative pantry shelves (**20 reference docs** in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and **256 verified visual reference JPGs**.
+13 creative pantry shelves (**21 reference docs** in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and **256 verified visual reference JPGs**.
 
 ### Pantry Shelves & Verified Assets
 

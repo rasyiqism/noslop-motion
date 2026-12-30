@@ -2,6 +2,15 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.5.0] - 2026-12-30
+
+Added hard anti-slop enforcement gates and a **Blind Visual Critic** rubric to counter LLM self-evaluation bias.
+
+### Strict Enforcement & Blind Critic
+- **Hardened `scripts/preflight_check.py`:** Added `--strict` mode (warnings fail with `EXIT=1`) plus automatic error checks for default dark-slate slop (`SLOP_DEFAULT_BG`: `#0F172A`, `#1E293B`), em dashes (`SLOP_EM_DASH`), forbidden AI buzzwords (`SLOP_BUZZWORD`), and consecutive `data-layout="LNN"` / `data-transition="TNN"` repeats (`LAYOUT_REPEAT`, `TRANSITION_REPEAT`).
+- **Blind Visual Critic Rubric (`references/critic_rubric.md`):** Added a copy-ready independent reviewer prompt (receives only `qa_sheet.jpg`), Negative Visual FAIL Triggers, the minimum 1-revision rule, and the Evidence-Before-Claim delivery block (21 total docs in `references/`).
+- **Workflow Integration (`SKILL.md`, `README.md`):** Wired `--strict` preflight and `references/critic_rubric.md` into Step 3 and Step 4.
+
 ## [1.4.0] - 2026-12-30
 
 Added **25 visually verified procedural reference JPGs** completing visual plates for Lighting, Surface Finishes, and Cinematography Shot Scales (total verified assets: `231` -> **256 JPGs**).
