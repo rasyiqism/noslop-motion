@@ -35,7 +35,7 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 
 ## What's Inside
 
-13 creative pantry shelves (`references/` plus bundled fonts, audio cues, and visual references), 4 deterministic pipeline scripts, and 215 verified visual reference JPGs resized to `<= 640px` wide.
+13 creative pantry shelves (14 reference docs in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and 215 verified visual reference JPGs resized to `<= 640px` wide.
 
 ### Pantry Shelves & Verified Assets
 
@@ -49,7 +49,7 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 | **Explainer, SVG & Code Primitives** | `references/explainer_primitives.md`, `svg_motif_bank.md`, `code_primitives.md` | Stepped charts, timelines, node-flow diagrams, sharp SVG motifs, 10 deterministic Canvas/JS algorithms |
 | **Typography & Offline Fonts** | `references/typography_pantry.md` + `assets/fonts/` | 3 bundled SIL OFL 1.1 offline font families (`Space Grotesk`, `Instrument Serif`, `Space Mono`) via `assets/fonts/fonts.css`, plus leading/tracking ratios |
 | **Curated Palettes** | `references/color_palettes.md` | 14 WCAG AA hex palettes (`P01`-`P14`) with strict 60-30-10 color distribution rules |
-| **Audio, Engine Adapters & Examples** | `references/engine_adapters.md`, `scripts/audio_synth.py`, `examples/` | 4-tier engine playbooks, 9 procedural SFX + 5 grooves + `--vo` auto-ducking, `reference_engine.html`, `cues_example.json`, `vo_timestamps_example.json` |
+| **Audio, VO Directing & Engine Adapters** | `references/vo_directing.md`, `references/engine_adapters.md`, `scripts/vo_assemble.py`, `scripts/audio_synth.py`, `examples/` | Anti-slop VO pacing/TTS guide, per-act broadcast VO assembler (`locked`/`vo-first`), 4-tier engine playbooks, 9 procedural SFX + 5 grooves + `--vo` auto-ducking, `reference_engine.html`, `vo_script_example.json`, `cues_example.json`, `vo_timestamps_example.json` |
 
 Total verified visual assets: **215 JPGs `<= 640px`** (`138` styles + `31` masters + `34` characters + `12` motion storyboards) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
 
@@ -60,6 +60,7 @@ Total verified visual assets: **215 JPGs `<= 640px`** (`138` styles + `31` maste
 | `scripts/preflight_check.py` | Python 3 stdlib | Static HTML and cue JSON check: catches `Math.random()`, `requestAnimationFrame`, `<feTurbulence>`, `backdrop-filter: blur`, missing `window.renderAt(t)`, and pacing gaps |
 | `scripts/render.mjs` | Node.js + Chrome CDP + FFmpeg | Zero-npm-dependency parallel headless renderer (`--workers 4`) and 9-frame `--contact-sheet` generator (`16:9`, `9:16`, `1:1`, or custom `--width`/`--height`) |
 | `scripts/render_py.py` | Python + Pillow + FFmpeg | Pure-Python fallback renderer and `--contact-sheet` generator for Chrome-less sandboxes |
+| `scripts/vo_assemble.py` | Python 3 stdlib + FFmpeg | Dry-run VO script linter (`--check-script`: WPM budget, raw digits/symbols/`fps`, buzzwords, karaoke) and per-act EBU R128 (`-16 LUFS` / `-2 dBTP`) 48kHz stereo WAV assembler (`--mode locked` or `--mode vo-first --emit-timeline`, WAV/MP3/M4A + raw 24kHz PCM) |
 | `scripts/audio_synth.py` | Python + NumPy + FFmpeg | Procedural 48kHz stereo WAV synthesizer with 9 SFX (`slam`, `click`, `swish`, `paper_tear`, `retro_click`, `chime`, `snare`, `riser`, `tape_stop`), 5 grooves, room tone, and `--vo` auto-ducking |
 
 ## 4-Tier Engine Support
@@ -136,12 +137,32 @@ node scripts/render.mjs \
   --aspect 16:9 --duration 30 --fps 24 --workers 4
 ```
 
+### Voiceover (VO) Directing & Per-Act Assembly
+
+Never generate one monolithic 60-second TTS clip that drifts out of sync. Lint your act-by-act script first (`references/vo_directing.md`), synthesize 1 clip per act (WAV/MP3/M4A or raw 24kHz s16le PCM), and assemble deterministically:
+
+```bash
+# 1. Dry-run script lint before TTS synthesis (zero audio files needed)
+python3 scripts/vo_assemble.py --script examples/vo_script_example.json --check-script
+
+# 2a. Assemble into fixed visual act windows (locked mode, pitch-preserving atempo <= 1.15x)
+python3 scripts/vo_assemble.py --script vo_script.json --mode locked --out vo_master.wav
+
+# 2b. Or let VO drive exact visual cut timestamps (vo-first mode)
+python3 scripts/vo_assemble.py \
+  --script vo_script.json --mode vo-first --gap 0.45 \
+  --out vo_master.wav --emit-timeline vo_timeline.json
+
+# 3. Mix normalized VO master with auto-ducked procedural groove & SFX
+python3 scripts/audio_synth.py --cues cues.json --vo vo_master.wav --out audio.wav
+```
+
 ## Requirements & Licenses
 
 ### Requirements
 
 - **Node.js 18+** (Node 22+ recommended for `scripts/render.mjs`, which uses built-in `fetch` and `WebSocket` with zero npm dependencies)
-- **Python 3.10+** (`scripts/preflight_check.py` uses stdlib only; `scripts/audio_synth.py` requires `numpy`; `scripts/render_py.py` requires `Pillow`)
+- **Python 3.10+** (`scripts/preflight_check.py` uses stdlib only; `scripts/vo_assemble.py` uses stdlib + FFmpeg/ffprobe; `scripts/audio_synth.py` requires `numpy`; `scripts/render_py.py` requires `Pillow`)
 - **FFmpeg** (for MP4 encoding, audio decoding, and muxing)
 - **Chromium or Google Chrome** (required for Tier 1 `scripts/render.mjs`; optional when using `scripts/render_py.py` or Tier 2-4 engines)
 

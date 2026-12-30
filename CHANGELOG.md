@@ -2,6 +2,18 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.1.0] - 2026-12-30
+
+Added the **Anti-Slop VO & TTS Directing System** for beat-locked, broadcast-normalized narration without timing drift or karaoke subtitles.
+
+### Voiceover Directing & Assembly System
+- **Studio VO Directing Guide (`references/vo_directing.md`):** Added practical direction covering Indonesian (`2.2 - 2.6 wps`) and English (`2.4 - 2.8 wps`) WPM budgets, `15% - 25%` runtime breath air (`0.25s - 0.8s` pre-cut air), Short-Long-Short spoken-first writing rules, TTS number/unit spelling, non-karaoke VO-vs-screen split, per-act synthesis workflows (`locked` vs `vo-first`), TTS directing recipes by act role (`hook`, `editorial`, `proof`, `closer`), and broadcast mixing targets (`75 Hz` HPF, 2-pass EBU R128 `-16 LUFS` / `-2 dBTP`, `-12 dB` auto-ducking, `-14 LUFS` master).
+- **Deterministic VO Linter & Assembler (`scripts/vo_assemble.py`):** Added zero-third-party-dependency Python 3 stdlib + FFmpeg/ffprobe CLI supporting:
+  - `--check-script`: dry-run script linter (zero audio files needed) catching WPM window overflows, raw unspelled digits/symbols/units (`\d`, `%`, `fps`), forbidden AI buzzwords, em dashes/emoji, and karaoke duplication (`screen_anchor` repeating `> 70%` of `spoken_text`).
+  - `--mode locked` and `--mode vo-first`: ingests WAV/MP3/M4A or raw signed-16-bit PCM (`raw_pcm_rate: 24000`, e.g., Gemini TTS `audio/L16;rate=24000`), resamples to `48000 Hz`, applies `75 Hz` high-pass filter, trims head/tail silence, normalizes each clip via 2-pass EBU R128 (`-16 LUFS`, `-2 dBTP`), fits locked windows with pitch-preserving `atempo` (`<= --max-tempo 1.15`, or exits `1` with exact words-to-cut guidance), or arranges sequentially with `--gap 0.45` and emits exact act cut timestamps via `--emit-timeline`.
+- **Example Manifest (`examples/vo_script_example.json`):** Added a 6-act `30s` reference VO manifest demonstrating both WAV and raw `24000 Hz` PCM clip entries and passing `--check-script` with zero errors and zero warnings.
+- **Documentation Updates (`SKILL.md`, `README.md`):** Updated Shelf 6 (`Audio & VO Sync`), Step 3 optional VO lint/assembly workflow, script count (`5 scripts`), and reference doc count (`14 reference docs`).
+
 ## [1.0.0] - 2026-12-30
 
 Initial public release of `noslop-motion`, a code-native, engine-agnostic art direction and motion graphics cooking skill for AI coding agents.

@@ -1,0 +1,74 @@
+{
+  "language": "en",
+  "duration": 30.0,
+  "lead_in": 0.15,
+  "breath": 0.35,
+  "clips": [
+    {
+      "act": "01_hook",
+      "start": 0.0,
+      "end": 4.5,
+      "role": "hook",
+      "direction": "crisp, slightly urgent; clean attack on the first word, zero melodrama",
+      "spoken_text": "Most generated videos betray themselves before the second beat.",
+      "screen_anchor": "SPOT THE SLOP.",
+      "audio_file": "clips/01_hook.pcm",
+      "raw_pcm_rate": 24000
+    },
+    {
+      "act": "02_problem",
+      "start": 4.5,
+      "end": 9.5,
+      "role": "editorial",
+      "direction": "calm, steady studio narrator; dry clarity and measured phrasing",
+      "spoken_text": "Dark slate, purple glows, and floating glass cards repeat everywhere.",
+      "screen_anchor": "SAME TEMPLATE.",
+      "audio_file": "clips/02_problem.wav",
+      "raw_pcm_rate": null
+    },
+    {
+      "act": "03_method",
+      "start": 9.5,
+      "end": 14.5,
+      "role": "editorial",
+      "direction": "calm, steady studio narrator; slightly brighter cadence on raw print ingredients",
+      "spoken_text": "Skip fixed templates. Cook every scene from raw print ingredients.",
+      "screen_anchor": "COOK FRESH.",
+      "audio_file": "clips/03_method.wav",
+      "raw_pcm_rate": null
+    },
+    {
+      "act": "04_proof_catalog",
+      "start": 14.5,
+      "end": 20.0,
+      "role": "proof",
+      "direction": "measured, clear emphasis on real numbers; brief beat before one hundred forty",
+      "spoken_text": "Mix one hundred forty styles, fifty masters, and twelve motion schools.",
+      "screen_anchor": "140 STYLES / 12 SCHOOLS",
+      "audio_file": "clips/04_proof_catalog.wav",
+      "raw_pcm_rate": null
+    },
+    {
+      "act": "05_proof_craft",
+      "start": 20.0,
+      "end": 25.0,
+      "role": "proof",
+      "direction": "measured, clear emphasis on real numbers; grounded studio presence",
+      "spoken_text": "Hard cuts, twelve FPS grain, and synced audio hold attention.",
+      "screen_anchor": "12 FPS TACTILE.",
+      "audio_file": "clips/05_proof_craft.wav",
+      "raw_pcm_rate": null
+    },
+    {
+      "act": "06_closer",
+      "start": 25.0,
+      "end": 30.0,
+      "role": "closer",
+      "direction": "slightly slower final three words; decisive downward inflection, clean hold",
+      "spoken_text": "Drop generic fades. Direct every single frame with intent.",
+      "screen_anchor": "DIRECT EVERY FRAME.",
+      "audio_file": "clips/06_closer.wav",
+      "raw_pcm_rate": null
+    }
+  ]
+}

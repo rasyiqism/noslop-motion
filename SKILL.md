@@ -28,7 +28,7 @@ A portable, engine-agnostic **art direction & cooking engine** for studio-grade 
 | **3. Pacing & Story** | `references/pacing_and_story.md` | `Fast-Fast-Hold` rhythm, 0-3s Hook rule, Story Blueprints (60s Explainer, 15-30s Reels, Vox Data Story) |
 | **4. Framing & Formats** | `references/framing_and_formats.md` | 6 anti-centered layouts + `16:9` / `9:16` / `1:1` safe-zone margins |
 | **5. Explainer Primitives** | `references/explainer_primitives.md` | Stepped charts, timelines, node-flow diagrams, before/after wipes, highlighters |
-| **6. Audio & VO Sync** | `scripts/audio_synth.py` + `examples/cues_example.json` + `examples/vo_timestamps_example.json` | 9 procedural SFX (`slam`, `click`, `swish`, `paper_tear`, `retro_click`, `chime`, `snare`, `riser`, `tape_stop`), room-tone, `--vo` auto-ducking; `cues_example.json` shows the SFX/groove cues dict schema (`{duration, groove, bpm, hits:[{t,fx}]}`) and `vo_timestamps_example.json` shows the VO beat-timing list (also accepted by `audio_synth.py`) |
+| **6. Audio & VO Sync** | `references/vo_directing.md` + `scripts/vo_assemble.py` + `scripts/audio_synth.py` + `examples/vo_script_example.json` + `examples/cues_example.json` + `examples/vo_timestamps_example.json` | Studio VO pacing (`2.2-2.8 wps`, breath air), `--check-script` linter, per-act EBU R128 (`-16 LUFS`) `locked`/`vo-first` WAV assembly (WAV/MP3/M4A + raw 24kHz PCM), 9 procedural SFX (`slam`, `click`, `swish`, `paper_tear`, `retro_click`, `chime`, `snare`, `riser`, `tape_stop`), room-tone, `--vo` auto-ducking |
 | **7. Typography Pantry** | `references/typography_pantry.md` + `assets/fonts/fonts.css` | Bundled offline OFL fonts (`Space Grotesk`, `Instrument Serif`, `Space Mono`), offline-safe system font pairings, tight display leading/tracking ratios, `fc-list` check |
 | **8. Curated Palettes** | `references/color_palettes.md` | 14 exact hex palettes (WCAG AA contrast) + 60-30-10 color distribution rule |
 | **9. Video Copywriting** | `references/video_copywriting.md` | Max 4-7 words per beat, VO-vs-screen split, zero AI buzzwords/emoji/em-dashes |
@@ -72,12 +72,14 @@ node scripts/render.mjs --html scene.html --aspect 16:9 --duration 30 --contact-
 
 # 3. Visually inspect qa_sheet.jpg with read_file BEFORE full MP4 render (fix clipping, overlap, safe-zone, or framing now)
 
-# 4. Generate synced 48kHz stereo WAV (add --vo voiceover.mp3 for auto-ducked narration)
-python3 scripts/audio_synth.py --cues cues.json --out audio.wav [--vo voiceover.mp3]
+# 4. Generate synced 48kHz stereo WAV (add --vo vo_master.wav for auto-ducked narration)
+python3 scripts/audio_synth.py --cues cues.json --out audio.wav [--vo vo_master.wav]
 
 # 5. Tier 1 Full Render via 4 parallel headless Chrome CDP workers -> FFmpeg (0 npm packages)
 node scripts/render.mjs --html scene.html --audio audio.wav --out video.mp4 --aspect 16:9 --duration 30 --fps 24 --workers 4
 ```
+
+- **Optional VO Dry-Run & Per-Act Assembly (`references/vo_directing.md`):** Before synthesizing TTS, lint `vo_script.json` with `python3 scripts/vo_assemble.py --script vo_script.json --check-script`, then assemble per-act clips (`--mode locked` or `--mode vo-first --emit-timeline vo_timeline.json`) to `vo_master.wav` and pass `--vo vo_master.wav` into `scripts/audio_synth.py`.
 
 - **Tier 1 `render.mjs` Resolution Defaults:** `--aspect 16:9` renders at `1280x720`, `--aspect 9:16` at `720x1280`, and `--aspect 1:1` at `720x720`. Pass explicit `--width 1920 --height 1080` (or `1080x1920` / `1080x1080`) for full 1080p delivery.
 - **Chrome-less Web Sandboxes (Gemini Web / ChatGPT Code Interpreter):** Use the bundled Python/Pillow fallback (`scripts/render_py.py`; defaults: `--duration 10`, `--fps 24`, `--aspect 16:9` = `1280x720`, overridable via `--width`/`--height`). Your `scene.py` module must expose `render_frame(t, duration, width, height, ctx) -> PIL.Image.Image` (optional `setup(width, height, duration, fps, ctx)`). Run the same QA loop: `python3 scripts/render_py.py --scene scene.py --aspect 16:9 --duration 30 --contact-sheet qa.jpg` -> inspect `qa.jpg` with `read_file` -> `python3 scripts/render_py.py --scene scene.py --aspect 16:9 --duration 30 --audio audio.wav --out final.mp4`.
@@ -96,4 +98,4 @@ Before delivering any video or scene code, verify ALL items pass:
 ## Examples & Showcase
 
 - **Flagship Showcase Demos (Not Templates):** [examples/showcase/noslop_motion_promo_16x9.mp4](examples/showcase/noslop_motion_promo_16x9.mp4) (`16:9`) and [examples/showcase/noslop_motion_promo_9x16.mp4](examples/showcase/noslop_motion_promo_9x16.mp4) (`9:16`) are demonstration outputs cooked 100% from raw pantry ingredients.
-- **No Template Reuse:** Never treat showcase videos as fixed templates; always cook a fresh recipe from the 13 shelves (use `examples/reference_engine.html`, `examples/cues_example.json`, and `examples/vo_timestamps_example.json` only as technical harnesses).
+- **No Template Reuse:** Never treat showcase videos as fixed templates; always cook a fresh recipe from the 13 shelves (use `examples/reference_engine.html`, `examples/cues_example.json`, `examples/vo_script_example.json`, and `examples/vo_timestamps_example.json` only as technical harnesses).
