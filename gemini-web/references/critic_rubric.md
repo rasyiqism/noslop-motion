@@ -54,14 +54,32 @@ After inspecting the **first** `qa_sheet.jpg`:
 
 ---
 
-## 4. Evidence-Before-Claim Delivery Block
+## 4. Evidence-Before-Claim Checks & Delivery Block
+
+Run automated DOM, grain, and dropout verification alongside the Blind Visual Critic before declaring any render complete:
+
+- **Live DOM Readability & Clipping Check (`--read-check` in `scripts/render_py.py`):** Samples timestamps across `[0, duration]` (`0.5s` step) to audit live `#stage` / `body` text elements for:
+  1. **Viewport Clipping:** Any visible text element whose bounding rect extends outside `[0, width] x [0, height]` by `> 6px` (unless intentionally edge-bleeding with `data-bleed="1"`).
+  2. **`9:16` Safe-Zone Collision:** On vertical renders (`height > width`), any critical text entering the bottom `360px` or right `150px` dead zones (unless marked `data-bleed="1"`).
+  3. **Reading Speed Floor:** Any `>= 5`-word text block that disappears faster than `4.2 words/sec`.
+  Prints `[READCHECK]` diagnostics (and exits `1` on violations when paired with `--strict`).
+- **Fast FFmpeg Post-Encode Film Grain (`--post-grain <0..25>`):** Supported in both `scripts/render_py.py` and `scripts/render_py.py` (default `0`; recommended tactile print range `4 - 10`). Applies temporal film grain (`noise=alls=<N>:allf=t` with `-tune grain`) inside FFmpeg during encode rather than slowing down browser frame capture.
+- **Automatic Post-Render `blackdetect` Verification:** Both `scripts/render_py.py` and `scripts/render_py.py` automatically scan every finished `.mp4` with FFmpeg `blackdetect` (`d=0.25:pix_th=0.01`), printing `[QA] blackdetect: 0 unintended black segments` or warning on any black dropout `>= 0.25s` (pass `--allow-black` only when a deliberate black hold is scripted).
+
+```bash
+node scripts/render_py.py \
+  --in scene.html --out final.mp4 \
+  --width 1920 --height 1080 --fps 24 --duration 30 \
+  --audio audio_mix.wav --read-check --strict --post-grain 6
+```
 
 Never write hollow checkboxes like `[x] Zero slop`. Always report measured evidence in your final delivery note:
 
 ```text
 Recipe: Base [#XX] + Flavor [#YY] | Master: [MNN] | Motion: [MGNN] | Layout: [L04->L01->L12->L02] | Transitions: [T02->T01->T06] | Light/Tex: [LT06/TX01]
 Preflight: EXIT 0 (0 errors, 0 warnings, --strict)
+Render Audits: [READCHECK] 0 clipping / 0 safe-zone / 0 speed warnings | [QA] blackdetect: 0 unintended black segments
 Blind Critic: PASS (0 negative triggers, 1 revision applied: <what changed>)
 Audio/VO: <LUFS> integrated, <dBTP> true peak, +<dB> VO headroom
-Output: <WxH>, <fps>fps, <duration>s, <codec>, <size>
+Output: <WxH>, <fps>fps, <duration>s, <codec>, post-grain <N>, <size>
 ```

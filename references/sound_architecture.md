@@ -41,3 +41,27 @@ Whenever designing a hero beat or custom SFX cue, combine up to 3 non-competing 
 - **J-Cut (`0.2s - 0.5s` audio lead):** Start the incoming act's SFX/riser or first spoken syllable slightly *before* the visual cut to pull the viewer forward smoothly.
 - **L-Cut (`0.2s - 0.5s` audio tail):** Let the outgoing chime, reverb, or VO sentence finish gently *under* the opening frames of the next act.
 - **Headroom Target:** Keep VO integrated loudness at **`-16 LUFS`** per clip, auto-duck groove/bed by **`-12 dB`** during speech (`+8` to `+10 dB` vocal separation), and master final mix near **`-14 LUFS` / `-2 dBTP`**.
+
+---
+
+## 5. Procedural Melodic Score & Plucked Strings (`notes` in `cues.json`)
+
+In addition to `groove` beds and one-shot `hits`, `scripts/audio_synth.py` includes a deterministic `"notes"` sequencer in `cues.json` (see `examples/melodic_cues_example.json`) for scoring melodic motifs locked directly to visual timestamps.
+
+```json
+"notes": [
+  { "t": 0.50, "pitch": "A4",  "dur": 0.60, "inst": "pluck",   "vel": 0.80, "pan": -0.15 },
+  { "t": 1.00, "pitch": 69,    "dur": 0.45, "inst": "marimba", "vel": 0.72, "pan": 0.15 },
+  { "t": 1.50, "pitch": 110.0, "dur": 0.90, "inst": "bass",    "vel": 0.85, "pan": 0.0 }
+]
+```
+
+- **Sequencer Fields:** `t` (onset time in seconds), `pitch` (note name `"A4"`, MIDI note `69`, or frequency in Hz `440.0`), `dur` (duration in seconds), `inst` (instrument voice), `vel` (`0.0 - 1.0` velocity, default `0.8`), and `pan` (`-1.0` left to `1.0` right, default `0.0`).
+- **Procedural Voices (`inst`):**
+  - `pluck`: Karplus-Strong physical string model (delay-line ring buffer with low-pass damping, plus optional `"vibrato"` and `"bend"` parameters).
+  - `marimba`: Woody tuned percussion bar with crisp attack and clean fundamental decay.
+  - `bell`: Metallic inharmonic partial chime for chapter markers and reveal accents.
+  - `bass`: Low-end foundation synthesized with 2nd and 3rd harmonics so laptop and phone speakers clearly reproduce the bass pitch.
+  - `pad`: Warm sustained harmonic chord/drone layer for breathing holds.
+- **Low-End Balance Rule (`20 - 120 Hz` Mud Guard):** `scripts/audio_synth.py` measures `20 - 120 Hz` RMS against `120 - 8000 Hz` midband RMS on the musical bed before final mixdown, gently attenuating sub-bass whenever `20 - 120 Hz` exceeds **`<= -2 dB`** relative to midband. Keep bass presence audible via upper harmonics (`120 - 360 Hz`) rather than sub buildup that muddies voiceover.
+- **Frame-Accurate Hit Verification (`--cue-check`):** Run `python3 scripts/audio_synth.py --cues cues.json --cue-check timeline_events.json --out audio.wav` to verify visual beat timestamps (`[{"t": ...}]` or `{"events": [{"t": ..., "require_sync": true}]}`) against audio `hits` and `notes`. Reports max drift in `ms` and exits `1` if any `require_sync` event drifts beyond **`<= 45ms`** (1 frame at `24fps`).

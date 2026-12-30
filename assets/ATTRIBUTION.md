@@ -150,3 +150,9 @@ Original procedural ray-cast lighting studies, surface/print-finish swatches, an
 - `assets/lighting/lt01_chiaroscuro.jpg` through `assets/lighting/lt12_flat_print.jpg` (12 lighting setups `LT01 - LT12`, `640x420`)
 - `assets/textures/tx01_cotton_grain.jpg` through `assets/textures/tx12_bayer_dither.jpg` (12 surface/print-finish swatches `TX01 - TX12`, `640x420`)
 - `assets/camera/shot_scales_ecu_ews.jpg` (1 shot-scale diagram `ECU - EWS`, `1280x420`)
+
+## Procedural Style Expansion Plates #141-#160 (CC0)
+
+Original procedural visual reference plates generated with Python/NumPy/Pillow and bundled SIL OFL 1.1 offline fonts, dedicated to the public domain (CC0 1.0).
+
+- `assets/styles/141_silent_film_1920s.jpg` through `assets/styles/160_agent_crowd_sim.jpg` (20 styles, `640x420`)

@@ -23,7 +23,7 @@ A portable, engine-agnostic **art direction & cooking engine** for studio-grade 
 
 | Shelf | File | What You Pick From It |
 |---|---|---|
-| **1. Visual Art Styles (140)** | `references/140_art_styles.md` + `assets/styles/` | 1 Structural Base + 1 Surface Flavor + 1 Motion Spice (max 3; `#56`/`#57` are `MIX-ONLY`, never used solo); 138 verified JPGs (`#001-#102`, `#105-#140`) + 2 text recipes (`#103-#104`; inspect only the 2-3 chosen JPGs; see `assets/ATTRIBUTION.md`) |
+| **1. Visual Art Styles (160)** | `references/160_art_styles.md` + `assets/styles/` | 1 Structural Base + 1 Surface Flavor + 1 Motion Spice (max 3; `#56`/`#57` are `MIX-ONLY`, never used solo); 158 verified JPGs (`#001-#102`, `#105-#160`) + 2 text recipes (`#103-#104`; inspect only the 2-3 chosen JPGs; see `assets/ATTRIBUTION.md`) |
 | **2. Motion & Transitions** | `references/motion_and_transitions.md` + `assets/motion/` | **12 Motion Graphic Choreography Schools (`MG01 - MG12`)** with 12 verified 3-beat storyboard JPGs (`mg01..mg12`), physics (`easeOutExpo`, `hardSnap`, `12fps`), **16 transitions (`T01 - T16`)** + Anti-Monotony Rotation Rule, 2D `#camera` grammar (3D camera rules live in `references/engine_adapters.md`) |
 | **3. Pacing, Editing & Story** | `references/pacing_and_story.md` + `references/cinematography_and_editing.md` + `assets/camera/` | `Fast-Fast-Hold` rhythm, 0-3s Hook, Story Blueprints, 6 Shot Scales (`shot_scales_ecu_ews.jpg`), Lens equivalents, Rule of 6, Eye-Trace, 180-degree line |
 | **4. Framing, Captions & Cover** | `references/framing_and_formats.md` + `assets/layouts/` + `references/captions_and_thumbnails.md` | **16 Anti-Slop Layout Blueprints (`L01 - L16`)** with 16 verified wireframe JPGs (`l01..l16`), Anti-Slop Layout Gate, safe zones (`16:9` / `9:16` / `1:1`), editorial captions & `160px` thumbnail anatomy |
@@ -41,7 +41,7 @@ A portable, engine-agnostic **art direction & cooking engine** for studio-grade 
 
 Never reuse a canned template. Cook every video fresh from the 13 shelves:
 
-1. **Visual Ingredients (`references/140_art_styles.md` + `assets/styles/`):** Pick **1 Structural Base + 1 Surface Flavor + 1 Optional Motion Spice** (max 3 across all 140 styles; `#56` and `#57` are `MIX-ONLY` and must always be cross-mixed with a contrasting tactile/editorial style while stripping `#0F172A`/glass blur). Open ONLY those 2-3 individual JPGs (`#001-#102`, `#105-#140`; `#103-#104` are text recipes).
+1. **Visual Ingredients (`references/160_art_styles.md` + `assets/styles/`):** Pick **1 Structural Base + 1 Surface Flavor + 1 Optional Motion Spice** (max 3 across all 160 styles; `#56` and `#57` are `MIX-ONLY` and must always be cross-mixed with a contrasting tactile/editorial style while stripping `#0F172A`/glass blur). Open ONLY those 2-3 individual JPGs (`#001-#102`, `#105-#160`; `#103-#104` are text recipes).
 2. **Master Technique (`references/50_master_artists.md` + `assets/masters/`):** Pick **1 Master Technique** (`M01 - M50`) and inspect its individual JPG (`M01-M30`, `M47`; remaining 19 are text recipes).
 3. **Motion Choreography School (`references/motion_and_transitions.md` + `assets/motion/`):** Pick **1 Choreography School (`MG01 - MG12`)** as raw motion direction (inspect its 3-beat storyboard JPG in `assets/motion/`, plus timing DNA, camera/cut mechanics, and code primitives), 1 Physics Profile, and 2-4 rotating transitions (`T01 - T16`).
 4. **Layout, Palette, Fonts & Format:** Pick alternating **Layout Blueprints (`L01 - L16`)** from `references/framing_and_formats.md` (inspect chosen wireframes in `assets/layouts/`; never repeat consecutively), 1 palette (`references/color_palettes.md`, 60-30-10), 1 font pairing (`references/typography_pantry.md`), and 1 format (`16:9`, `9:16`, or `1:1`).
@@ -67,8 +67,8 @@ Never render a full MP4 blind and never ship a silent motion graphic. Run the **
 # 1. Static preflight check (MUST exit 0; --strict treats warnings as errors)
 python3 scripts/preflight_check.py scene.html --cues cues.json --duration 30 --strict
 
-# 2. Fast contact-sheet render (9 timestamped keyframes in ~2-5s; match --aspect 16:9, 9:16, or 1:1)
-node scripts/render.mjs --html scene.html --aspect 16:9 --duration 30 --contact-sheet qa_sheet.jpg
+# 2. Fast contact-sheet + DOM readability/safe-zone check (~2-5s; match --aspect 16:9, 9:16, or 1:1)
+node scripts/render.mjs --html scene.html --aspect 16:9 --duration 30 --contact-sheet qa_sheet.jpg --read-check
 
 # 3. Blind Visual Critic QA (references/critic_rubric.md): inspect qa_sheet.jpg in a fresh reviewer context, fix the 2 weakest details, re-verify until SHIP
 

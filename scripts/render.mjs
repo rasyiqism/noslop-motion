@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency parallel headless Chrome (CDP) -> FFmpeg video renderer (v2).
- * Supports --aspect 16:9 | 9:16 | 1:1 or explicit --width/--height.
+ * Zero-dependency parallel headless Chrome (CDP) -> FFmpeg video renderer (v3).
+ * Supports --aspect 16:9 | 9:16 | 1:1 or explicit --width/--height,
+ * --read-check [--strict], --post-grain <0..25>, and post-render blackdetect QA.
  * Requires Node.js v22+ (built-in fetch + WebSocket), google-chrome/chromium, and ffmpeg.
  *
  * Usage:
  *   node render.mjs --html scene.html --out out.mp4 [--audio audio.wav] \
- *     [--aspect 16:9|9:16|1:1] [--duration 30] [--fps 24] [--workers 4]
+ *     [--aspect 16:9|9:16|1:1] [--duration 30] [--fps 24] [--workers 4] \
+ *     [--post-grain 0..25] [--allow-black]
  *   node render.mjs --html scene.html --duration 30 --contact-sheet sheet.jpg [--frames 9]
+ *   node render.mjs --html scene.html --duration 30 --read-check [--strict] [--aspect 16:9|9:16]
  */
 import { spawn, execSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
@@ -21,12 +24,26 @@ const ASPECT_PRESETS = {
   '1:1': { width: 720, height: 720 },
 };
 
+const BOOL_FLAGS = new Set(['read-check', 'strict', 'allow-black']);
+
 function parseArgs(argv) {
-  const args = { duration: 30, fps: 24, aspect: '16:9', workers: 4, quality: 94, frames: 9 };
+  const args = {
+    duration: 30,
+    fps: 24,
+    aspect: '16:9',
+    workers: 4,
+    quality: 94,
+    frames: 9,
+    'post-grain': 0,
+  };
   for (let i = 2; i < argv.length; i++) {
     const k = argv[i];
     if (k.startsWith('--')) {
       const key = k.slice(2);
+      if (BOOL_FLAGS.has(key)) {
+        args[key] = true;
+        continue;
+      }
       const val = argv[i + 1];
       if (val && !val.startsWith('--')) {
         args[key] = val;
@@ -171,22 +188,27 @@ async function renderChunk(chromeBin, htmlUrl, cfg, workerIdx, startFrame, endFr
       throw new Error('Scene HTML must expose window.renderAt(t)');
     }
 
-    const ffmpeg = spawn(
-      'ffmpeg',
-      [
-        '-y',
-        '-f', 'image2pipe',
-        '-vcodec', 'mjpeg',
-        '-r', String(cfg.fps),
-        '-i', '-',
-        '-c:v', 'libx264',
-        '-preset', 'veryfast',
-        '-crf', '18',
-        '-pix_fmt', 'yuv420p',
-        outChunk,
-      ],
-      { stdio: ['pipe', 'ignore', 'pipe'] }
+    const chunkFfArgs = [
+      '-y',
+      '-f', 'image2pipe',
+      '-vcodec', 'mjpeg',
+      '-r', String(cfg.fps),
+      '-i', '-',
+    ];
+    if (cfg.postGrain > 0) {
+      chunkFfArgs.push('-vf', `noise=alls=${cfg.postGrain}:allf=t`);
+    }
+    chunkFfArgs.push(
+      '-c:v', 'libx264',
+      '-preset', 'veryfast',
+      '-crf', '18',
     );
+    if (cfg.postGrain > 0) {
+      chunkFfArgs.push('-tune', 'grain');
+    }
+    chunkFfArgs.push('-pix_fmt', 'yuv420p', outChunk);
+
+    const ffmpeg = spawn('ffmpeg', chunkFfArgs, { stdio: ['pipe', 'ignore', 'pipe'] });
     let ffErr = '';
     ffmpeg.stderr.on('data', (d) => { ffErr += d.toString(); });
     const ffDone = new Promise((resolve, reject) => {
@@ -349,12 +371,395 @@ async function renderContactSheet(chromeBin, htmlUrl, cfg, outPath, frameCount) 
   }
 }
 
+async function runReadCheck(chromeBin, htmlUrl, cfg) {
+  const step = 0.5;
+  const sampleTimes = [];
+  for (let t = 0; t <= cfg.duration + 1e-6; t += step) {
+    const clamped = Math.min(cfg.duration, Number(t.toFixed(4)));
+    if (sampleTimes.length === 0 || clamped > sampleTimes[sampleTimes.length - 1] + 1e-6) {
+      sampleTimes.push(clamped);
+    }
+  }
+
+  const basePort = 9300 + ((process.pid % 400) * 10);
+  const port = basePort + 9;
+  const profileDir = mkdtempSync(join(tmpdir(), 'noslop-rc-prof-'));
+
+  const chrome = spawn(
+    chromeBin,
+    [
+      '--headless=new',
+      `--remote-debugging-port=${port}`,
+      `--user-data-dir=${profileDir}`,
+      `--window-size=${cfg.width},${cfg.height}`,
+      '--hide-scrollbars',
+      '--no-first-run',
+      '--no-default-browser-check',
+      '--disable-background-timer-throttling',
+      '--disable-renderer-backgrounding',
+      '--disable-dev-shm-usage',
+      '--allow-file-access-from-files',
+      'about:blank',
+    ],
+    { stdio: 'ignore' }
+  );
+
+  const probeExpr = `(() => {
+    const W = ${cfg.width};
+    const H = ${cfg.height};
+    const root = document.getElementById('stage') || document.getElementById('stage-wrap') || document.body;
+    if (!root) return [];
+
+    const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'TITLE', 'DEFS', 'HEAD', 'META', 'LINK']);
+    const SKIP_IDS = new Set(['preview-ui', '__noslop_cs_stamp__']);
+    const rootRect = root.getBoundingClientRect();
+
+    function isHiddenByStyle(el) {
+      let cur = el;
+      let op = 1;
+      while (cur && cur.nodeType === 1) {
+        if (SKIP_TAGS.has(cur.tagName.toUpperCase()) || SKIP_IDS.has(cur.id)) return true;
+        const cs = getComputedStyle(cur);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse') return true;
+        const o = parseFloat(cs.opacity);
+        if (!Number.isNaN(o)) op *= o;
+        if (op < 0.05) return true;
+        if (cs.clipPath && /^(inset\\(100%|circle\\(0(px|%)?\\b)/i.test(cs.clipPath.trim())) return true;
+        cur = cur.parentElement;
+      }
+      return false;
+    }
+
+    function isMaskedOutByInnerOverflow(el, rect) {
+      let l = rect.left, t = rect.top, r = rect.right, b = rect.bottom;
+      let cur = el.parentElement;
+      while (cur && cur !== root && cur !== document.body && cur !== document.documentElement) {
+        const cs = getComputedStyle(cur);
+        const ovX = cs.overflowX;
+        const ovY = cs.overflowY;
+        if (ovX === 'hidden' || ovX === 'clip' || ovY === 'hidden' || ovY === 'clip') {
+          const pr = cur.getBoundingClientRect();
+          const coversStage = pr.width >= W * 0.95 && pr.height >= H * 0.95;
+          if (!coversStage) {
+            if (ovX === 'hidden' || ovX === 'clip') {
+              l = Math.max(l, pr.left);
+              r = Math.min(r, pr.right);
+            }
+            if (ovY === 'hidden' || ovY === 'clip') {
+              t = Math.max(t, pr.top);
+              b = Math.min(b, pr.bottom);
+            }
+            if (r - l < 1 || b - t < 1) return true;
+          }
+        }
+        cur = cur.parentElement;
+      }
+      return false;
+    }
+
+    function hasBlockElementChild(el) {
+      const parentDisp = getComputedStyle(el).display;
+      const isFlexOrGrid = parentDisp.includes('flex') || parentDisp.includes('grid');
+      for (const ch of el.children) {
+        const tag = ch.tagName.toUpperCase();
+        if (SKIP_TAGS.has(tag) || tag === 'BR' || tag === 'WBR' || SKIP_IDS.has(ch.id)) continue;
+        if (isFlexOrGrid) return true;
+        const cDisp = getComputedStyle(ch).display;
+        if (cDisp !== 'inline' && cDisp !== 'contents') {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function getVisibleText(el) {
+      let txt = '';
+      for (const node of el.childNodes) {
+        if (node.nodeType === 3) {
+          txt += node.nodeValue || '';
+        } else if (node.nodeType === 1) {
+          const tag = node.tagName.toUpperCase();
+          if (SKIP_TAGS.has(tag) || SKIP_IDS.has(node.id)) continue;
+          if (tag === 'BR') { txt += ' '; continue; }
+          if (isHiddenByStyle(node)) continue;
+          txt += ' ' + getVisibleText(node);
+        }
+      }
+      return txt.replace(/\\s+/g, ' ').trim();
+    }
+
+    const claimed = new Set();
+    const out = [];
+    const all = [root, ...root.querySelectorAll('*')];
+
+    for (const el of all) {
+      const tag = el.tagName.toUpperCase();
+      if (SKIP_TAGS.has(tag) || SKIP_IDS.has(el.id)) continue;
+
+      let anc = el.parentElement;
+      let alreadyClaimed = false;
+      while (anc) {
+        if (claimed.has(anc)) { alreadyClaimed = true; break; }
+        anc = anc.parentElement;
+      }
+      if (alreadyClaimed) continue;
+
+      const isSvgText = el instanceof SVGElement && tag === 'TEXT';
+      if (!isSvgText && hasBlockElementChild(el)) continue;
+      if (isHiddenByStyle(el)) continue;
+
+      const rawText = isSvgText
+        ? (el.textContent || '').replace(/\\s+/g, ' ').trim()
+        : getVisibleText(el);
+      if (!rawText) continue;
+
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 1 || rect.height < 1) continue;
+      if (isMaskedOutByInnerOverflow(el, rect)) continue;
+
+      // Must intersect viewport to be visibly rendered on frame
+      if (rect.right <= 0 || rect.left >= W || rect.bottom <= 0 || rect.top >= H) continue;
+
+      claimed.add(el);
+      const words = rawText.split(/\\s+/).filter(Boolean).length;
+      const bleed = Boolean(el.closest('[data-bleed="1"]'));
+      out.push({
+        id: el.id || '',
+        text: rawText,
+        words,
+        bleed,
+        left: Math.round(rect.left * 10) / 10,
+        top: Math.round(rect.top * 10) / 10,
+        right: Math.round(rect.right * 10) / 10,
+        bottom: Math.round(rect.bottom * 10) / 10,
+      });
+    }
+    return out;
+  })()`;
+
+  let cdp;
+  const clipMap = new Map();
+  const safeZoneMap = new Map();
+  const textPresence = new Map(); // normText -> { text, words, indices: number[] }
+  const isPortrait = cfg.height > cfg.width;
+  const safeBottomPx = Math.round(360 * (cfg.height / 1920));
+  const safeRightPx = Math.round(150 * (cfg.width / 1080));
+
+  try {
+    const wsUrl = await waitForCDP(port);
+    cdp = new CDPClient(wsUrl);
+    await cdp.ready;
+    await cdp.send('Page.enable');
+    await cdp.send('Runtime.enable');
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: cfg.width,
+      height: cfg.height,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await cdp.send('Page.navigate', { url: htmlUrl });
+    await waitForPageAndFonts(cdp);
+
+    const check = await cdp.send('Runtime.evaluate', {
+      expression: 'typeof window.renderAt',
+      returnByValue: true,
+    });
+    const checkErr = formatEvalException(check);
+    if (checkErr) throw new Error(`Scene initialization error: ${checkErr}`);
+    if (check.result?.value !== 'function') throw new Error('Scene HTML must expose window.renderAt(t)');
+
+    for (let sIdx = 0; sIdx < sampleTimes.length; sIdx++) {
+      const t = sampleTimes[sIdx];
+      const rEval = await cdp.send('Runtime.evaluate', { expression: `window.renderAt(${t.toFixed(4)})` });
+      const rErr = formatEvalException(rEval);
+      if (rErr) throw new Error(`window.renderAt(${t.toFixed(4)}) failed during --read-check: ${rErr}`);
+
+      const probeRes = await cdp.send('Runtime.evaluate', { expression: probeExpr, returnByValue: true });
+      const pErr = formatEvalException(probeRes);
+      if (pErr) throw new Error(`DOM probe failed at t=${t.toFixed(2)}s: ${pErr}`);
+
+      const blocks = Array.isArray(probeRes.result?.value) ? probeRes.result.value : [];
+      const seenAtT = new Set();
+
+      for (const b of blocks) {
+        const normKey = b.text.toLowerCase();
+        // Normalize changing digits (timecodes, frame counters) when tracking continuous read duration
+        const readKey = normKey.replace(/\d+(?:[.,:]\d+)*/g, '#');
+        if (!seenAtT.has(readKey)) {
+          seenAtT.add(readKey);
+          if (!textPresence.has(readKey)) {
+            textPresence.set(readKey, { text: b.text, words: b.words, indices: [] });
+          }
+          textPresence.get(readKey).indices.push(sIdx);
+        }
+
+        if (b.bleed) continue;
+
+        // (a) Viewport clipping (> 6px outside [0, width] x [0, height])
+        const overL = Math.max(0, -b.left);
+        const overT = Math.max(0, -b.top);
+        const overR = Math.max(0, b.right - cfg.width);
+        const overB = Math.max(0, b.bottom - cfg.height);
+        const maxOver = Math.max(overL, overT, overR, overB);
+        if (maxOver > 6) {
+          const edges = [];
+          if (overL > 6) edges.push(`left:-${overL.toFixed(0)}px`);
+          if (overT > 6) edges.push(`top:-${overT.toFixed(0)}px`);
+          if (overR > 6) edges.push(`right:+${overR.toFixed(0)}px`);
+          if (overB > 6) edges.push(`bottom:+${overB.toFixed(0)}px`);
+          const prev = clipMap.get(normKey);
+          if (!prev || maxOver > prev.maxOver) {
+            clipMap.set(normKey, { t, text: b.text, id: b.id, maxOver, edges, rect: [b.left, b.top, b.right, b.bottom] });
+          }
+        }
+
+        // (b) 9:16 Safe-Zone check when height > width (bottom 360px or right 150px at 1080x1920)
+        if (isPortrait) {
+          const botOver = b.bottom - (cfg.height - safeBottomPx);
+          const rightOver = b.right - (cfg.width - safeRightPx);
+          if (botOver > 0 || rightOver > 0) {
+            const zones = [];
+            if (botOver > 0) zones.push(`bottom +${botOver.toFixed(0)}px into ${safeBottomPx}px dead zone`);
+            if (rightOver > 0) zones.push(`right +${rightOver.toFixed(0)}px into ${safeRightPx}px dead zone`);
+            const sev = Math.max(botOver, rightOver);
+            const prev = safeZoneMap.get(normKey);
+            if (!prev || sev > prev.sev) {
+              safeZoneMap.set(normKey, { t, text: b.text, id: b.id, sev, zones });
+            }
+          }
+        }
+      }
+    }
+  } finally {
+    if (cdp) cdp.close();
+    chrome.kill('SIGKILL');
+    rmSync(profileDir, { recursive: true, force: true });
+  }
+
+  // (c) Reading speed check: >= 5-word blocks disappearing faster than 4.2 words/sec
+  const speedViolations = [];
+  for (const entry of textPresence.values()) {
+    if (entry.words < 5) continue;
+    const runs = [];
+    let runStart = entry.indices[0];
+    let runEnd = entry.indices[0];
+    for (let i = 1; i < entry.indices.length; i++) {
+      if (entry.indices[i] === runEnd + 1) {
+        runEnd = entry.indices[i];
+      } else {
+        runs.push([runStart, runEnd]);
+        runStart = entry.indices[i];
+        runEnd = entry.indices[i];
+      }
+    }
+    runs.push([runStart, runEnd]);
+
+    for (const [rStart, rEnd] of runs) {
+      const sampleCount = rEnd - rStart + 1;
+      const tStart = sampleTimes[rStart];
+      const tEnd = Math.min(cfg.duration, sampleTimes[rEnd] + step);
+      const visDur = Math.max(step, tEnd - tStart);
+      const wps = entry.words / visDur;
+      // Check blocks that disappear before end (or pop in too briefly at the end of a multi-second scene)
+      const disappeared = rEnd < sampleTimes.length - 1;
+      if (wps > 4.2 && (disappeared || sampleCount < sampleTimes.length)) {
+        speedViolations.push({
+          tStart,
+          tEnd,
+          visDur,
+          words: entry.words,
+          wps,
+          text: entry.text,
+        });
+      }
+    }
+  }
+
+  const clipList = Array.from(clipMap.values());
+  const safeList = Array.from(safeZoneMap.values());
+  const snippet = (s) => (s.length > 56 ? `${s.slice(0, 53)}...` : s);
+
+  for (const v of clipList) {
+    const idTag = v.id ? ` (#${v.id})` : '';
+    console.log(
+      `[READCHECK] CLIPPING t=${v.t.toFixed(2)}s${idTag}: "${snippet(v.text)}" extends outside ${cfg.width}x${cfg.height} (${v.edges.join(', ')}; add data-bleed="1" if intentional)`
+    );
+  }
+  for (const v of safeList) {
+    const idTag = v.id ? ` (#${v.id})` : '';
+    console.log(
+      `[READCHECK] SAFE-ZONE (9:16) t=${v.t.toFixed(2)}s${idTag}: "${snippet(v.text)}" overlaps ${v.zones.join(' & ')} (add data-bleed="1" if decorative)`
+    );
+  }
+  for (const v of speedViolations) {
+    console.log(
+      `[READCHECK] READ-SPEED t=${v.tStart.toFixed(2)}s..${v.tEnd.toFixed(2)}s: "${snippet(v.text)}" (${v.words} words in ${v.visDur.toFixed(2)}s = ${v.wps.toFixed(1)} wps > 4.2 wps)`
+    );
+  }
+
+  const totalViolations = clipList.length + safeList.length + speedViolations.length;
+  console.log(
+    `[READCHECK] Summary: ${sampleTimes.length} samples (0..${cfg.duration}s @ ${step}s), ` +
+    `${clipList.length} clipping, ${safeList.length} safe-zone, ${speedViolations.length} read-speed violation(s)`
+  );
+  return { ok: totalViolations === 0, totalViolations };
+}
+
+async function runBlackDetect(mp4Path, allowBlack) {
+  if (allowBlack) {
+    console.log('[QA] blackdetect: skipped (--allow-black)');
+    return [];
+  }
+  const stderr = await new Promise((resolve, reject) => {
+    const ff = spawn(
+      'ffmpeg',
+      ['-v', 'info', '-i', mp4Path, '-vf', 'blackdetect=d=0.25:pix_th=0.01', '-an', '-f', 'null', '-'],
+      { stdio: ['ignore', 'ignore', 'pipe'] }
+    );
+    let err = '';
+    ff.stderr.on('data', (d) => { err += d.toString(); });
+    ff.on('close', (code) => {
+      if (code === 0) resolve(err);
+      else reject(new Error(`ffmpeg blackdetect failed (${code}): ${err.slice(-300)}`));
+    });
+  });
+
+  const segments = [];
+  const rx = /black_start:([0-9.]+)\s+black_end:([0-9.]+)\s+black_duration:([0-9.]+)/g;
+  let m;
+  while ((m = rx.exec(stderr)) !== null) {
+    segments.push({
+      start: Number(m[1]),
+      end: Number(m[2]),
+      duration: Number(m[3]),
+    });
+  }
+
+  if (segments.length === 0) {
+    console.log('[QA] blackdetect: 0 unintended black segments');
+  } else {
+    console.warn(`[QA] WARN blackdetect: ${segments.length} black segment(s) >= 0.25s detected (pass --allow-black if intentional):`);
+    for (const seg of segments) {
+      console.warn(`  - black_start=${seg.start.toFixed(2)}s black_end=${seg.end.toFixed(2)}s duration=${seg.duration.toFixed(2)}s`);
+    }
+  }
+  return segments;
+}
+
 async function main() {
   const raw = parseArgs(process.argv);
   const contactSheet = raw['contact-sheet'] ? resolve(raw['contact-sheet']) : null;
-  if (!raw.html || (!raw.out && !contactSheet)) {
-    console.error('Usage: node render.mjs --html scene.html --out out.mp4 [--audio audio.wav] [--aspect 16:9|9:16|1:1] [--width W] [--height H] [--duration 30] [--fps 24] [--workers 4]');
+  const readCheck = Boolean(raw['read-check']);
+  if (!raw.html || (!raw.out && !contactSheet && !readCheck)) {
+    console.error('Usage: node render.mjs --html scene.html --out out.mp4 [--audio audio.wav] [--aspect 16:9|9:16|1:1] [--width W] [--height H] [--duration 30] [--fps 24] [--workers 4] [--post-grain 0..25] [--allow-black]');
     console.error('   or: node render.mjs --html scene.html --duration 30 --contact-sheet sheet.jpg [--frames 9] [--aspect 16:9|9:16|1:1]');
+    console.error('   or: node render.mjs --html scene.html --duration 30 --read-check [--strict] [--aspect 16:9|9:16|1:1]');
+    process.exit(1);
+  }
+
+  const rawGrain = Number(raw['post-grain']);
+  if (!Number.isFinite(rawGrain) || rawGrain < 0 || rawGrain > 25) {
+    console.error(`Error: --post-grain must be a number in 0..25 (got ${raw['post-grain']})`);
     process.exit(1);
   }
 
@@ -370,6 +775,10 @@ async function main() {
     workers: Math.max(1, Number(raw.workers)),
     quality: Number(raw.quality),
     frames: Math.max(1, Number(raw.frames)),
+    postGrain: Math.round(rawGrain),
+    readCheck,
+    strict: Boolean(raw.strict),
+    allowBlack: Boolean(raw['allow-black']),
   };
 
   if (!existsSync(cfg.html)) throw new Error(`HTML not found: ${cfg.html}`);
@@ -385,6 +794,16 @@ async function main() {
   const htmlUrl = fileUrl.href;
 
   const t0 = Date.now();
+  if (cfg.readCheck) {
+    console.log(`Running --read-check (${cfg.width}x${cfg.height}, 0..${cfg.duration}s)...`);
+    const rc = await runReadCheck(chromeBin, htmlUrl, cfg);
+    if (!rc.ok && cfg.strict) {
+      console.error(`[READCHECK] FAIL (--strict): ${rc.totalViolations} violation(s) found.`);
+      process.exit(1);
+    }
+    if (!cfg.out && !contactSheet) return;
+  }
+
   if (contactSheet) {
     console.log(`Rendering ${cfg.frames}-frame contact sheet (${cfg.width}x${cfg.height}, 0..${cfg.duration}s)...`);
     await renderContactSheet(chromeBin, htmlUrl, cfg, contactSheet, cfg.frames);
@@ -398,7 +817,8 @@ async function main() {
   const chunkFiles = [];
   const tasks = [];
 
-  console.log(`Rendering ${totalFrames} frames (${cfg.width}x${cfg.height} @ ${cfg.fps}fps) with ${cfg.workers} workers...`);
+  const grainNote = cfg.postGrain > 0 ? `, post-grain=${cfg.postGrain}` : '';
+  console.log(`Rendering ${totalFrames} frames (${cfg.width}x${cfg.height} @ ${cfg.fps}fps${grainNote}) with ${cfg.workers} workers...`);
   for (let w = 0; w < cfg.workers; w++) {
     const start = w * perWorker;
     const end = Math.min(totalFrames, start + perWorker);
@@ -434,6 +854,7 @@ async function main() {
 
   rmSync(chunkDir, { recursive: true, force: true });
   console.log(`DONE: ${cfg.out} (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+  await runBlackDetect(cfg.out, cfg.allowBlack);
 }
 
 main().catch((err) => {

@@ -1,6 +1,6 @@
 # Generative & Structural Code Primitives (10 Core Patterns)
 
-Reusable, deterministic (`t`-driven), zero-dependency HTML/SVG/Canvas snippets covering the hardest visual math across the 140 art styles and 50 masters. Never use `Math.random()` inside `renderAt(t)`; always use the seeded PRNG below so parallel workers render identical frames.
+Reusable, deterministic (`t`-driven), zero-dependency HTML/SVG/Canvas snippets covering the hardest visual math across the 160 art styles and 50 masters. Never use `Math.random()` inside `renderAt(t)`; always use the seeded PRNG below so parallel workers render identical frames.
 
 ```js
 // Seeded PRNG (deterministic across parallel Chrome workers)

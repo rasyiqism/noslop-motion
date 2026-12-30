@@ -7,7 +7,7 @@ description: Code-native anti-slop motion graphics and animation cooking engine 
 
 ## Overview
 
-A portable, engine-agnostic **art direction & cooking engine** packaged specifically for **Gemini Web (`gemini.google.com`)** and Chrome-less Python sandboxes. Its **13-shelf pantry** contains all 140 visual art styles, 50 master artists, 56 character systems, 12 motion choreography schools, 16 layout blueprints, 16 transitions, 12 lighting setups, 12 surface finishes, and 256 verified visual plates consolidated into **29 crisp contact-sheet boards (`assets/boards/*.jpg`)**.
+A portable, engine-agnostic **art direction & cooking engine** packaged specifically for **Gemini Web (`gemini.google.com`)** and Chrome-less Python sandboxes. Its **13-shelf pantry** contains all 160 visual art styles, 50 master artists, 56 character systems, 12 motion choreography schools, 16 layout blueprints, 16 transitions, 12 lighting setups, 12 surface finishes, and 276 verified visual plates consolidated into **31 crisp contact-sheet boards (`assets/boards/*.jpg`)**.
 
 **Core principle:** Typography, silhouette, and geometry are the structure; surfaces are physical or hard-edged; pacing breathes (`Fast-Fast-Hold`); and motion is mechanical or stepped (never floating glass cards, plastic PBR sheen, aimless 360 orbits, or `opacity` fade-ups).
 
@@ -15,7 +15,7 @@ A portable, engine-agnostic **art direction & cooking engine** packaged specific
 
 | Shelf | File | What You Pick From It |
 |---|---|---|
-| **1. Visual Art Styles (140)** | `references/140_art_styles.md` + `assets/boards/` | 1 Structural Base + 1 Surface Flavor + 1 Motion Spice (max 3 across all 140 styles; `#56`/`#57` are `MIX-ONLY`, never used solo); 16 labeled style boards (`styles_board_01..16.jpg`) |
+| **1. Visual Art Styles (160)** | `references/160_art_styles.md` + `assets/boards/` | 1 Structural Base + 1 Surface Flavor + 1 Motion Spice (max 3 across all 160 styles; `#56`/`#57` are `MIX-ONLY`, never used solo); 18 labeled style boards (`styles_board_01..18.jpg`) |
 | **2. Motion & Transitions** | `references/motion_and_transitions.md` + `assets/boards/motion_mg01_mg12.jpg` | **12 Motion Choreography Schools (`MG01 - MG12`)**, physics (`easeOutExpo`, `hardSnap`, `12fps`), **16 transitions (`T01 - T16`)** + Anti-Monotony Rotation Rule, 2D `#camera` grammar |
 | **3. Pacing, Editing & Story** | `references/pacing_and_story.md` + `references/cinematography_and_editing.md` + `assets/boards/camera_shot_scales.jpg` | `Fast-Fast-Hold` rhythm, 0-3s Hook, Story Blueprints, 6 Shot Scales (`ECU - EWS`), Lens equivalents, Rule of 6, Eye-Trace, 180-degree line |
 | **4. Framing, Captions & Cover** | `references/framing_and_formats.md` + `assets/boards/layouts_l01_l16.jpg` + `references/captions_and_thumbnails.md` | **16 Anti-Slop Layout Blueprints (`L01 - L16`)**, Anti-Slop Layout Gate (`No-Repeat`, `>= 30%` whitespace), safe zones (`16:9` / `9:16` / `1:1`), editorial captions & `160px` thumbnail anatomy |
@@ -32,7 +32,7 @@ A portable, engine-agnostic **art direction & cooking engine** packaged specific
 ## Step 1: Cook a Fresh Recipe (Before Writing Code)
 
 Never reuse a canned template. Cook every video fresh from the 13 shelves:
-1. Pick **1 Structural Base + 1 Surface Flavor + 1 Optional Motion Spice** (max 3 across `140_art_styles.md`; `#56` and `#57` are `MIX-ONLY` and must be cross-mixed with tactile/editorial styles while stripping `#0F172A`/glass blur). Inspect only the 1-3 relevant boards in `assets/boards/`.
+1. Pick **1 Structural Base + 1 Surface Flavor + 1 Optional Motion Spice** (max 3 across `160_art_styles.md`; `#56` and `#57` are `MIX-ONLY` and must be cross-mixed with tactile/editorial styles while stripping `#0F172A`/glass blur). Inspect only the 1-3 relevant boards in `assets/boards/`.
 2. Pick **1 Master (`M01-M50`)**, **1 Motion School (`MG01-MG12`)**, alternating **Layouts (`L01-L16`, zero consecutive repeats)**, rotating **Transitions (`T01-T16`)**, **1 Palette (`P01-P14`, 60-30-10)**, **1 Lighting/Texture pair (`LTNN/TXNN`)**, and an optional **Character (`C01-C56`)**.
 3. Declare your 1-line recipe before coding:
    > `Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN] | Layout: [LNN/LNN...] | Transitions: [TNN/TNN...] | Light/Tex: [LTNN/TXNN] | Backend: [Python-Pillow | HTML-Canvas | Three.js | Remotion | Blender] | Format: 16:9/9:16/1:1 | Palette: [PNN/hex].`

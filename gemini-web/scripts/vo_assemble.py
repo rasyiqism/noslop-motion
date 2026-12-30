@@ -14,9 +14,10 @@ Usage:
   # Assemble into fixed visual act windows:
   python3 scripts/vo_assemble.py --script vo_script.json --mode locked --out vo_master.wav
 
-  # Assemble VO-first and emit exact visual cut timestamps:
+  # Assemble VO-first and emit exact visual cut timestamps + SRT/VTT subtitles:
   python3 scripts/vo_assemble.py --script vo_script.json --mode vo-first --gap 0.45 \
-    --out vo_master.wav --emit-timeline vo_timeline.json
+    --out vo_master.wav --emit-timeline vo_timeline.json \
+    --emit-srt captions.srt --emit-vtt captions.vtt [--caption-max-chars 42] [--verify-asr]
 """
 import sys
 
@@ -24,8 +25,10 @@ sys.dont_write_bytecode = True
 
 import argparse
 import array
+import importlib.util
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -42,6 +45,8 @@ DEFAULT_MAX_TEMPO = 1.15
 DEFAULT_HIGHPASS_HZ = 75
 DEFAULT_TARGET_LUFS = -16.0
 DEFAULT_TARGET_TP = -2.0
+DEFAULT_CAPTION_MAX_CHARS = 42
+DEFAULT_ASR_MIN_OVERLAP = 0.70
 
 WPS_LIMITS = {
     "id": (2.2, 2.6),
@@ -210,7 +215,13 @@ def check_script_manifest(
         total_words += words
 
         # 1. Em dash & decorative emoji check
-        for field_name, field_val in (("spoken_text", spoken_text), ("screen_anchor", screen_anchor), ("direction", direction)):
+        caption_text = str(clip.get("caption_text") or "").strip()
+        for field_name, field_val in (
+            ("spoken_text", spoken_text),
+            ("caption_text", caption_text),
+            ("screen_anchor", screen_anchor),
+            ("direction", direction),
+        ):
             if "\u2014" in field_val:
                 add_err(act, "VO_EM_DASH", f"Forbidden em dash (U+2014) found in {field_name}.", "Replace em dashes with periods, commas, colons, or hyphens.")
             if _EMOJI_RE.search(field_val):
@@ -525,6 +536,218 @@ def mix_mono_clips_to_stereo_wav(placements: list[tuple[float, Path]], total_dur
     ])
 
 
+def format_subtitle_timestamp(sec: float, vtt: bool = False) -> str:
+    """Format seconds into frame-accurate HH:MM:SS,mmm (SRT) or HH:MM:SS.mmm (WebVTT)."""
+    total_ms = max(0, int(round(float(sec) * 1000.0)))
+    ms = total_ms % 1000
+    total_s = total_ms // 1000
+    s = total_s % 60
+    m = (total_s // 60) % 60
+    h = total_s // 3600
+    sep = "." if vtt else ","
+    return f"{h:02d}:{m:02d}:{s:02d}{sep}{ms:03d}"
+
+
+def _balance_two_lines(words: list[str], max_chars: int) -> list[str] | None:
+    """Fit words into 1 or 2 balanced lines each <= max_chars, or return None if > 2 lines needed."""
+    joined = " ".join(words)
+    if len(joined) <= max_chars:
+        return [joined]
+    best_pair: list[str] | None = None
+    best_score = float("inf")
+    for k in range(1, len(words)):
+        l1 = " ".join(words[:k])
+        l2 = " ".join(words[k:])
+        if len(l1) <= max_chars and len(l2) <= max_chars:
+            score = float(abs(len(l1) - len(l2)))
+            if l1[-1:] in (",", ".", ";", ":", "!", "?"):
+                score -= 4.0
+            if score < best_score:
+                best_score = score
+                best_pair = [l1, l2]
+    return best_pair
+
+
+def wrap_caption_cues(
+    text: str,
+    start_sec: float,
+    end_sec: float,
+    max_chars: int = DEFAULT_CAPTION_MAX_CHARS,
+) -> list[tuple[float, float, list[str]]]:
+    """Wrap caption text cleanly into max 2-line cues (<= max_chars/line) spanning [start_sec, end_sec]."""
+    max_chars = max(8, int(max_chars))
+    clean = " ".join(str(text or "").strip().split())
+    if not clean:
+        return []
+
+    start_f = max(0.0, float(start_sec))
+    end_f = max(start_f + 0.05, float(end_sec))
+    words = clean.split(" ")
+
+    single = _balance_two_lines(words, max_chars)
+    if single is not None:
+        return [(start_f, end_f, single)]
+
+    # Wrap greedily into <= max_chars lines, then group into 2-line cues with balanced splits
+    raw_lines: list[str] = []
+    cur = ""
+    for w in words:
+        trial = w if not cur else f"{cur} {w}"
+        if len(trial) <= max_chars or not cur:
+            cur = trial
+        else:
+            raw_lines.append(cur)
+            cur = w
+    if cur:
+        raw_lines.append(cur)
+
+    chunks: list[list[str]] = []
+    for i in range(0, len(raw_lines), 2):
+        pair = raw_lines[i : i + 2]
+        pair_words = " ".join(pair).split(" ")
+        rebalanced = _balance_two_lines(pair_words, max_chars)
+        chunks.append(rebalanced if rebalanced is not None else pair)
+
+    weights = [max(1, sum(len(ln) for ln in ch)) for ch in chunks]
+    total_w = float(sum(weights))
+    span = end_f - start_f
+    out: list[tuple[float, float, list[str]]] = []
+    acc = 0.0
+    for idx, (ch, w) in enumerate(zip(chunks, weights)):
+        c_start = start_f + span * (acc / total_w)
+        acc += w
+        c_end = end_f if idx == len(chunks) - 1 else (start_f + span * (acc / total_w))
+        if c_end <= c_start:
+            c_end = c_start + 0.01
+        out.append((c_start, c_end, ch))
+    return out
+
+
+def build_subtitle_cues(timeline_clips: list[dict], max_chars: int = DEFAULT_CAPTION_MAX_CHARS) -> list[tuple[float, float, list[str]]]:
+    cues: list[tuple[float, float, list[str]]] = []
+    for clip in timeline_clips:
+        text = str(clip.get("caption_text") or clip.get("spoken_text") or "").strip()
+        if not text:
+            continue
+        cues.extend(wrap_caption_cues(text, clip["vo_start"], clip["vo_end"], max_chars=max_chars))
+    return cues
+
+
+def write_srt(cues: list[tuple[float, float, list[str]]], out_path: Path) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    blocks: list[str] = []
+    for idx, (st, en, lines) in enumerate(cues, start=1):
+        ts_start = format_subtitle_timestamp(st, vtt=False)
+        ts_end = format_subtitle_timestamp(en, vtt=False)
+        if ts_end == ts_start:
+            ts_end = format_subtitle_timestamp(st + 0.001, vtt=False)
+        blocks.append(f"{idx}\n{ts_start} --> {ts_end}\n" + "\n".join(lines))
+    content = ("\n\n".join(blocks) + "\n") if blocks else ""
+    out_path.write_text(content, encoding="utf-8", newline="\n")
+
+
+def write_vtt(cues: list[tuple[float, float, list[str]]], out_path: Path) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    blocks: list[str] = ["WEBVTT"]
+    for st, en, lines in cues:
+        ts_start = format_subtitle_timestamp(st, vtt=True)
+        ts_end = format_subtitle_timestamp(en, vtt=True)
+        if ts_end == ts_start:
+            ts_end = format_subtitle_timestamp(st + 0.001, vtt=True)
+        blocks.append(f"{ts_start} --> {ts_end}\n" + "\n".join(lines))
+    content = "\n\n".join(blocks) + "\n"
+    out_path.write_text(content, encoding="utf-8", newline="\n")
+
+
+def detect_asr_engine() -> str | None:
+    """Detect optional installed ASR backend: 'faster_whisper', 'whisper', 'whisper_cli', or None."""
+    if importlib.util.find_spec("faster_whisper") is not None:
+        return "faster_whisper"
+    if importlib.util.find_spec("whisper") is not None:
+        return "whisper"
+    if shutil.which("whisper") is not None:
+        return "whisper_cli"
+    return None
+
+
+def compute_asr_overlap(expected_text: str, transcribed_text: str) -> tuple[float, int, int]:
+    """Compute normalized token overlap ratio (matched_ref_tokens / total_ref_tokens)."""
+    ref_toks = tokenize_norm(expected_text)
+    hyp_toks = tokenize_norm(transcribed_text)
+    if not ref_toks:
+        return 1.0, 0, 0
+    matched = sum((Counter(ref_toks) & Counter(hyp_toks)).values())
+    return matched / float(len(ref_toks)), matched, len(ref_toks)
+
+
+def verify_clips_asr(
+    clip_records: list[tuple[str, Path, str]],
+    lang: str,
+    tmp_dir: Path,
+    min_overlap: float = DEFAULT_ASR_MIN_OVERLAP,
+) -> tuple[bool, list[str]]:
+    """Run optional Whisper / faster-whisper ASR verification across assembled clips."""
+    engine = detect_asr_engine()
+    if engine is None:
+        print("[INFO] Optional ASR engine (faster-whisper / whisper) not installed; skipping --verify-asr")
+        return True, []
+
+    model_name = os.environ.get("NOSLOP_WHISPER_MODEL", "base")
+    whisper_lang = lang if lang in WPS_LIMITS else None
+    fw_model = None
+    ow_model = None
+
+    if engine == "faster_whisper":
+        from faster_whisper import WhisperModel  # type: ignore
+        fw_model = WhisperModel(model_name, device="cpu", compute_type="int8")
+    elif engine == "whisper":
+        import whisper  # type: ignore
+        ow_model = whisper.load_model(model_name)
+
+    print(f"[ASR] Verifying {len(clip_records)} clip(s) using {engine} (model={model_name}, min_overlap={min_overlap:.2f})...")
+    failures: list[str] = []
+    asr_dir = tmp_dir / "asr_cli"
+    if engine == "whisper_cli":
+        asr_dir.mkdir(parents=True, exist_ok=True)
+
+    for act, wav_path, expected_text in clip_records:
+        if engine == "faster_whisper":
+            assert fw_model is not None
+            segments, _ = fw_model.transcribe(str(wav_path), language=whisper_lang, beam_size=1)
+            hyp_text = " ".join(seg.text.strip() for seg in segments).strip()
+        elif engine == "whisper":
+            assert ow_model is not None
+            res = ow_model.transcribe(str(wav_path), language=whisper_lang, fp16=False)
+            hyp_text = str(res.get("text") or "").strip()
+        else:
+            cmd = [
+                "whisper",
+                str(wav_path),
+                "--model", model_name,
+                "--output_format", "txt",
+                "--output_dir", str(asr_dir),
+                "--fp16", "False",
+            ]
+            if whisper_lang:
+                cmd += ["--language", whisper_lang]
+            run_cmd(cmd)
+            txt_file = asr_dir / f"{wav_path.stem}.txt"
+            hyp_text = txt_file.read_text(encoding="utf-8", errors="replace").strip() if txt_file.exists() else ""
+
+        ratio, matched, total_ref = compute_asr_overlap(expected_text, hyp_text)
+        status = "PASS" if ratio >= min_overlap else "FAIL"
+        print(f"  [ASR {status}] {act}: overlap={ratio * 100:.1f}% ({matched}/{total_ref} tokens)")
+        if ratio < min_overlap:
+            failures.append(
+                f"[ERROR] {act} (VO_ASR_MISMATCH): normalized token overlap {ratio * 100:.1f}% "
+                f"({matched}/{total_ref}) < {min_overlap * 100:.0f}%.\n"
+                f"        Expected:    {expected_text}\n"
+                f"        Transcribed: {hyp_text or '(empty)'}"
+            )
+
+    return len(failures) == 0, failures
+
+
 def assemble_vo(
     manifest: dict,
     script_path: Path,
@@ -538,6 +761,10 @@ def assemble_vo(
     highpass_hz: int,
     target_lufs: float,
     target_tp: float,
+    emit_srt: Path | None = None,
+    emit_vtt: Path | None = None,
+    caption_max_chars: int = DEFAULT_CAPTION_MAX_CHARS,
+    verify_asr: bool = False,
 ) -> int:
     require_binary("ffmpeg")
     require_binary("ffprobe")
@@ -564,6 +791,7 @@ def assemble_vo(
     overflow_errors: list[str] = []
     timeline_clips: list[dict] = []
     placements: list[tuple[float, Path]] = []
+    asr_records: list[tuple[str, Path, str]] = []
 
     with tempfile.TemporaryDirectory(prefix="vo_assemble_") as tmp_str:
         tmp_dir = Path(tmp_str)
@@ -656,7 +884,9 @@ def assemble_vo(
                 cursor = act_end
 
             placements.append((vo_start, norm_wav))
-            timeline_clips.append({
+            asr_records.append((act, norm_wav, spoken_text))
+            caption_text = str(clip.get("caption_text") or "").strip()
+            clip_entry = {
                 "act": act,
                 "role": str(clip.get("role") or "editorial"),
                 "start": round(act_start, 3),
@@ -668,7 +898,10 @@ def assemble_vo(
                 "tempo": round(applied_tempo, 3),
                 "screen_anchor": str(clip.get("screen_anchor") or ""),
                 "spoken_text": spoken_text,
-            })
+            }
+            if caption_text:
+                clip_entry["caption_text"] = caption_text
+            timeline_clips.append(clip_entry)
 
             tempo_note = f", atempo={applied_tempo:.2f}x" if applied_tempo > 1.001 else ""
             pcm_note = f" [raw s16le {raw_pcm_rate}Hz]" if raw_pcm_rate else ""
@@ -681,6 +914,14 @@ def assemble_vo(
                 print(line, file=sys.stderr)
             print(f"\nVO ASSEMBLE FAIL: {len(overflow_errors)} clip(s) exceeded --max-tempo {max_tempo:.2f}x.", file=sys.stderr)
             return 1
+
+        if verify_asr:
+            asr_ok, asr_failures = verify_clips_asr(asr_records, lang=lang, tmp_dir=tmp_dir)
+            if not asr_ok:
+                for line in asr_failures:
+                    print(line, file=sys.stderr)
+                print(f"\nVO ASR FAIL: {len(asr_failures)} clip(s) failed ASR token overlap check (>= {DEFAULT_ASR_MIN_OVERLAP:.2f}).", file=sys.stderr)
+                return 1
 
         if mode == "vo-first":
             total_duration = round(cursor, 3)
@@ -701,6 +942,15 @@ def assemble_vo(
         emit_timeline.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"Timeline written: {emit_timeline} (total_duration={total_duration:.3f}s, clips={len(timeline_clips)})")
 
+    if emit_srt is not None or emit_vtt is not None:
+        sub_cues = build_subtitle_cues(timeline_clips, max_chars=caption_max_chars)
+        if emit_srt is not None:
+            write_srt(sub_cues, emit_srt)
+            print(f"SRT written: {emit_srt} (cues={len(sub_cues)}, max_chars={caption_max_chars})")
+        if emit_vtt is not None:
+            write_vtt(sub_cues, emit_vtt)
+            print(f"VTT written: {emit_vtt} (cues={len(sub_cues)}, max_chars={caption_max_chars})")
+
     print(
         f"VO master written: {out_path} ({total_duration:.3f}s, {SR}Hz stereo, mode={mode}, "
         f"target={target_lufs:.1f} LUFS / {target_tp:.1f} dBTP)"
@@ -717,6 +967,10 @@ def main() -> int:
     p.add_argument("--mode", choices=("locked", "vo-first"), default="locked", help="Assembly mode: locked (fit fixed visual act windows) or vo-first (VO drives cut timestamps)")
     p.add_argument("--out", default=None, help="Output 48kHz stereo WAV path (required unless --check-script)")
     p.add_argument("--emit-timeline", default=None, help="Optional JSON path to write exact act cut timestamps (start, vo_start, vo_end, end, total_duration)")
+    p.add_argument("--emit-srt", default=None, help="Optional SRT subtitle output path (uses clip caption_text or spoken_text)")
+    p.add_argument("--emit-vtt", default=None, help="Optional WebVTT subtitle output path (uses clip caption_text or spoken_text)")
+    p.add_argument("--caption-max-chars", type=int, default=DEFAULT_CAPTION_MAX_CHARS, help="Max characters per subtitle line, max 2 lines per cue (default: 42; use 24 for 9:16)")
+    p.add_argument("--verify-asr", action="store_true", help="Verify assembled clips with optional faster-whisper/whisper ASR (token overlap >= 0.70; skips cleanly if uninstalled)")
     p.add_argument("--max-tempo", type=float, default=DEFAULT_MAX_TEMPO, help="Max pitch-preserving atempo speed-up in locked mode (default: 1.15)")
     p.add_argument("--gap", type=float, default=DEFAULT_GAP, help="Breath gap after each clip in vo-first mode in seconds (default: 0.45)")
     p.add_argument("--lead-in", type=float, default=None, help="Optional override for clip lead-in seconds (default: manifest lead_in or 0.15)")
@@ -764,6 +1018,10 @@ def main() -> int:
         print(f"[ERROR] --max-tempo must be >= 1.0 (got {args.max_tempo}).", file=sys.stderr)
         return 1
 
+    if args.caption_max_chars < 8:
+        print(f"[ERROR] --caption-max-chars must be >= 8 (got {args.caption_max_chars}).", file=sys.stderr)
+        return 1
+
     try:
         return assemble_vo(
             manifest=manifest,
@@ -778,6 +1036,10 @@ def main() -> int:
             highpass_hz=args.highpass,
             target_lufs=args.target_lufs,
             target_tp=args.target_tp,
+            emit_srt=Path(args.emit_srt) if args.emit_srt else None,
+            emit_vtt=Path(args.emit_vtt) if args.emit_vtt else None,
+            caption_max_chars=args.caption_max_chars,
+            verify_asr=args.verify_asr,
         )
     except RuntimeError as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)

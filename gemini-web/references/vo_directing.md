@@ -27,11 +27,12 @@ Write for the ear, never copy-paste visual slides into TTS.
 
 - **Short-Long-Short Sentence Rhythm:** Open crisp (`4-6 words`), expand the nuance (`9-13 words`), then land hard (`3-6 words`). Avoid chains of identical 12-word clauses.
 - **Spell Out Numbers, Symbols & Units for TTS:** Never feed raw digits or compact units into a TTS model (engines misread cadence, language, or unit pronunciation).
-  - Indonesian: `140` -> `seratus empat puluh`, `12fps` -> `dua belas FPS` (or `dua belas frame per detik`), `100%` -> `seratus persen`, `9:16` -> `sembilan banding enam belas`.
-  - English: `140` -> `one hundred forty`, `12fps` -> `twelve FPS` (or `twelve frames per second`), `100%` -> `one hundred percent`.
+  - Indonesian: `160` -> `seratus enam puluh`, `12fps` -> `dua belas FPS` (or `dua belas frame per detik`), `100%` -> `seratus persen`, `9:16` -> `sembilan banding enam belas`.
+  - English: `160` -> `one hundred sixty`, `12fps` -> `twelve FPS` (or `twelve frames per second`), `100%` -> `one hundred percent`.
   - Keep uppercase acronyms (`FPS`, `WAV`) spaced from spelled numbers; avoid raw symbols (`%`, `&`, `/`, `+`, `=`) and lowercase shorthand (`fps`, `px`, `ms`, `khz`).
+- **Separate `spoken_text` from Optional `caption_text`:** Keep `spoken_text` fully spelled out for natural TTS delivery (`"one hundred sixty styles at twelve FPS"`), and provide compact viewer-facing digits in optional `"caption_text"` (`"160 styles at 12 fps"`) on the clip entry in `vo_script.json` for `.srt` / `.vtt` subtitle export (falls back to `spoken_text` when `caption_text` is omitted).
 - **VO Explains Nuance, Screen Punches Anchor (Zero Karaoke):**
-  - Screen displays `2 - 4` anchor words (raw digits like `140 STYLES` or `12 FPS` belong on screen, not in TTS input).
+  - Screen displays `2 - 4` anchor words (raw digits like `160 STYLES` or `12 FPS` belong on screen, not in TTS input).
   - Never let `screen_anchor` repeat more than `70%` of `spoken_text`.
 - **Zero Slop Copy & Punctuation:** No AI buzzwords (`revolutionary`, `game-changer`, `seamless`, `cutting-edge`, `next-generation`, `di era digital yang berkembang pesat`), zero decorative emoji, and zero em dashes (`U+2014`). Use periods for hard breath stops and commas for short phrasing pauses.
 
@@ -68,6 +69,18 @@ Feed the emitted `start`, `vo_start`, `vo_end`, `end`, and `total_duration` valu
 
 ### Raw PCM Input (Direct Gemini TTS Output)
 Gemini TTS (`gemini-2.5-flash-preview-tts`) returns raw signed-16-bit little-endian PCM (`audio/L16;rate=24000`). Set `"raw_pcm_rate": 24000` on the clip entry in `vo_script.json` (see `examples/vo_script_example.json`) so `vo_assemble.py` ingests it directly with zero manual WAV header wrapping.
+
+### Subtitle Export (`--emit-srt` / `--emit-vtt`) & Whisper Verification (`--verify-asr`)
+Both `--mode locked` and `--mode vo-first` support automatic frame-accurate subtitle generation and optional ASR verification during assembly:
+```bash
+python3 scripts/vo_assemble.py \
+  --script vo_script.json --mode vo-first --gap 0.45 \
+  --out vo_master.wav --emit-timeline vo_timeline.json \
+  --emit-srt captions.srt --emit-vtt captions.vtt \
+  --caption-max-chars 42 --verify-asr
+```
+- **`--emit-srt <out.srt>` & `--emit-vtt <out.vtt>`:** Reads each clip's optional `caption_text` (or `spoken_text` fallback), wraps text cleanly into at most `2` lines (`--caption-max-chars 42` default for `16:9`; pass `24` for `9:16` or `32` for `1:1`), and writes exact cue timestamps from each clip's assembled `vo_start` and `vo_end`.
+- **`--verify-asr` (Optional Whisper Check):** When `faster_whisper` / `whisper` (Python module or `whisper` CLI) is installed locally, transcribes each assembled clip and checks normalized token overlap (`>= 0.70`) against `spoken_text`, exiting `1` on truncated or garbled TTS takes. If no Whisper engine is installed, `vo_assemble.py` prints an `[INFO]` notice and continues without error.
 
 ---
 

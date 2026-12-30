@@ -78,7 +78,7 @@ Apply transforms to a single `#camera` container inside `#stage-wrap` so the who
 
 ## 4. 12 Motion Graphic Choreography Schools (`MG01 - MG12`)
 
-Treat these 12 schools strictly as **raw motion-direction ingredients** (never ready-made house presets). Pick **1 primary school** (or pair 1 primary timing DNA with 1 secondary cut mechanic) and combine it fresh with your chosen visual style (`references/140_art_styles.md`), palette, and typography.
+Treat these 12 schools strictly as **raw motion-direction ingredients** (never ready-made house presets). Pick **1 primary school** (or pair 1 primary timing DNA with 1 secondary cut mechanic) and combine it fresh with your chosen visual style (`references/160_art_styles.md`), palette, and typography.
 
 | Code | Choreography School | Pioneers / Reference | Timing & Easing DNA | Signature Camera / Cut Mechanics | Code Primitives (CSS / SVG / Canvas / 3D) | Reference Asset |
 |---|---|---|---|---|---|---|

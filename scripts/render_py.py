@@ -33,6 +33,7 @@ import inspect
 import math
 import os
 import random
+import re
 import shutil
 import subprocess
 import time
@@ -666,6 +667,7 @@ def render_video_pipe(
     height: int,
     ctx: Dict[str, Any],
     audio_path: Optional[str] = None,
+    post_grain: int = 0,
 ) -> Tuple[int, float]:
     ffmpeg_bin = shutil.which("ffmpeg")
     if not ffmpeg_bin:
@@ -692,13 +694,20 @@ def render_video_pipe(
             raise FileNotFoundError(f"Audio file not found: {ap}")
         cmd += ["-i", str(ap)]
 
+    if post_grain > 0:
+        cmd += ["-vf", f"noise=alls={int(post_grain)}:allf=t"]
+
     cmd += [
         "-c:v", "libx264",
         "-pix_fmt", "yuv420p",
         "-crf", "18",
         "-preset", "fast",
-        "-movflags", "+faststart",
     ]
+
+    if post_grain > 0:
+        cmd += ["-tune", "grain"]
+
+    cmd += ["-movflags", "+faststart"]
 
     if audio_path:
         cmd += ["-c:a", "aac", "-b:a", "192k", "-ac", "2", "-shortest"]
@@ -727,6 +736,44 @@ def render_video_pipe(
     return total_frames, time.perf_counter() - t0
 
 
+def run_blackdetect(mp4_path: str, allow_black: bool = False) -> List[Tuple[float, float, float]]:
+    """Run post-render FFmpeg blackdetect audit (>= 0.25s) on an MP4 file."""
+    if allow_black:
+        print("[QA] blackdetect: skipped (--allow-black)")
+        return []
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        return []
+    cmd = [
+        ffmpeg_bin,
+        "-v", "info",
+        "-i", str(mp4_path),
+        "-vf", "blackdetect=d=0.25:pix_th=0.01",
+        "-an",
+        "-f", "null",
+        "-",
+    ]
+    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False)
+    if proc.returncode != 0:
+        tail = (proc.stderr or "").strip()[-300:]
+        raise RuntimeError(f"ffmpeg blackdetect failed (code {proc.returncode}): {tail}")
+
+    segments: List[Tuple[float, float, float]] = []
+    for m in re.finditer(r"black_start:([0-9.]+)\s+black_end:([0-9.]+)\s+black_duration:([0-9.]+)", proc.stderr):
+        segments.append((float(m.group(1)), float(m.group(2)), float(m.group(3))))
+
+    if not segments:
+        print("[QA] blackdetect: 0 unintended black segments")
+    else:
+        print(
+            f"[QA] WARN blackdetect: {len(segments)} black segment(s) >= 0.25s detected (pass --allow-black if intentional):",
+            file=sys.stderr,
+        )
+        for st, en, dur in segments:
+            print(f"  - black_start={st:.2f}s black_end={en:.2f}s duration={dur:.2f}s", file=sys.stderr)
+    return segments
+
+
 # ---------------------------------------------------------------------------
 # CLI Entrypoint
 # ---------------------------------------------------------------------------
@@ -746,6 +793,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument("--audio", type=str, default=None, help="Optional audio file (.wav/.mp3/.m4a) muxed as AAC stereo")
     parser.add_argument("--contact-sheet", type=str, default=None, help="Render a 9-frame labeled 3x3 QA contact sheet (.jpg)")
     parser.add_argument("--fonts-dir", type=str, default=None, help="Override offline fonts directory")
+    parser.add_argument("--post-grain", type=float, default=0.0, help="FFmpeg post-encode temporal film grain strength 0..25 (default: 0)")
+    parser.add_argument("--allow-black", action="store_true", help="Suppress post-render blackdetect warning for intentional black segments")
     return parser.parse_args(argv)
 
 
@@ -758,6 +807,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not args.out and not args.contact_sheet:
         print("Error: specify at least one of --out <out.mp4> or --contact-sheet <sheet.jpg>", file=sys.stderr)
         return 2
+    if not math.isfinite(args.post_grain) or args.post_grain < 0 or args.post_grain > 25:
+        print(f"Error: --post-grain must be in 0..25 (got {args.post_grain})", file=sys.stderr)
+        return 2
+    post_grain = int(round(args.post_grain))
 
     preset_w, preset_h = ASPECT_PRESETS[args.aspect]
     width = args.width or preset_w
@@ -794,9 +847,19 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if args.out:
         n_frames, elapsed = render_video_pipe(
-            render_fn, args.out, args.duration, args.fps, width, height, ctx, audio_path=args.audio
+            render_fn,
+            args.out,
+            args.duration,
+            args.fps,
+            width,
+            height,
+            ctx,
+            audio_path=args.audio,
+            post_grain=post_grain,
         )
-        print(f"[video] {args.out} ({width}x{height} @ {args.fps}fps, {n_frames} frames) in {elapsed:.2f}s")
+        grain_note = f", post-grain={post_grain}" if post_grain > 0 else ""
+        print(f"[video] {args.out} ({width}x{height} @ {args.fps}fps, {n_frames} frames{grain_note}) in {elapsed:.2f}s")
+        run_blackdetect(args.out, allow_black=args.allow_black)
 
     return 0
 

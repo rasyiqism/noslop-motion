@@ -1,0 +1,49 @@
+{
+  "duration": 12.0,
+  "groove": "editorial",
+  "bpm": 120,
+  "room_tone": 0.015,
+  "vo_duck_db": -10.0,
+  "hits": [
+    { "t": 0.0, "fx": "slam", "gain": 0.85 },
+    { "t": 2.0, "fx": "click", "pan": -0.25 },
+    { "t": 4.0, "fx": "swish", "pan": 0.2 },
+    { "t": 6.0, "fx": "slam", "gain": 0.8 },
+    { "t": 7.4, "fx": "riser", "dur": 0.6, "gain": 0.7 },
+    { "t": 8.0, "fx": "slam", "gain": 0.9 },
+    { "t": 10.0, "fx": "chime", "gain": 0.65 }
+  ],
+  "notes": [
+    { "t": 0.0, "pitch": "D2", "dur": 1.8, "inst": "bass", "vel": 0.85, "pan": 0.0 },
+    { "t": 0.0, "pitch": "D4", "dur": 0.7, "inst": "pluck", "vel": 0.82, "pan": -0.25 },
+    { "t": 0.5, "pitch": "F4", "dur": 0.6, "inst": "pluck", "vel": 0.76, "pan": 0.15 },
+    { "t": 1.0, "pitch": 69, "dur": 0.8, "inst": "pluck", "vel": 0.84, "pan": -0.1, "vibrato": 0.18 },
+    { "t": 1.5, "pitch": 523.25, "dur": 0.5, "inst": "marimba", "vel": 0.75, "pan": 0.3 },
+
+    { "t": 2.0, "pitch": "Bb1", "dur": 1.8, "inst": "bass", "vel": 0.82, "pan": 0.0 },
+    { "t": 2.0, "pitch": "Bb3", "dur": 0.65, "inst": "pluck", "vel": 0.78, "pan": -0.2 },
+    { "t": 2.5, "pitch": "D4", "dur": 0.5, "inst": "marimba", "vel": 0.74, "pan": 0.25 },
+    { "t": 3.0, "pitch": "F4", "dur": 0.75, "inst": "pluck", "vel": 0.82, "pan": 0.1, "bend": 2.0 },
+    { "t": 3.5, "pitch": "G4", "dur": 0.45, "inst": "marimba", "vel": 0.72, "pan": -0.3 },
+
+    { "t": 4.0, "pitch": "C2", "dur": 1.8, "inst": "bass", "vel": 0.84, "pan": 0.0 },
+    { "t": 4.0, "pitch": "C4", "dur": 0.7, "inst": "pluck", "vel": 0.80, "pan": -0.25 },
+    { "t": 4.5, "pitch": "E4", "dur": 0.5, "inst": "marimba", "vel": 0.75, "pan": 0.2 },
+    { "t": 5.0, "pitch": "G4", "dur": 0.8, "inst": "pluck", "vel": 0.85, "pan": 0.15, "vibrato": { "rate": 5.5, "depth": 0.22 } },
+    { "t": 5.5, "pitch": "A4", "dur": 0.5, "inst": "marimba", "vel": 0.78, "pan": -0.25 },
+
+    { "t": 6.0, "pitch": "A1", "dur": 1.8, "inst": "bass", "vel": 0.86, "pan": 0.0 },
+    { "t": 6.0, "pitch": "A3", "dur": 0.7, "inst": "pluck", "vel": 0.82, "pan": -0.15 },
+    { "t": 6.5, "pitch": "C#4", "dur": 0.55, "inst": "marimba", "vel": 0.76, "pan": 0.25 },
+    { "t": 7.0, "pitch": "E4", "dur": 0.75, "inst": "pluck", "vel": 0.84, "pan": 0.1 },
+    { "t": 7.5, "pitch": "A4", "dur": 0.5, "inst": "bell", "vel": 0.65, "pan": -0.2 },
+
+    { "t": 8.0, "pitch": "D2", "dur": 3.4, "inst": "bass", "vel": 0.88, "pan": 0.0 },
+    { "t": 8.0, "pitch": "D3", "dur": 3.4, "inst": "pad", "vel": 0.55, "pan": -0.3 },
+    { "t": 8.0, "pitch": "A3", "dur": 3.4, "inst": "pad", "vel": 0.50, "pan": 0.3 },
+    { "t": 8.0, "pitch": "D4", "dur": 0.9, "inst": "pluck", "vel": 0.86, "pan": -0.2 },
+    { "t": 8.5, "pitch": "F4", "dur": 0.7, "inst": "marimba", "vel": 0.78, "pan": 0.2 },
+    { "t": 9.0, "pitch": "A4", "dur": 1.1, "inst": "pluck", "vel": 0.88, "pan": 0.0, "vibrato": 0.2 },
+    { "t": 10.0, "pitch": "D5", "dur": 1.6, "inst": "bell", "vel": 0.72, "pan": 0.15 }
+  ]
+}

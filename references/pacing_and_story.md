@@ -50,3 +50,41 @@ Alternate rapid kinetic hits with deliberate holds so the viewer's brain can abs
 Before finalizing your timeline, verify **no two consecutive scenes** share the same layout or background value:
 - Alternate **Light ground -> Dark/Accent ground -> Split screen -> Diagram -> Pure Typography**.
 - Never use 3 identical "Icon + Title + Description" slides in a row.
+
+---
+
+## 4. Anti-Cliche 3-Structure Treatment & Benchmark Discipline
+
+The first narrative structure an LLM proposes is almost always a cliche explainer template. Draft a short pre-code treatment before opening any HTML, Python, or 3D scene file:
+
+1. **Draft 3 Candidate Story Structures (2 lines each), Then Pick 1:**
+   - Sketch three distinct narrative spines, such as *Single Journey* (follow one packet, coin, or document from origin to consequence), *Counter-Intuitive Reversal* (state the common belief, break it with hard proof at 35%, rebuild the real mechanism), *Forensic Timeline* (reconstruct an event beat-by-beat from exact timestamps), or *Scale Zoom* (open at `ECU` micro detail and pull back to system-wide scale).
+   - Reject the two weaker candidates and commit to the sharpest structure before assigning `L01 - L16` layouts.
+2. **Pick 1 Benchmark Work (Grammar to Learn vs What NOT to Copy):**
+   - Name one concrete film title sequence, documentary segment, or studio motion piece: write `1 line` on *what grammar to learn* (cut cadence, camera restraint, value contrast) and `1 line` on *what NOT to copy* (logos, copyrighted characters, literal text, or proprietary UI chrome).
+3. **Plan 1 Medium-Native Peak Move at the Emotional Climax:**
+   - Stage the climax (`65% - 80%` of runtime) around a transition or physical transformation that only your chosen visual ingredients can perform: for example, a cardstock crease folding open into the next room in `#151 3D Paper Pop-Up Book`, a copper PCB trace lighting up the final metric in `#156 PCB Copper Circuit Trace`, or an active spreadsheet cell expanding into a full chart in `#155 Spreadsheet Grid Cinema`.
+
+```text
+Candidate 1 (Single Journey): Follow 1 database read from keystroke to disk seek; expose cache miss penalty at 00:22.
+Candidate 2 (Counter-Intuitive Reversal) [SELECTED]: Open on "RAM is fast" assumption -> hit L1-to-DRAM latency cliff -> rebuild contiguous layout.
+Candidate 3 (Forensic Timeline): Reconstruct a dropped 16.6ms frame budget microsecond-by-microsecond across 4 subsystems.
+Benchmark: Kyle Cooper Seven title sequence -> LEARN: abrupt flash-cut contrast & tactile scratch cadence | DO NOT COPY: distressed horror lettering or credits layout.
+Peak Move: At 00:38, a 45deg copper PCB trace (#156) illuminates across a through-hole via and expands directly into the final latency bar.
+```
+
+---
+
+## 5. `FACTS.md` Verifiable Claims Discipline
+
+Whenever a video states real-world statistics, historical dates, scientific measurements, financial figures, or investigative claims, record every factual claim in a `FACTS.md` file beside the project before rendering:
+
+- **Source Citation + Quoted Wording or Calculation:** Log each claim in `FACTS.md` with its exact source citation or URL and the verbatim quoted wording or arithmetic calculation behind the number.
+- **Zero Invented Placeholder Numbers:** Never invent filler statistics (`10x faster`, `99.9%`, `500M users`). If a claim lacks a verifiable source, cut the number from both screen typography and voiceover rather than guessing.
+
+```markdown
+# FACTS.md
+- **Claim 01 (`00:08` screen + VO):** Main memory DRAM read latency is ~80x slower than L1 data cache (`~80 ns` vs `~1 ns`).
+  - **Source:** Hennessy & Patterson, *Computer Architecture: A Quantitative Approach* (6th ed., Ch. 2 memory hierarchy table).
+  - **Quote / Calculation:** L1 cache hit `0.5 - 1.0 ns`; main memory access `60 - 100 ns` (`80 ns / 1.0 ns = 80x`).
+```

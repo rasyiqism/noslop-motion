@@ -1,6 +1,6 @@
 # noslop-motion
 
-Code-native, engine-agnostic anti-slop motion graphics skill for AI coding agents. Zero canned presets: 258 raw visual, master, character, and choreography ingredients.
+Code-native, engine-agnostic anti-slop motion graphics skill for AI coding agents. Zero canned presets: 278 raw visual, master, character, and choreography ingredients.
 
 ## Flagship Showcase
 
@@ -21,20 +21,20 @@ Most agent-generated motion graphics converge on the same look: `#0F172A` dark s
 Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN] | Layout: [LNN/LNN...] | Transitions: [TNN/TNN...] | Backend: [Tier/Engine] | Format: 16:9/9:16/1:1 | Palette: [name/hex]
 ```
 
-- **2-3 Ingredient Mixing Law:** Pick 1 Structural Base, 1 Surface Flavor, and at most 1 Optional Motion Spice across all 140 styles in `references/140_art_styles.md` (maximum 3 visual styles; `#56` and `#57` are `MIX-ONLY` raw ingredients, never used solo with default SaaS surfaces). Open only those 2-3 individual JPG references instead of scanning the entire catalog. Combine them with 1 Master Technique (`M01`-`M50`), 1 Motion Choreography School (`MG01`-`MG12`), alternating Layout Blueprints (`L01`-`L16`), rotating Transitions (`T01`-`T16`), 1 WCAG AA palette (`60-30-10` ground/ink/accent balance), 1 font pairing, and an optional Character System.
+- **2-3 Ingredient Mixing Law:** Pick 1 Structural Base, 1 Surface Flavor, and at most 1 Optional Motion Spice across all 160 styles in `references/160_art_styles.md` (maximum 3 visual styles; `#56` and `#57` are `MIX-ONLY` raw ingredients, never used solo with default SaaS surfaces). Open only those 2-3 individual JPG references instead of scanning the entire catalog. Combine them with 1 Master Technique (`M01`-`M50`), 1 Motion Choreography School (`MG01`-`MG12`), alternating Layout Blueprints (`L01`-`L16`), rotating Transitions (`T01`-`T16`), 1 WCAG AA palette (`60-30-10` ground/ink/accent balance), 1 font pairing, and an optional Character System.
 - **Anti-Slop Gate (2D):** Rejects `#0F172A` dark defaults, blue/purple radial glow, `backdrop-filter` glassmorphism, floating `box-shadow` cards, 40px tech grids, full-screen `<feTurbulence>`, and `opacity + translateY` fade-ups. Requires motion within `0.25s`, 4-7 words per headline, zero AI buzzwords, zero em dashes, and strict format safe zones (`9:16` clears the bottom `360px` and right `150px`).
 - **Anti-Slop Gate (3D / DCC):** Rejects default glossy plastic PBR (`roughness: 0.5`), aimless 360-degree camera orbits, pitch-black cyan/purple rim lighting, and unmotivated bloom (`BloomIntensity = 0.0` by default). Favors toon/print/matte materials, motivated camera moves, and stepped 12fps keyframing on twos when matching tactile styles.
 - **Why Zero Canned Presets Matters:** Because the agent composes structure, surface, typography, and choreography from separate shelves on every run, two videos built with this skill do not share the same layout, easing curve, or palette.
 
 ## What's Inside
 
-13 creative pantry shelves (**21 reference docs** in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and **256 verified visual reference JPGs**.
+13 creative pantry shelves (**21 reference docs** in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and **276 verified visual reference JPGs**.
 
 ### Pantry Shelves & Verified Assets
 
 | Component | Location | Contents |
 |---|---|---|
-| **140 Art Styles** | `references/140_art_styles.md` + `assets/styles/` | 138 verified JPGs (`#001`-`#102`, `#105`-`#140`, `<= 640px`) + 2 text recipes (`#103`-`#104`) |
+| **160 Art Styles** | `references/160_art_styles.md` + `assets/styles/` | 158 verified JPGs (`#001`-`#102`, `#105`-`#160`, `<= 640px`) + 2 text recipes (`#103`-`#104`) |
 | **50 Master Artists** | `references/50_master_artists.md` + `assets/masters/` | 31 verified JPGs (`M01`-`M30`, `M47`) + 19 text recipes covering film title, print, and motion masters |
 | **56 Character Systems** | `references/character_rigging.md` + `assets/characters/` | 22 code-native 2D rigs (`C01`-`C22`), 10 3D/DCC archetypes (`C23`-`C32`), 8 master styles (`C33`-`C40`), 16 game/streaming/hybrid pipelines (`C41`-`C56`); 34 verified JPGs + 22 text recipes |
 | **12 Motion Schools & 16 Transitions** | `references/motion_and_transitions.md` + `assets/motion/` | `MG01`-`MG12` choreography schools with 12 verified 3-beat storyboard JPGs, physics profiles (`easeOutExpo`, `hardSnap`, `12fps`), 16 transitions (`T01`-`T16`) with Anti-Monotony Rotation Rule, and 2D `#camera` grammar |
@@ -44,7 +44,7 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 | **Palettes, Lighting & Surface Finishes** | `references/color_palettes.md`, `lighting_and_atmosphere.md`, `surface_and_textures.md` | 14 WCAG AA hex palettes (`P01`-`P14`, 60-30-10), 12 Lighting Setups (`LT01`-`LT12`) + Anti-Slop Lighting Gate, 12 Surface/Texture Recipes (`TX01`-`TX12`) |
 | **Audio, VO, Adapters & Motion Bible** | `references/vo_directing.md`, `sound_architecture.md`, `engine_adapters.md`, `motion_bible.md`, `scripts/`, `examples/` | Anti-slop VO directing & assembler, BPM/energy arc sound design, 4-tier engine playbooks, multi-episode `motion_bible_example.json`, 9 procedural SFX + 5 grooves + `--vo` auto-ducking |
 
-Total verified visual assets: **256 JPGs** (`138` styles + `31` masters + `34` characters + `12` motion storyboards + `16` layout wireframes + `12` lighting setups + `12` texture swatches + `1` camera shot-scale diagram) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
+Total verified visual assets: **276 JPGs** (`158` styles + `31` masters + `34` characters + `12` motion storyboards + `16` layout wireframes + `12` lighting setups + `12` texture swatches + `1` camera shot-scale diagram) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
 
 ### Bundled Pipeline Scripts
 
@@ -98,7 +98,7 @@ For Cursor or Codex, copy the same directory into your configured workspace skil
 
 Gemini Web Skills has strict upload rules: `SKILL.md` must sit directly in the root folder (not nested inside a wrapper directory), `name` must be lowercase kebab-case (`noslop-motion`), total files must stay under `100`, and `.mp4`, `.ttf`, `.mjs`, and dotfiles are disallowed.
 
-Use the dedicated **`gemini-web/`** edition (`62` files, `2.97 MiB`, all `256` visual plates consolidated into `29` labeled boards in `gemini-web/assets/boards/`):
+Use the dedicated **`gemini-web/`** edition (`65` files, `3.19 MiB`, all `276` visual plates consolidated into `31` labeled boards in `gemini-web/assets/boards/`):
 
 - **Option A (1-Click ZIP Upload):** Download [**`noslop-motion-gemini-web.zip`**](https://github.com/rasyiqism/noslop-motion/releases/latest/download/noslop-motion-gemini-web.zip) from the latest GitHub Release, then open `gemini.google.com -> Customize -> Skills -> Create -> Upload` and select the `.zip` file.
 - **Option B (Direct Folder Upload):** Clone this repo, open `gemini.google.com -> Customize -> Skills -> Create -> Upload`, and select the **`gemini-web/`** folder directly (do **not** select the outer repo root).

@@ -4,7 +4,7 @@ Masters `M01` through `M30` plus `M47` (`assets/boards/masters_board_04.jpg`) ea
 
 Art movements give you the **world and era**. Master creators give you a **concrete visual or motion technique** to apply in code or 3D.
 
-**How to use:** Pick **1 Master Technique** to anchor how your video moves, composes, or visualizes ideas, and pair it with your 2-3 visual style ingredients from `references/140_art_styles.md`. Never mimic a copyrighted character; extract the **structural, typographic, or kinetic principle**.
+**How to use:** Pick **1 Master Technique** to anchor how your video moves, composes, or visualizes ideas, and pair it with your 2-3 visual style ingredients from `references/160_art_styles.md`. Never mimic a copyrighted character; extract the **structural, typographic, or kinetic principle**.
 
 ---
 

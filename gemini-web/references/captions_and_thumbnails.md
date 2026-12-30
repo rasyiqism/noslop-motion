@@ -18,7 +18,16 @@ Never plaster giant neon word-by-word bouncing karaoke subtitles across the midd
 - **Display Holds:** Keep each caption cue on screen for **`1.2s - 4.5s`**. Break phrases on natural grammar boundaries (never orphan 1 preposition on line 2).
 - **Restrained Emphasis:** Highlight at most **1 keyword per phrase** using the video's active accent hex (`#E03124`, `#F5D547`, or `#C8FF00`) or weight shift; zero jittery emoji pop-ins.
 - **High Contrast Backing:** Either high-contrast ink over uncluttered ground (`>= 7:1`), or a crisp solid zero-blur editorial plate (`padding: 8px 14px`, sharp `0px` corners). Never use frosted blur boxes.
-- **SRT / VTT Pipeline:** When using `scripts/vo_assemble.py --mode vo-first --emit-timeline vo_timeline.json`, derive exact cue `start`/`end` timestamps directly from each clip's `vo_start` and `vo_end` rather than guessing timings by hand.
+- **Digits in Subtitles vs Spelled TTS (`caption_text`):** Keep `spoken_text` spelled out for clean TTS pronunciation (`"one hundred sixty styles at twelve FPS"`), and set optional `"caption_text"` (`"160 styles at 12 fps"`) on each clip in `vo_script.json` so subtitles display crisp numerals and symbols (`scripts/vo_assemble.py` falls back to `spoken_text` if `caption_text` is omitted).
+- **Direct SRT / VTT Export (`--emit-srt` & `--emit-vtt`):** Pass `--emit-srt <out.srt>` and/or `--emit-vtt <out.vtt>` to `scripts/vo_assemble.py` (supported in both `--mode locked` and `--mode vo-first`). Cues wrap automatically into at most `2` lines (`--caption-max-chars 42` default for `16:9`, pass `32` for `1:1` or `24` for `9:16`) timed directly from each clip's actual `vo_start` and `vo_end`.
+- **Optional Whisper ASR Gate (`--verify-asr`):** Add `--verify-asr` to `scripts/vo_assemble.py` to verify each assembled clip with `faster-whisper` or `whisper` when installed (`>= 0.70` normalized token overlap against `spoken_text`, failing with exit `1` on truncated or garbled TTS reads, or logging `[INFO]` and continuing cleanly when Whisper is absent).
+
+```bash
+python3 scripts/vo_assemble.py \
+  --script vo_script.json --mode vo-first --out vo_master.wav \
+  --emit-timeline vo_timeline.json --emit-srt captions.srt --emit-vtt captions.vtt \
+  --caption-max-chars 24 --verify-asr
+```
 
 ---
 

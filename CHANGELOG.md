@@ -2,6 +2,21 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.8.0] - 2026-12-30
+
+Expanded visual style coverage to **160 art styles** (`+20` new formats `#141 - #160` covering silent film, scratch film, double exposure, telestrator, light table, broadcast news, crayon/pen-wash/one-line/sketchnote, pop-up book, paper-cut lightbox, brick toy, tilt-shift, spreadsheet cinema, PCB traces, microscope, transit diagram, satellite briefing, and crowd simulation) and absorbed 5 high-impact pipeline features inspired by code-film workflows while staying lightweight and Gemini-Web compatible.
+
+### Visual Expansion (`140` -> `160` Styles, `256` -> `276` JPGs)
+- **`references/160_art_styles.md`:** Renamed from `140_art_styles.md`; added Board 17 (`#141 - #150`) and Board 18 (`#151 - #160`) plus 4 new pairing examples.
+- **20 New Reference Plates (`assets/styles/141..160_*.jpg`, `640x420`, CC0):** Procedural high-craft plates visually inspected across 2 contact sheets (`158/160` JPGs + `#103-#104` text recipes; total verified assets: **276 JPGs**).
+- **Gemini Web Edition Rebuilt (`gemini-web/` + `noslop-motion-gemini-web.zip`):** Updated to **31 labeled boards** covering all 276 plates (`65` files `< 100` limit, `3.19 MiB`).
+
+### Pipeline & Directing Upgrades
+- **Karplus-Strong Melody & Cue Check (`scripts/audio_synth.py`, `examples/melodic_cues_example.json`):** Added optional `notes` sequencer (`pluck`, `marimba`, `bell`, harmonic `bass`, `pad`), `20-120 Hz` low-end mud guard, and `--cue-check` (`<= 45ms` frame-sync check).
+- **Subtitles & Optional ASR (`scripts/vo_assemble.py`):** Added `--emit-srt`, `--emit-vtt`, `--caption-max-chars`, optional `caption_text` (digits vs spelled TTS words), and optional `--verify-asr` (Whisper check when installed, clean skip otherwise).
+- **DOM Readability, Fast Post-Grain & Blackdetect (`scripts/render.mjs`, `scripts/render_py.py`):** Added `--read-check` (clipping, `9:16` safe zones, reading speed), `--post-grain <0..25>` FFmpeg grain pass, and automatic post-render `blackdetect` verification.
+- **Directing & Verifiable Facts (`references/pacing_and_story.md`, `sound_architecture.md`, `vo_directing.md`, `captions_and_thumbnails.md`, `critic_rubric.md`):** Added Anti-Cliche 3-Structure Treatment, Benchmark Discipline, Medium-Native Peak Move, and `FACTS.md` citation rule; synced `140` -> `160` mentions across all reference docs.
+
 ## [1.7.0] - 2026-12-30
 
 Added a dedicated **`gemini-web/`** edition and flat-root **`noslop-motion-gemini-web.zip`** engineered to pass all **Gemini Web Skills** (`gemini.google.com -> Customize -> Skills -> Upload`) validation gates.
