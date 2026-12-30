@@ -25,17 +25,17 @@ A portable, engine-agnostic **art direction & cooking engine** for studio-grade 
 |---|---|---|
 | **1. Visual Art Styles (140)** | `references/140_art_styles.md` + `assets/styles/` | 1 Structural Base + 1 Surface Flavor + 1 Motion Spice (max 3; never `#56`/`#57`); 138 verified JPGs (`#001-#102`, `#105-#140`) + 2 text recipes (`#103-#104`; inspect only the 2-3 chosen JPGs; see `assets/ATTRIBUTION.md`) |
 | **2. Motion & Transitions** | `references/motion_and_transitions.md` + `assets/motion/` | **12 Motion Graphic Choreography Schools (`MG01 - MG12`)** with 12 verified 3-beat storyboard JPGs (`mg01..mg12`), physics (`easeOutExpo`, `hardSnap`, `12fps`), **16 transitions (`T01 - T16`)** + Anti-Monotony Rotation Rule, 2D `#camera` grammar (3D camera rules live in `references/engine_adapters.md`) |
-| **3. Pacing & Story** | `references/pacing_and_story.md` | `Fast-Fast-Hold` rhythm, 0-3s Hook rule, Story Blueprints (60s Explainer, 15-30s Reels, Vox Data Story) |
-| **4. Framing & Formats** | `references/framing_and_formats.md` + `assets/layouts/` | **16 Anti-Slop Layout Blueprints (`L01 - L16`)** with 16 verified wireframe JPGs (`l01..l16`), Anti-Slop Layout Gate (`No-Repeat`, `>= 30%` whitespace), and `16:9` / `9:16` / `1:1` safe-zone margins |
+| **3. Pacing, Editing & Story** | `references/pacing_and_story.md` + `references/cinematography_and_editing.md` | `Fast-Fast-Hold` rhythm, 0-3s Hook rule, Story Blueprints, 6 Shot Scales (`ECU-EWS`), Lens equivalents, Walter Murch Rule of 6, Eye-Trace Continuity, 180-degree line |
+| **4. Framing, Captions & Cover** | `references/framing_and_formats.md` + `assets/layouts/` + `references/captions_and_thumbnails.md` | **16 Anti-Slop Layout Blueprints (`L01 - L16`)** with 16 verified wireframe JPGs (`l01..l16`), Anti-Slop Layout Gate, safe zones (`16:9` / `9:16` / `1:1`), editorial captions & `160px` thumbnail anatomy |
 | **5. Explainer Primitives** | `references/explainer_primitives.md` | Stepped charts, timelines, node-flow diagrams, before/after wipes, highlighters |
-| **6. Audio & VO Sync** | `references/vo_directing.md` + `scripts/vo_assemble.py` + `scripts/audio_synth.py` + `examples/vo_script_example.json` + `examples/cues_example.json` + `examples/vo_timestamps_example.json` | Studio VO pacing (`2.2-2.8 wps`, breath air), `--check-script` linter, per-act EBU R128 (`-16 LUFS`) `locked`/`vo-first` WAV assembly (WAV/MP3/M4A + raw 24kHz PCM), 9 procedural SFX (`slam`, `click`, `swish`, `paper_tear`, `retro_click`, `chime`, `snare`, `riser`, `tape_stop`), room-tone, `--vo` auto-ducking |
+| **6. Audio, Sound & VO Sync** | `references/vo_directing.md` + `references/sound_architecture.md` + `scripts/vo_assemble.py` + `scripts/audio_synth.py` + `examples/vo_script_example.json` + `examples/cues_example.json` + `examples/vo_timestamps_example.json` | Studio VO pacing (`2.2-2.8 wps`), BPM-to-mood arc, 3-layer SFX, J/L-cut bridges, `--check-script` linter, per-act EBU R128 (`-16 LUFS`) WAV assembly, 9 procedural SFX, room-tone, `--vo` auto-ducking |
 | **7. Typography Pantry** | `references/typography_pantry.md` + `assets/fonts/fonts.css` | Bundled offline OFL fonts (`Space Grotesk`, `Instrument Serif`, `Space Mono`), offline-safe system font pairings, tight display leading/tracking ratios, `fc-list` check |
-| **8. Curated Palettes** | `references/color_palettes.md` | 14 exact hex palettes (WCAG AA contrast) + 60-30-10 color distribution rule |
+| **8. Lighting, Surfaces & Palettes** | `references/color_palettes.md` + `references/lighting_and_atmosphere.md` + `references/surface_and_textures.md` | 14 WCAG AA palettes (60-30-10), **12 Lighting Setups (`LT01-LT12`)** + Anti-Slop Lighting Gate, **12 Surface/Texture Recipes (`TX01-TX12`)** |
 | **9. Video Copywriting** | `references/video_copywriting.md` | Max 4-7 words per beat, VO-vs-screen split, zero AI buzzwords/emoji/em-dashes |
 | **10. SVG & Code Primitives** | `references/svg_motif_bank.md` + `references/code_primitives.md` | Sharp geometric SVG motifs + 10 deterministic JS/Canvas algorithms (plotter flow, Op Art, Girih, Bayer dither, ASCII, Risograph, Molnár grid, Tufte sparkline) |
 | **11. Master Artists (50)** | `references/50_master_artists.md` + `assets/masters/` | 50 legendary motion directors, graphic designers & visual masters (31 verified JPGs for `M01-M30` + `M47`, plus 19 text recipes) |
 | **12. Character Systems (56)** | `references/character_rigging.md` + `assets/characters/` | 22 code-native 2D rigs (`C01-C22`) + 10 3D/DCC archetypes (`C23-C32`) + 8 master-signature styles (`C33-C40`) + 16 digital game, streaming & hybrid pipelines (`C41-C56`) + Style->Skeleton mapping matrix (34 verified JPGs on disk + 22 text recipes) |
-| **13. Engine Adapters (4 Tiers)** | `references/engine_adapters.md` | Backend playbooks for Tier 1 (HTML/CDP), Tier 2 (Remotion/Motion Canvas/Manim), Tier 3 (Three.js/Babylon/PlayCanvas), Tier 4 (Blender `bpy`/MCP, Unreal MRQ/MCP, Godot 4) + Anti-Slop 3D Gate |
+| **13. Engine Adapters & Motion Bible** | `references/engine_adapters.md` + `references/motion_bible.md` + `examples/motion_bible_example.json` | Backend playbooks for Tiers 1-4 (HTML/CDP, Remotion/Manim, Three.js/Babylon, Blender `bpy`/MCP, Unreal MRQ/MCP, Godot 4) + multi-episode `motion_bible.json` tokens |
 
 ## Step 1: Cook a Fresh Recipe & Choose Backend Tier (Before Coding)
 
@@ -51,7 +51,7 @@ Never reuse a canned template. Cook every video fresh from the 13 shelves:
 6. **Execution Backend (`references/engine_adapters.md`):** Default to **Tier 1 (Zero-Dep HTML/SVG -> Chrome CDP -> FFmpeg)** unless the user explicitly asks for or has installed **Tier 2** (Remotion/Motion Canvas/Manim), **Tier 3** (Three.js/Babylon/PlayCanvas), or **Tier 4** (Blender `bpy`/MCP, Unreal MRQ/MCP, Godot 4).
 
 Declare your recipe in 1 line before building:
-> `Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN] | Layout: [LNN/LNN...] | Transitions: [TNN/TNN...] | Backend: [Tier/Engine] | Format: 16:9/9:16/1:1 | Palette: [name/hex].`
+> `Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN] | Layout: [LNN/LNN...] | Transitions: [TNN/TNN...] | Light/Tex: [LTNN/TXNN] | Backend: [Tier/Engine] | Format: 16:9/9:16/1:1 | Palette: [name/hex].`
 
 ## Step 2: Execute on Chosen Backend
 
@@ -98,4 +98,4 @@ Before delivering any video or scene code, verify ALL items pass:
 ## Examples & Showcase
 
 - **Flagship Showcase Demos (Not Templates):** [examples/showcase/noslop_motion_promo_16x9.mp4](examples/showcase/noslop_motion_promo_16x9.mp4) (`16:9`) and [examples/showcase/noslop_motion_promo_9x16.mp4](examples/showcase/noslop_motion_promo_9x16.mp4) (`9:16`) are demonstration outputs cooked 100% from raw pantry ingredients.
-- **No Template Reuse:** Never treat showcase videos as fixed templates; always cook a fresh recipe from the 13 shelves (use `examples/reference_engine.html`, `examples/cues_example.json`, `examples/vo_script_example.json`, and `examples/vo_timestamps_example.json` only as technical harnesses).
+- **No Template Reuse:** Never treat showcase videos as fixed templates; always cook a fresh recipe from the 13 shelves (use `examples/reference_engine.html`, `examples/cues_example.json`, `examples/vo_script_example.json`, `examples/vo_timestamps_example.json`, and `examples/motion_bible_example.json` only as technical harnesses).

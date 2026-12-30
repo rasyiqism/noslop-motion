@@ -2,6 +2,19 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.3.0] - 2026-12-30
+
+Completed the remaining 7 production anatomy pillars across **6 new reference docs** (20 total in `references/`) and a multi-episode design-token harness (`examples/motion_bible_example.json`).
+
+### Complete Production Anatomy Additions
+- **Lighting & Atmosphere (`references/lighting_and_atmosphere.md`):** Added 12 lighting setups (`LT01 Chiaroscuro Key-Only` through `LT12 Zero-Shadow Flat Print`) with contrast ratios, 2D CSS/SVG/Canvas translations, Tier 3/4 parameters, and the 4-rule Anti-Slop Lighting Gate.
+- **Cinematography & Editing (`references/cinematography_and_editing.md`):** Added 6 shot scales (`ECU` - `EWS`) with `9:16` adaptations, 5 lens equivalents + camera angles, Walter Murch's Rule of 6, Eye-Trace Continuity, No Same-Scale Adjacent Cut, and 180-degree axis rules.
+- **Surface & Texture Recipes (`references/surface_and_textures.md`):** Added 12 exact numeric copy-ready finishes (`TX01 Cotton Paper Grain` through `TX12 Bayer 4x4 Ordered Dither`) with tile sizes, blend modes, opacities, and the Texture Restraint Rule.
+- **Sound Architecture (`references/sound_architecture.md`):** Added BPM-to-mood mapping (`72 - 144 BPM`), 5-stage energy arc, 3-layer sound design formula (`Sub + Transient + Air`), and J-cut / L-cut audio bridge targets.
+- **Captions & Thumbnail Anatomy (`references/captions_and_thumbnails.md`):** Added editorial dynamic caption limits (`16:9` / `9:16` / `1:1`), SRT/VTT workflow from `vo_timeline.json`, `160px` thumbnail legibility test, `4:5` / `1:1` Reels cover safe crop, and banned thumbnail slop.
+- **Motion Bible & Series Tokens (`references/motion_bible.md` + `examples/motion_bible_example.json`):** Added a reusable series-consistency schema locking palette, typography, physics, signature transitions, lighting, textures, VO targets, safe zones, and anti-slop locks across 10-50 episodes.
+- **Skill & README Sync:** Updated `SKILL.md` (13 shelves, 1-line recipe includes `Light/Tex: [LTNN/TXNN]`) and `README.md` (`20 reference docs`).
+
 ## [1.2.0] - 2026-12-30
 
 Expanded the composition and transition shelves with **16 Anti-Slop Layout Blueprints (`L01 - L16`)**, 16 Swiss-editorial layout wireframe JPGs, the **Anti-Slop Layout Gate**, and **16 Cinematic & Editorial Transitions (`T01 - T16`)**.

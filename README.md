@@ -28,7 +28,7 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 
 ## What's Inside
 
-13 creative pantry shelves (14 reference docs in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and 231 verified visual reference JPGs resized to `<= 640px` wide.
+13 creative pantry shelves (**20 reference docs** in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and 231 verified visual reference JPGs resized to `<= 640px` wide.
 
 ### Pantry Shelves & Verified Assets
 
@@ -38,11 +38,11 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 | **50 Master Artists** | `references/50_master_artists.md` + `assets/masters/` | 31 verified JPGs (`M01`-`M30`, `M47`) + 19 text recipes covering film title, print, and motion masters |
 | **56 Character Systems** | `references/character_rigging.md` + `assets/characters/` | 22 code-native 2D rigs (`C01`-`C22`), 10 3D/DCC archetypes (`C23`-`C32`), 8 master styles (`C33`-`C40`), 16 game/streaming/hybrid pipelines (`C41`-`C56`); 34 verified JPGs + 22 text recipes |
 | **12 Motion Schools & 16 Transitions** | `references/motion_and_transitions.md` + `assets/motion/` | `MG01`-`MG12` choreography schools with 12 verified 3-beat storyboard JPGs, physics profiles (`easeOutExpo`, `hardSnap`, `12fps`), 16 transitions (`T01`-`T16`) with Anti-Monotony Rotation Rule, and 2D `#camera` grammar |
-| **Pacing, Framing & Copy** | `references/pacing_and_story.md`, `framing_and_formats.md` + `assets/layouts/`, `video_copywriting.md` | `Fast-Fast-Hold` rhythm, 0-3s hook rules, 16 Anti-Slop Layout Blueprints (`L01`-`L16`) with 16 verified wireframe JPGs and Anti-Slop Layout Gate, `16:9` / `9:16` / `1:1` safe zones, micro-copy caps |
+| **Pacing, Framing, Editing & Captions** | `references/pacing_and_story.md`, `cinematography_and_editing.md`, `framing_and_formats.md` + `assets/layouts/`, `captions_and_thumbnails.md`, `video_copywriting.md` | `Fast-Fast-Hold` rhythm, 6 shot scales + lens/Rule of 6, 16 Anti-Slop Layout Blueprints (`L01`-`L16`) with 16 wireframe JPGs, safe zones, editorial captions & `160px` thumbnail anatomy |
 | **Explainer, SVG & Code Primitives** | `references/explainer_primitives.md`, `svg_motif_bank.md`, `code_primitives.md` | Stepped charts, timelines, node-flow diagrams, sharp SVG motifs, 10 deterministic Canvas/JS algorithms |
 | **Typography & Offline Fonts** | `references/typography_pantry.md` + `assets/fonts/` | 3 bundled SIL OFL 1.1 offline font families (`Space Grotesk`, `Instrument Serif`, `Space Mono`) via `assets/fonts/fonts.css`, plus leading/tracking ratios |
-| **Curated Palettes** | `references/color_palettes.md` | 14 WCAG AA hex palettes (`P01`-`P14`) with strict 60-30-10 color distribution rules |
-| **Audio, VO Directing & Engine Adapters** | `references/vo_directing.md`, `references/engine_adapters.md`, `scripts/vo_assemble.py`, `scripts/audio_synth.py`, `examples/` | Anti-slop VO pacing/TTS guide, per-act broadcast VO assembler (`locked`/`vo-first`), 4-tier engine playbooks, 9 procedural SFX + 5 grooves + `--vo` auto-ducking, `reference_engine.html`, `vo_script_example.json`, `cues_example.json`, `vo_timestamps_example.json` |
+| **Palettes, Lighting & Surface Finishes** | `references/color_palettes.md`, `lighting_and_atmosphere.md`, `surface_and_textures.md` | 14 WCAG AA hex palettes (`P01`-`P14`, 60-30-10), 12 Lighting Setups (`LT01`-`LT12`) + Anti-Slop Lighting Gate, 12 Surface/Texture Recipes (`TX01`-`TX12`) |
+| **Audio, VO, Adapters & Motion Bible** | `references/vo_directing.md`, `sound_architecture.md`, `engine_adapters.md`, `motion_bible.md`, `scripts/`, `examples/` | Anti-slop VO directing & assembler, BPM/energy arc sound design, 4-tier engine playbooks, multi-episode `motion_bible_example.json`, 9 procedural SFX + 5 grooves + `--vo` auto-ducking |
 
 Total verified visual assets: **231 JPGs `<= 640px`** (`138` styles + `31` masters + `34` characters + `12` motion storyboards + `16` layout wireframes) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
 
