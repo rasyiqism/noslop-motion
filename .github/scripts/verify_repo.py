@@ -76,6 +76,18 @@ def check_preflight_suite() -> None:
         for code in ("PPT_UNIFORM_CADENCE", "TRANSITION_HEAVY_OVERLOAD", "SPARSE_SCENE_BEATS", "SLOP_TEXT_WALL"):
             assert code in r1.stdout, f"Missing {code} in preflight output:\n{r1.stdout}"
 
+        sparse_long = tmp_dir / "sparse_long.html"
+        sparse_long.write_text(
+            head
+            + '<section data-layout="L06" data-duration="40.0" data-transition="T03" data-beats="2">Long sparse</section>'
+            + foot,
+            encoding="utf-8",
+        )
+        r_sp = subprocess.run([sys.executable, str(pf), str(sparse_long), "--strict"], capture_output=True, text=True)
+        assert r_sp.returncode == 1 and "SPARSE_SCENE_BEATS" in r_sp.stdout and "20.0s/beat" in r_sp.stdout, (
+            f"Expected proportional 20.0s/beat SPARSE_SCENE_BEATS warning in:\n{r_sp.stdout}"
+        )
+
         mg = tmp_dir / "mg_good.html"
         mg.write_text(
             head

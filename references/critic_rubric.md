@@ -28,6 +28,7 @@ Inspect EVERY panel (1..9) and return:
    - PPT / Static Paragraph Trap: panels look like disconnected slides with zero anchor continuity, or multiple panels barely change state (wobble-only)?
    - PPT Text Wall / Double-Reading: canvas carries full sentences, bullet lists, or `8+` word sub-lines duplicating the bottom subtitle instead of `0 - 3` last-resort keywords?
    - Wireframe Minimalism / Empty-Box Syndrome: video cheats with thin `1px` outline boxes, flowchart arrows (`[A] <-> [B]`), flat un-textured fills, identical top-bar/frame chrome across every act, or a `90%` empty outro card instead of rich visual mass, textures, and real/editorial assets?
+   - PPT Appear-Stack / Zero-Reaction Beat: consecutive panels merely drop new boxes/stamps into empty slots without kicking, swapping, morphing, splitting, or re-framing existing elements (no cause-and-effect motion)?
 3. Name the TWO weakest visual elements across the entire sheet and the exact pixel-level fix required.
 4. Overall verdict: SHIP or REVISE.
 ```
@@ -46,6 +47,7 @@ If ANY trigger appears in `qa_sheet.jpg`, the video **cannot** proceed to full M
 - **Default AI Slop Surface:** Frosted glass blur, purple-blue radial glow, `#0F172A` slate background, soft floating card shadows, or plastic default 3D PBR.
 - **Karaoke Subtitle Wall / PPT Text Wall:** Giant word-by-word text slabs repeating the VO sentence, OR `> 6-8` word canvas sentences/bullets when subtitles already carry the spoken explanation (double-reading fatigue).
 - **Wireframe Minimalism / Flowchart Slop:** Thin `1px` outlined boxes + bare `[A] <-> [B]` flowchart arrows + flat untextured voids pretending to be "minimalist motion graphics", repeated rigid header-bar chrome across every act, or an anti-climactic `90%` blank outro card. On videos `> 90s`, failing to mix in rich assets (archival photos, screenshots, illustrations, 2.5D depth, or bold textured shapes) is an immediate **REVISE**.
+- **PPT Appear-Stack / Zero-Reaction Beat:** Treating `L01 - L16` as empty parking lots filled one-by-one (*appear -> pause -> appear -> wipe*) with zero *Kick, Swap, Morph, Split, Absorb, Dive,* or *Strike/Peel* reactions.
 - **Dead Opening Frame (`t = 0.00s`):** Blank screen, slow fade-in from black, or tiny unreadable logo hold.
 
 ---
@@ -85,7 +87,7 @@ Never write hollow checkboxes like `[x] Zero slop`. Always report measured evide
 
 ```text
 Recipe: Base [#XX] + Flavor [#YY] | Master: [MNN] | Motion: [MGNN] | Layout: [L04->L01->L12->L02] | Transitions: [T02->T01->T06] | Light/Tex: [LT06/TX01]
-Density: <N> macro scenes / <M> intra-scene beats (<X>% evolution) | Heavy wipes: <K> (<R>/30s) | Beats: [B01/B03/B05/B07...]
+Density: <N> macro scenes / <M> intra-scene beats (<X>% evolution, <S>s/beat avg) | Script Map: <Bab/Paragraf/Kalimat/Keyword> | Heavy wipes: <K> (<R>/30s) | Beats: [B01/B03/B05/B07...]
 Preflight: EXIT 0 (0 errors, 0 warnings, --strict)
 Render Audits: [READCHECK] 0 clipping / 0 safe-zone / 0 speed warnings | [QA] blackdetect: 0 unintended black segments
 Blind Critic: PASS (0 negative triggers, Mute Test PASS, 1 revision applied: <what changed>)

@@ -447,12 +447,13 @@ def check_html(html_path: Path) -> tuple[list[dict], list[dict]]:
                 continue
             d_val = float(dm.group(1))
             b_val = int(bm.group(1))
-            if d_val >= 6.0 and b_val <= 1:
+            sec_per_beat = d_val / max(b_val, 1)
+            if d_val >= 6.0 and sec_per_beat > 5.0:
                 add_warn(
                     lineno,
                     "SPARSE_SCENE_BEATS",
-                    f"Long scene ({d_val:.1f}s) has only {b_val} intra-scene beat(s) (`data-beats=\"{b_val}\"`)",
-                    "Decompose long spoken paragraphs into keyword-triggered B01-B12 beats (1 beat every 1.5s-3.2s; see references/visual_storytelling.md).",
+                    f"Long scene ({d_val:.1f}s) has sparse beats (`data-beats=\"{b_val}\"`, {sec_per_beat:.1f}s/beat > 5.0s/beat)",
+                    "Map each sentence/keyword to a reactive B01-B12 beat (target 1 beat every 1.5s-4.0s, bursts 0.5s-1.2s; see references/pacing_and_story.md).",
                 )
 
     # PPT Text-Wall detector: flag visible non-subtitle text blocks with > 8 words (double-reading risk when subtitles exist)

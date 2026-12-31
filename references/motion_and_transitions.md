@@ -94,6 +94,23 @@ Use these **in-place evolution mechanics** whenever a spoken paragraph contains 
 
 **Anti-Wobble Rule:** Gentle sine floating (`sin(t) * 4px`) does **not** count as an intra-scene beat. Every keyword beat must produce a **readable state change** that is obvious even when comparing two still frames in `qa_sheet.jpg`.
 
+### Transformation & Reaction Law + 8 Beat-to-Beat Kinetic Verbs
+
+Do **not** treat a scene like PowerPoint where you place Asset A -> pause -> place Asset B beside it -> pause -> wipe the slide. **PPT stacks; motion graphics transforms.**
+
+At least **`75%` of beats** must use kinetic verbs **#2 - #8** (keep pure *Additive / Reveal* at `<= 25%`). Fast **`0.5s - 1.2s` rapid-fire beat bursts** are encouraged on hooks, escalating lists, and staccato clauses:
+
+| # | Kinetic Verb | What Actually Happens to Existing Elements | Best Paired With |
+|---|---|---|---|
+| `1` | **Additive / Reveal** (`masuk-diam`, cap `<= 25%`) | Quietly adds 1 element into open space without moving siblings | Calm poetic holds, intentional checklist build |
+| `2` | **Kick / Knock-Out** (`menendang`) | Incoming hero physically slams/pushes previous element off-stage or compresses it into a corner (momentum transfer) | Corrections, sharp pivots, rapid `0.6s - 1.0s` bursts |
+| `3` | **Swap / Slot Recycle** (`berganti`) | Element A exits/flips/collapses while Element B immediately claims the **exact same coordinate** (zero pile-up!) | Escalating examples, `1 beat/sec` rhythmic lists |
+| `4` | **Morph / Transform** (`berubah bentuk`) | Element A *becomes* Element B (circle -> lens -> eye; bar -> curve -> monolith) | Cause-to-effect, definitions, `B03` / `T03` |
+| `5` | **Split / Divide** (`membelah`) | One hero block cracks or splits into two opposing forces born from the same anchor | Contrasts (`SAINS` vs `KEYAKINAN`), trade-offs |
+| `6` | **Absorb / Merge** (`menyatu`) | Multiple fragments collapse/magnetize into 1 decisive symbol or verdict | Conclusions, synthesis, punchlines |
+| `7` | **Dive / Portal** (`menembus`) | `#camera` zooms straight *through* a letter counter, photo frame, or lens into the next proof layer | Deep-dives, citations, `T08` |
+| `8` | **Erode / Strike / Peel** (`mengikis`) | New meaning actively strikes through, redacts, or peels off the old claim underneath | Myth-vs-truth, fact-checks, `B04`, `B10`, `T10` |
+
 ---
 
 ## 4. 2D Camera Grammar (Wrap Scene Content in `#camera`)

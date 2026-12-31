@@ -8,6 +8,8 @@ Break the **Centered-Text Syndrome** (putting every headline dead-center inside 
 
 Inspect only the chosen wireframe JPGs in `assets/layouts/` (`640x360`) before coding. Alternate blueprints across scenes so no two cuts share the same structural silhouette.
 
+> **Keyframe Snapshot Rule (NOT Static Parking Lots):** Each `L01 - L16` blueprint represents **one peak composition snapshot**, NOT a PowerPoint template of empty boxes to fill one-by-one (*appear -> pause -> appear -> pause -> wipe*). Inside a scene, recycle slots (`Swap`), push old elements out (`Kick`), divide one hero block into two (`Split`), morph geometry (`Morph`), or fly the camera through (`Dive`). See the **8 Beat-to-Beat Kinetic Verbs** in `references/motion_and_transitions.md`.
+
 | Code | Layout Blueprint | Structure & Grid Proportions | 9:16 Vertical Adaptation | Asset |
 |---|---|---|---|---|
 | `L01` | **Asymmetric 6-Col Swiss** | Giant index or stat pinned in cols 1-2 (`left: 4%`, `width: 28%`), editorial copy in cols 3-5 (`left: 37%`, `width: 44%`), col 6 kept open as breathing rail with `1px` hairline rules | Stack into 2 vertical zones: upper index band (`top: 220px`, `22%` height) over lower left-aligned copy block (`left: 64px`, right `150px` clear) | `assets/layouts/l01_swiss_6col.jpg` |

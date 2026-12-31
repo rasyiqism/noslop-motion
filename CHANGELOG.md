@@ -2,6 +2,16 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.15.0] - 2026-12-31
+
+Established **Script-Driven Motion Grammar**, **8 Beat-to-Beat Kinetic Verbs**, **Layout-as-Keyframe Snapshot Rule**, **Long-Video (`3 - 10 min`) Density Budgets**, and proportional **`SPARSE_SCENE_BEATS`** detection.
+
+### Script-Driven Rhythm & Anti-Appear-Stack
+- **`references/pacing_and_story.md`:** Added **Script-Driven Mapping Hierarchy** (`Chapter -> Paragraph -> Sentence -> Keyword -> Pause`), **`Long Essay / Documentary (3 - 10 min)`** budget (`18-30` scenes & `90-130` beats per `6 min`, rapid **`0.5s - 1.2s` per-second beat bursts** balanced by holds), and **Script Clock Rule**.
+- **`references/motion_and_transitions.md`:** Added **Transformation & Reaction Law** + **8 Beat-to-Beat Kinetic Verbs** (*Additive/Reveal* capped `<= 25%`; `>= 75%` must use *Kick/Knock-Out, Swap/Slot Recycle, Morph, Split, Absorb/Merge, Dive/Portal,* or *Erode/Strike/Peel*).
+- **`references/framing_and_formats.md`:** Clarified that `L01 - L16` wireframes are **keyframe snapshots, NOT static PPT parking lots**.
+- **`references/critic_rubric.md` & `scripts/preflight_check.py`:** Added **`PPT Appear-Stack / Zero-Reaction Beat`** trigger + `Avg sec/beat` & `Script Map` evidence fields; upgraded `SPARSE_SCENE_BEATS` to proportional **`duration / max(beats, 1) > 5.0s`** (`20.0s/beat` test added to `.github/scripts/verify_repo.py`).
+
 ## [1.14.0] - 2026-12-31
 
 Added the **Anti-Wireframe & Long-Video Richness Gate** so agents cannot game strict text/slop checks by outputting bare `1px` outlined boxes, `[A] <-> [B]` flowcharts, and flat untextured voids on multi-minute videos.
