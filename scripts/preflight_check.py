@@ -455,6 +455,36 @@ def check_html(html_path: Path) -> tuple[list[dict], list[dict]]:
                     "Decompose long spoken paragraphs into keyword-triggered B01-B12 beats (1 beat every 1.5s-3.2s; see references/visual_storytelling.md).",
                 )
 
+    # PPT Text-Wall detector: flag visible non-subtitle text blocks with > 8 words (double-reading risk when subtitles exist)
+    body_m = re.search(r"<body\b[^>]*>(.*?)</body>", clean_html, flags=re.IGNORECASE | re.DOTALL)
+    body_html = body_m.group(1) if body_m else clean_html
+    body_offset = body_m.start(1) if body_m else 0
+    body_no_scripts = re.sub(
+        r"<(script|style|svg)\b[^>]*>.*?</\1>",
+        lambda m: re.sub(r"[^\n]", " ", m.group(0)),
+        body_html,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    for blk in re.finditer(r"<(h[1-4]|p|li)\b([^>]*)>(.*?)</\1>", body_no_scripts, flags=re.IGNORECASE | re.DOTALL):
+        attrs = blk.group(2)
+        inner = blk.group(3)
+        lineno = line_number_at(raw, body_offset + blk.start())
+        if "preflight-allow" in line_text_at(raw_lines, lineno):
+            continue
+        if re.search(r'(?:data-subtitle|data-caption|class\s*=\s*["\'][^"\']*\b(?:subtitle|caption|srt|vtt)\b)', attrs, flags=re.IGNORECASE):
+            continue
+        visible_text = re.sub(r"<[^>]+>", " ", inner)
+        visible_text = re.sub(r"\s+", " ", visible_text).strip()
+        words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'%-]*", visible_text)
+        if len(words) > 8:
+            snippet = " ".join(words[:7]) + "..."
+            add_warn(
+                lineno,
+                "SLOP_TEXT_WALL",
+                f"Canvas `<{blk.group(1).lower()}>` has {len(words)} words (`{snippet}`), risking PPT double-reading with subtitles",
+                "Compress to 0-3 last-resort keywords or a visual metaphor and keep full sentences in subtitles/VO (see references/video_copywriting.md).",
+            )
+
     # Inline style blurred box-shadow check
     for m in re.finditer(r'style\s*=\s*(["\'])(.*?)\1', clean_html, flags=re.DOTALL | re.IGNORECASE):
         for offset, layer_s, is_glow, blur_tok in find_blurred_box_shadows(m.group(2)):

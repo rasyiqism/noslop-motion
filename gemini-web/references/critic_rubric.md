@@ -26,6 +26,7 @@ Inspect EVERY panel (1..9) and return:
    - Mute Test FAIL: with audio muted, is the story/pivot unreadable from the visual sequence?
    - Orphan Props: decorative icons/blobs/shapes that do not explain, compare, point, or frame?
    - PPT / Static Paragraph Trap: panels look like disconnected slides with zero anchor continuity, or multiple panels barely change state (wobble-only)?
+   - PPT Text Wall / Double-Reading: canvas carries full sentences, bullet lists, or `8+` word sub-lines duplicating the bottom subtitle instead of `0 - 3` last-resort keywords?
 3. Name the TWO weakest visual elements across the entire sheet and the exact pixel-level fix required.
 4. Overall verdict: SHIP or REVISE.
 ```
@@ -42,7 +43,7 @@ If ANY trigger appears in `qa_sheet.jpg`, the video **cannot** proceed to full M
 - **Static Paragraph / Wobble-Only Hold:** A long narration segment sitting on 1 visual state with only subtle floating/wobble instead of keyword-triggered `B01 - B12` beats.
 - **Mute Test Failure / Orphan Props:** Unmotivated literal cliché icons (lightbulb, rocket, padlock, glowing brain) or visuals that make no sense without reading the VO transcript.
 - **Default AI Slop Surface:** Frosted glass blur, purple-blue radial glow, `#0F172A` slate background, soft floating card shadows, or plastic default 3D PBR.
-- **Karaoke Subtitle Wall:** Giant word-by-word text slabs repeating the full VO sentence over the hero visual.
+- **Karaoke Subtitle Wall / PPT Text Wall:** Giant word-by-word text slabs repeating the VO sentence, OR `> 6-8` word canvas sentences/bullets when subtitles already carry the spoken explanation (double-reading fatigue).
 - **Dead Opening Frame (`t = 0.00s`):** Blank screen, slow fade-in from black, or tiny unreadable logo hold.
 
 ---

@@ -67,20 +67,20 @@ def check_preflight_suite() -> None:
             + '<section data-layout="L02" data-duration="5.0" data-transition="T04" data-beats="1">B</section>'
             + '<section data-layout="L03" data-duration="5.0" data-transition="T05" data-beats="1">C</section>'
             + '<section data-layout="L04" data-duration="5.0" data-transition="T06" data-beats="1">D</section>'
-            + '<section data-layout="L05" data-duration="6.5" data-transition="T01" data-beats="1">E</section>'
+            + '<section data-layout="L05" data-duration="6.5" data-transition="T01" data-beats="1"><p>This is a huge PowerPoint style paragraph sitting on the canvas duplicating subtitles.</p></section>'
             + foot,
             encoding="utf-8",
         )
         r1 = subprocess.run([sys.executable, str(pf), str(ppt), "--strict"], capture_output=True, text=True)
         assert r1.returncode == 1, f"PPT fixture should fail --strict:\n{r1.stdout}"
-        for code in ("PPT_UNIFORM_CADENCE", "TRANSITION_HEAVY_OVERLOAD", "SPARSE_SCENE_BEATS"):
+        for code in ("PPT_UNIFORM_CADENCE", "TRANSITION_HEAVY_OVERLOAD", "SPARSE_SCENE_BEATS", "SLOP_TEXT_WALL"):
             assert code in r1.stdout, f"Missing {code} in preflight output:\n{r1.stdout}"
 
         mg = tmp_dir / "mg_good.html"
         mg.write_text(
             head
-            + '<section data-layout="L01" data-duration="2.8" data-transition="T16" data-beats="2">A</section>'
-            + '<section data-layout="L02" data-duration="9.4" data-transition="T03" data-beats="5">B</section>'
+            + '<section data-layout="L01" data-duration="2.8" data-transition="T16" data-beats="2"><h1>80x</h1></section>'
+            + '<section data-layout="L02" data-duration="9.4" data-transition="T03" data-beats="5"><p data-subtitle="1">This complete spoken sentence belongs safely inside the subtitle track without triggering a warning.</p></section>'
             + '<section data-layout="L04" data-duration="10.2" data-transition="T08" data-beats="5">C</section>'
             + '<section data-layout="L03" data-duration="7.2" data-transition="T01" data-beats="3">D</section>'
             + foot,

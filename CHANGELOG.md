@@ -2,6 +2,16 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.11.0] - 2026-12-31
+
+Tightened on-screen copy rules into a **Visual-First Zero-PPT Text Discipline** so narrated videos with subtitles never suffer from double-reading fatigue.
+
+### Visual-First Copy & Text-Wall Gate
+- **`references/video_copywriting.md`:** Added the **3-Channel Separation Rule** (Visual & Motion `80%-90%` / On-Screen Canvas Text = `0-3` last-resort keywords or single numbers / Subtitle & VO carry full spoken sentences), the **Last-Resort Text Test**, tightened caps (removed the old `8-14 words` sub-line loophole during VO + Subtitle mode), and Show-vs-Tell rewrite examples.
+- **`references/critic_rubric.md`:** Added **`PPT Text Wall / Double-Reading`** check to the Blind Visual Critic prompt and Negative Visual FAIL Triggers.
+- **`scripts/preflight_check.py`:** Added backward-compatible **`SLOP_TEXT_WALL`** `[WARN]` detector flagging non-subtitle `<h1-h4>`, `<p>`, and `<li>` canvas blocks with `> 8` words (ignores elements marked `data-subtitle`, `data-caption`, or `.subtitle`/`.caption` classes).
+- **CI & Docs Sync:** Added `SLOP_TEXT_WALL` assertion (plus `data-subtitle` exclusion test) to `.github/scripts/verify_repo.py`, synced `SKILL.md`, `README.md`, and rebuilt `gemini-web/`.
+
 ## [1.10.0] - 2026-12-31
 
 Added dedicated **2.5D Depth Stack, Multi-Plane Camera & Isometric Systems** documentation, deterministic JS/Python helpers, 6 engine-agnostic 2.5D production recipes, and a new procedural reference diagram (`assets/diagrams/depth_stack_25d.jpg`).
