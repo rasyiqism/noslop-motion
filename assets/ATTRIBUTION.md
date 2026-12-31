@@ -85,7 +85,7 @@ The following visual references were authored and rendered directly as local HTM
 | `assets/styles/131_synthwave_outrun.jpg` | Original HTML5 Canvas Synthwave / Outrun sunset, wireframe mountains and perspective laser grid render (640x420) | CC0 | Local synthetic reference render |
 | `assets/styles/132_frutiger_metro.jpg` | Original SVG/HTML Frutiger Metro / Vectorbloom concentric rings, ribbons and floral flourishes render (640x420) | CC0 | Local synthetic reference render |
 | `assets/styles/135_cybersigilism_chrome.jpg` | Original normal-mapped liquid-mercury chrome symmetrical Cyber-Sigilism render (640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/136_hyperpop_plastic3d.jpg` | Original multi-bounce PBR raytraced iridescent hyperpop plastic and chrome spheres render (640x420) | CC0 | Local synthetic reference render |
+| `assets/styles/136_hyperpop_plastic3d.jpg` | Hyperpop / Post-Internet Plastic reference plate (mirror-chrome torus, inflated candy-magenta starbursts, acid-lime ribbon, cyan acrylic, holographic foil, 640x420) | CC0 | Regenerated project reference plate (v1.19.2) |
 | `assets/styles/137_abstract_3d_sculpture.jpg` | Original SDF raymarched studio-lit twisted metallic ribbon and glass orb 3D sculpture render (640x420) | CC0 | Local synthetic reference render |
 | `assets/styles/139_liquid_glsl_shader.jpg` | Original double domain-warped fBM oil-slick liquid marble shader render in NumPy (640x420) | CC0 | Local synthetic reference render |
 

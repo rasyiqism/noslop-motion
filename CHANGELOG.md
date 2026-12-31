@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.19.2] - 2026-12-31
+
+Completed all **14 of 14 Priority-1 style plate upgrades** in `assets/styles/` (`640x420` JPEG q88; `11` AI-generated + `3` 2x Retina HTML/SVG/Canvas):
+- `136_hyperpop_plastic3d.jpg` (replaced generic pastel spheres with interlocking mirror-chrome torus, inflated candy-magenta starbursts, acid-lime ribbon, jet-black lacquer arches, electric-cyan acrylic, and holographic foil accents).
+- `m08_hayao_miyazaki.jpg` (upgraded `244x344` sky strip to `640x420` hand-painted matte gouache countryside *Ma* background plate).
+- Updated `assets/ATTRIBUTION.md` entry for `136_hyperpop_plastic3d.jpg`, rebuilt `gemini-web/` (`72` files `< 100`), and packaged release zips.
+
 ## [1.19.1] - 2026-12-31
 
 Upgraded 3 more Priority-1 plates in `assets/styles/` (`640x420`, rendered at 2x Retina via headless Chrome HTML/SVG/Canvas using bundled offline OFL fonts):
