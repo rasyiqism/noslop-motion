@@ -1,6 +1,16 @@
 # Motion Choreography, Easing & Transition Pantry
 
-Motion is 50% of a video's personality. Never default to linear slides or `opacity: 0 -> 1` fade-ups. Pick **1 Choreography School (`MG01 - MG12`)** + **1 Physics Profile** + **2-4 Rotating Transitions (`T01 - T16`)** + **1 Camera Move** that match your chosen art ingredients.
+Motion is 50% of a video's personality. Treat the entire screen as **one continuous living canvas**, never a deck of poster pages flipping one by one. Pick **1 Choreography School (`MG01 - MG12`)** + **1 Physics Profile** + **2-4 Rotating Transitions (`T01 - T16`)** + **1 Camera Move** that match your chosen art ingredients.
+
+### Five-Pillar Motion Graphic vs PPT-as-Video Compass
+
+| Visual Pillar | True Motion Graphics (Target) | PPT-as-Video (FAIL) |
+|---|---|---|
+| **1. Physics & Momentum** | Weight, acceleration, deliberate overshoot/follow-through (`easeOutExpo`, `easeOutBack`, `12fps`) | Robotic linear A->B presets with no velocity shaping |
+| **2. Seamless Continuity** | Morphing, masking, camera dives through icons/letters (zero page flips) | Slide exits completely before next page fades or slides in |
+| **3. Kinetic Hierarchy** | `0 - 3` kinetic keywords fused with visual metaphor | Static document layout (title top, bullets below, image box side) |
+| **4. Screen State (Secondary Action)** | Always alive (micro-sway, blink, floating dust, `12fps` ink boil, subtle push-in) | **Entrance-Then-Freeze**: dead still after `< 1.0s` entrance finishes |
+| **5. Spatial Depth (2.5D Camera)** | Multi-plane parallax, virtual camera move, dynamic shadows, haze/DOF (`references/depth_and_25d.md`) | Flat 2D sticker planes stacked on one solid sheet |
 
 ---
 
@@ -110,6 +120,12 @@ At least **`75%` of beats** must use kinetic verbs **#2 - #8** (keep pure *Addit
 | `6` | **Absorb / Merge** (`menyatu`) | Multiple fragments collapse/magnetize into 1 decisive symbol or verdict | Conclusions, synthesis, punchlines |
 | `7` | **Dive / Portal** (`menembus`) | `#camera` zooms straight *through* a letter counter, photo frame, or lens into the next proof layer | Deep-dives, citations, `T08` |
 | `8` | **Erode / Strike / Peel** (`mengikis`) | New meaning actively strikes through, redacts, or peels off the old claim underneath | Myth-vs-truth, fact-checks, `B04`, `B10`, `T10` |
+
+### No Entrance-Then-Freeze & Mandatory Secondary Action Rule (Video-Editor Shot Mindset)
+
+Think of every scene as a **continuous camera shot on a video timeline**, never a PowerPoint page:
+- **Zero Dead Freezes (`>= 2.0s`):** Never finish an element's entrance in `< 1.0s` and leave the frame frozen dead for the rest of the shot (verify automatically via `python3 scripts/render_py.py --scene scene.py --duration <D> --contact-sheet qa_sheet.jpg --freeze-check --strict`).
+- **Secondary Action Layer (Always Alive):** Every shot `> 2.5s` must carry at least **1 deterministic secondary-action layer** alongside its primary `B01 - B12` beats: slow `#camera` push-in (`1.0 -> 1.06`), multi-plane parallax drift, `12fps` ink boil, subtle dust/grain motion, blinking/swaying rig parts, or live `tabular-nums` counters. (Deliberate `T07` impact freezes stay strictly `0.25s - 0.40s`.)
 
 ---
 

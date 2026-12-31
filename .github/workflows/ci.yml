@@ -21,5 +21,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run hygiene, preflight, and Gemini Web checks
+      - name: Install Pillow for freeze-check tests
+        run: python3 -m pip install --quiet pillow
+
+      - name: Run hygiene, preflight, freeze-check, and Gemini Web checks
         run: python3 .github/scripts/verify_repo.py

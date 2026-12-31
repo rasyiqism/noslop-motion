@@ -162,10 +162,56 @@ def build_zips(out_dir: pathlib.Path) -> None:
     print(f"[PASS] Built {gw_zip.name} ({gw_cnt} files, {gw_zip.stat().st_size / (1024*1024):.2f} MiB)")
 
 
+def check_freeze_check_suite() -> None:
+    rp = ROOT / "scripts/render_py.py"
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = pathlib.Path(tmp)
+        frozen = tmp_dir / "frozen_scene.py"
+        frozen.write_text(
+            "from PIL import Image, ImageDraw\n"
+            "def render_frame(t, duration, width, height, ctx):\n"
+            "    im = Image.new('RGB', (width, height), (244, 240, 232))\n"
+            "    d = ImageDraw.Draw(im)\n"
+            "    x = int(min(t / 0.5, 1.0) * (width // 2))\n"
+            "    d.rectangle((x, height // 4, x + width // 4, height * 3 // 4), fill=(214, 52, 42))\n"
+            "    return im\n",
+            encoding="utf-8",
+        )
+        r1 = subprocess.run(
+            [sys.executable, str(rp), "--scene", str(frozen), "--duration", "4.0", "--width", "320", "--height", "180", "--freeze-check", "--strict"],
+            capture_output=True,
+            text=True,
+        )
+        assert r1.returncode == 1, f"frozen_scene.py should fail --freeze-check --strict:\n{r1.stdout}\n{r1.stderr}"
+        assert "[FREEZECHECK] WARN" in r1.stderr, f"Expected [FREEZECHECK] WARN in stderr:\n{r1.stderr}"
+
+        alive = tmp_dir / "alive_scene.py"
+        alive.write_text(
+            "from PIL import Image, ImageDraw\n"
+            "def render_frame(t, duration, width, height, ctx):\n"
+            "    im = Image.new('RGB', (width, height), (244, 240, 232))\n"
+            "    d = ImageDraw.Draw(im)\n"
+            "    x = int((t / max(duration, 0.1)) * (width - 80))\n"
+            "    d.rectangle((x, height // 4, x + 80, height * 3 // 4), fill=(20, 128, 108))\n"
+            "    return im\n",
+            encoding="utf-8",
+        )
+        r2 = subprocess.run(
+            [sys.executable, str(rp), "--scene", str(alive), "--duration", "4.0", "--width", "320", "--height", "180", "--freeze-check", "--strict"],
+            capture_output=True,
+            text=True,
+        )
+        assert r2.returncode == 0, f"alive_scene.py should pass --freeze-check --strict:\n{r2.stdout}\n{r2.stderr}"
+        assert "[FREEZECHECK] PASS" in r2.stdout, f"Expected [FREEZECHECK] PASS in stdout:\n{r2.stdout}"
+
+    print("[PASS] Freeze-check unit suite (frozen=FAIL, alive=PASS).")
+
+
 def main() -> int:
     check_hygiene()
     check_python_compile()
     check_preflight_suite()
+    check_freeze_check_suite()
     check_gemini_web()
     if "--build-zips" in sys.argv:
         idx = sys.argv.index("--build-zips")

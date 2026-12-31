@@ -2,6 +2,16 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.18.0] - 2026-12-31
+
+Closed the **`Entrance-Then-Freeze`**, **Slide-Page Mindset**, and **Rectangular Sticker-Box Layout** gaps surfaced by auditing real multi-minute rendered MP4s (`33` dead freezes up to `13.04s` despite strong art direction).
+
+### Anti-Freeze Automation & One-Living-Canvas Rules
+- **`scripts/render_py.py`:** Added zero-dependency Pillow **`--freeze-check`** (samples every `0.5s` at `160x90` grayscale, flags static streaks `>= --max-freeze 2.0s` with `mean_pixel_diff < 0.35`, exits `1` under `--strict`).
+- **`references/motion_and_transitions.md`:** Added the **Five-Pillar Motion Graphic vs PPT-as-Video Compass** (*Physics/Momentum, Seamless Continuity, Kinetic Hierarchy, Secondary Action, 2.5D Virtual Camera*) and the **No Entrance-Then-Freeze & Mandatory Secondary Action Rule**.
+- **`references/framing_and_formats.md`:** Added the **Break-the-Rectangle Law** (bans repeated floating square/rectangular image sticker boxes; mandates rotating *Full-Bleed Worlds, Cutout Silhouettes, 2.5D Text-Subject Overlap,* and *Irregular/Torn/Diagonal/Iris Masks*).
+- **`references/critic_rubric.md` & CI Suite:** Added **`Entrance-Then-Freeze`**, **`Sticker-Box / PPT Shape Layout`**, and **`Flat-2D Poster`** triggers, updated Scorecard row 5 and `[FREEZECHECK]` delivery line, and added `frozen_scene.py` vs `alive_scene.py` unit tests to `.github/scripts/verify_repo.py`.
+
 ## [1.17.0] - 2026-12-31
 
 Added the **Six-Dimension Balance Scorecard (`1 - 5`)** to `references/critic_rubric.md` so visual, spatial, color, rhythm, and audio balance are scored numerically instead of binary `PASS/FAIL` alone.

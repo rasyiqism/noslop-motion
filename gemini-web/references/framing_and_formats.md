@@ -38,6 +38,11 @@ Before rendering any multi-scene timeline, verify all 3 layout laws:
 - **No-Repeat Law:** Never use the same `LNN` layout on 2 consecutive scenes. Alternate structural axes (for example, `L03 Split 70/30` -> `L05 Negative Space` -> `L11 Full-Bleed Data Band`) so every cut resets eye position and hierarchy.
 - **Minimum Whitespace Floor:** Keep `>= 30%` uncluttered breathing area on every frame so type and silhouettes read instantly at 24fps. Explicit exceptions: `#64 Maximalism`, `#72 Madhubani`, and `L12 Archival Pinboard Collage` (which must still carry a solid high-contrast anchor band for legible copy).
 - **Banned Slop Layouts:** Never ship a dead-center title trapped inside a rounded box, 3 identical horizontal `icon + title + text` cards, a centered bullet list, or uniform persistent navbar/header chrome repeated across every scene.
+- **Break-the-Rectangle Law (Anti-Sticker-Box / Zero PPT Shapes):** Never paste illustrations, photos, or screenshots as floating square/rectangular sticker boxes centered on solid backgrounds across `>= 2` consecutive shots. Rotate at least these **4 non-box treatments**:
+  1. **Full-Bleed World (`100%` canvas):** Edge-to-edge art/photo with `#camera` pan/zoom (zero floating card border).
+  2. **Cutout / Masked Silhouette:** Isolate the subject onto textured paper/ink ground so it lives *inside* the world.
+  3. **Text-and-Subject Overlap (2.5D Z-Depth):** Pass bold display type *behind* or across the foreground subject boundary (`references/depth_and_25d.md`).
+  4. **Irregular / Torn-Edge / Diagonal / Iris Mask:** Use `polygon(...)`, circular iris, or `12fps` torn-paper deckle edges instead of plain centered rectangles.
 
 ---
 

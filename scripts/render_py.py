@@ -41,7 +41,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat
 
 try:
     import numpy as np  # type: ignore
@@ -778,6 +778,74 @@ def run_blackdetect(mp4_path: str, allow_black: bool = False) -> List[Tuple[floa
 # CLI Entrypoint
 # ---------------------------------------------------------------------------
 
+def run_freeze_check(
+    render_fn: Callable,
+    duration: float,
+    width: int,
+    height: int,
+    ctx: Dict[str, Any],
+    step: float = 0.5,
+    max_freeze: float = 2.0,
+    diff_thresh: float = 0.35,
+) -> List[Tuple[float, float, float]]:
+    """Detect dead static streaks (Entrance-Then-Freeze / static panels) using Pillow only.
+
+    Samples frames every `step` seconds at 160x90 grayscale and tracks consecutive pairs
+    whose mean absolute pixel delta falls below `diff_thresh`.
+    Returns a list of (start_s, end_s, length_s) streaks with length_s >= max_freeze.
+    """
+    sample_times: List[float] = []
+    t = 0.0
+    while t < duration - 1e-6:
+        sample_times.append(round(t, 4))
+        t += step
+    if not sample_times or sample_times[-1] < duration - 0.05:
+        sample_times.append(round(duration, 4))
+    if len(sample_times) < 2:
+        print(f"[FREEZECHECK] PASS: duration {duration:.2f}s too short for freeze streaks")
+        return []
+
+    prev_gray: Optional[Image.Image] = None
+    prev_t = 0.0
+    streak_start: Optional[float] = None
+    streaks: List[Tuple[float, float, float]] = []
+
+    for st in sample_times:
+        frame = invoke_render_frame(render_fn, st, duration, width, height, ctx)
+        gray = frame.convert("L").resize((160, 90), Image.BILINEAR)
+        if prev_gray is not None:
+            diff = ImageChops.difference(prev_gray, gray)
+            mean_diff = float(ImageStat.Stat(diff).mean[0])
+            if mean_diff < diff_thresh:
+                if streak_start is None:
+                    streak_start = prev_t
+            else:
+                if streak_start is not None:
+                    dur_s = prev_t - streak_start
+                    if dur_s >= max_freeze - 1e-6:
+                        streaks.append((streak_start, prev_t, dur_s))
+                    streak_start = None
+        prev_gray = gray
+        prev_t = st
+
+    if streak_start is not None:
+        dur_s = prev_t - streak_start
+        if dur_s >= max_freeze - 1e-6:
+            streaks.append((streak_start, prev_t, dur_s))
+
+    if not streaks:
+        print(f"[FREEZECHECK] PASS: 0 dead freezes >= {max_freeze:.1f}s (step={step:.1f}s, thresh={diff_thresh:.2f})")
+    else:
+        print(
+            f"[FREEZECHECK] WARN: {len(streaks)} dead freeze streak(s) >= {max_freeze:.1f}s detected "
+            f"(Entrance-Then-Freeze / static panel):",
+            file=sys.stderr,
+        )
+        for s0, s1, sd in streaks:
+            print(f"  - {s0:.2f}s -> {s1:.2f}s ({sd:.2f}s static)", file=sys.stderr)
+    return streaks
+
+
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Pure-Python Pillow + FFmpeg renderer for noslop-motion (Chrome-less fallback)."
@@ -795,6 +863,9 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument("--fonts-dir", type=str, default=None, help="Override offline fonts directory")
     parser.add_argument("--post-grain", type=float, default=0.0, help="FFmpeg post-encode temporal film grain strength 0..25 (default: 0)")
     parser.add_argument("--allow-black", action="store_true", help="Suppress post-render blackdetect warning for intentional black segments")
+    parser.add_argument("--freeze-check", action="store_true", help="Sample timeline and warn on dead static streaks (Entrance-Then-Freeze)")
+    parser.add_argument("--max-freeze", type=float, default=2.0, help="Dead freeze threshold in seconds for --freeze-check (default: 2.0)")
+    parser.add_argument("--strict", action="store_true", help="Exit 1 when --freeze-check detects dead freezes")
     return parser.parse_args(argv)
 
 
@@ -804,8 +875,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not args.demo and not args.scene:
         print("Error: specify either --scene <scene.py> or --demo", file=sys.stderr)
         return 2
-    if not args.out and not args.contact_sheet:
-        print("Error: specify at least one of --out <out.mp4> or --contact-sheet <sheet.jpg>", file=sys.stderr)
+    if not args.out and not args.contact_sheet and not args.freeze_check:
+        print("Error: specify at least one of --out <out.mp4>, --contact-sheet <sheet.jpg>, or --freeze-check", file=sys.stderr)
+        return 2
+    if not math.isfinite(args.max_freeze) or args.max_freeze <= 0:
+        print(f"Error: --max-freeze must be > 0 (got {args.max_freeze})", file=sys.stderr)
         return 2
     if not math.isfinite(args.post_grain) or args.post_grain < 0 or args.post_grain > 25:
         print(f"Error: --post-grain must be in 0..25 (got {args.post_grain})", file=sys.stderr)
@@ -839,11 +913,20 @@ def main(argv: Optional[List[str]] = None) -> int:
     if setup_fn is not None:
         setup_fn(width, height, args.duration, args.fps, ctx)
 
+    freeze_streaks: List[Tuple[float, float, float]] = []
+    if args.freeze_check:
+        freeze_streaks = run_freeze_check(
+            render_fn, args.duration, width, height, ctx, max_freeze=args.max_freeze
+        )
+
     if args.contact_sheet:
         elapsed = render_contact_sheet(
             render_fn, args.contact_sheet, args.duration, args.fps, width, height, ctx, scene_label
         )
         print(f"[contact-sheet] {args.contact_sheet} (9 frames, 3x3) in {elapsed:.2f}s")
+
+    if args.strict and freeze_streaks:
+        return 1
 
     if args.out:
         n_frames, elapsed = render_video_pipe(

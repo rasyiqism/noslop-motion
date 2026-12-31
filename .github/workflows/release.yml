@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Pillow for freeze-check tests
+        run: python3 -m pip install --quiet pillow
+
       - name: Verify repository and build release zip archives
         run: python3 .github/scripts/verify_repo.py --build-zips dist
 

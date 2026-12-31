@@ -48,6 +48,9 @@ If ANY trigger appears in `qa_sheet.jpg`, the video **cannot** proceed to full M
 - **Karaoke Subtitle Wall / PPT Text Wall:** Giant word-by-word text slabs repeating the VO sentence, OR `> 6-8` word canvas sentences/bullets when subtitles already carry the spoken explanation (double-reading fatigue).
 - **Wireframe Minimalism / Flowchart Slop:** Thin `1px` outlined boxes + bare `[A] <-> [B]` flowchart arrows + flat untextured voids pretending to be "minimalist motion graphics", repeated rigid header-bar chrome across every act, or an anti-climactic `90%` blank outro card. On videos `> 90s`, failing to mix in rich assets (archival photos, screenshots, illustrations, 2.5D depth, or bold textured shapes) is an immediate **REVISE**.
 - **PPT Appear-Stack / Zero-Reaction Beat:** Treating `L01 - L16` as empty parking lots filled one-by-one (*appear -> pause -> appear -> wipe*) with zero *Kick, Swap, Morph, Split, Absorb, Dive,* or *Strike/Peel* reactions.
+- **Entrance-Then-Freeze / Missing Secondary Action:** Elements animate only during the first `< 1.0s`, then freeze dead `>= 2.0s` (`[FREEZECHECK]` WARN/FAIL) with zero secondary action (sway, drift, boil, parallax, camera push-in).
+- **Sticker-Box / PPT Shape Layout:** Repeating floating rectangular image/illustration/screenshot boxes centered inside solid color backgrounds instead of *Full-Bleed Worlds*, *Cutout Silhouettes*, *2.5D Text-Subject Overlap*, or *Irregular/Torn/Iris Masks*.
+- **Flat-2D Poster (Zero Depth / Camera):** Zero parallax, zero virtual camera re-framing, and zero dynamic lighting/shadow hierarchy across multiple consecutive shots.
 - **Dead Opening Frame (`t = 0.00s`):** Blank screen, slow fade-in from black, or tiny unreadable logo hold.
 
 ---
@@ -62,7 +65,7 @@ Pair the binary Negative Triggers above with a **numeric balance score** so fram
 | **2. Scale Hierarchy** | Every object/word same medium size (flat visual priority) | Clear hero vs label, slight crowding | Unmistakable dominant hero (`35-60%`) + crisp secondary + quiet meta |
 | **3. Whitespace vs Density** | Either `90%` empty dead void OR jammed wall-to-wall | Clears `>= 30%` breathing room on most panels | Purposeful negative space (`Ma`) alternating with rich focal density |
 | **4. Color Balance (`60-30-10`)** | Muddy flat monotony or screaming multi-neon clash | Ground/ink/accent separation holds | Crisp polarity shifts across acts; accent reserved strictly for meaning |
-| **5. Rhythm & Beat Balance** | Uniform `5/5/5` PPT cadence, static `40s` hold, or nonstop chaos | Varied scene lengths with basic beat shifts | `Fast-Fast-Hold` contrast, rapid bursts balanced by clean reading holds |
+| **5. Rhythm & Beat Balance** | Uniform `5/5/5` PPT cadence, `Entrance-Then-Freeze` dead hold `>= 2.0s`, or nonstop chaos | Varied scene lengths with basic beat shifts | `Fast-Fast-Hold` contrast, seamless continuity, alive secondary action, `0` dead freezes |
 | **6. Audio & VO Balance** | Clipped, robotic dry silence, or BGM masking speech | Clean `-14 LUFS`, intelligible VO | `-14 LUFS / -1.0 dBTP`, carved vocal pocket, warm room tone, tight hit sync |
 
 **Pass Threshold:** Overall average **`>= 4.0 / 5.0`** and **zero dimensions `< 3`**. Any score of `1` or `2` forces a targeted revision before `SHIP`.
@@ -91,6 +94,10 @@ Run automated DOM, grain, and dropout verification alongside the Blind Visual Cr
   3. **Reading Speed Floor:** Any `>= 5`-word text block that disappears faster than **`4.2 words/sec`** (hard fail floor; keep comfortable reading speed at `<= 3.5 words/sec` per `preflight_check.py`).
   Prints `[READCHECK]` diagnostics (and exits `1` on violations when paired with `--strict`).
 - **Fast FFmpeg Post-Encode Film Grain (`--post-grain <0..25>`):** Supported in both `scripts/render.mjs` and `scripts/render_py.py` (default `0`; recommended tactile print range `4 - 10`). Applies temporal film grain (`noise=alls=<N>:allf=t` with `-tune grain`) inside FFmpeg during encode rather than slowing down browser frame capture.
+- **Dead-Freeze / Entrance-Then-Freeze Check (`--freeze-check` in `scripts/render_py.py`):** Samples frames every `0.5s` at `160x90` grayscale using Pillow only (zero extra dependencies), reporting `[FREEZECHECK] WARN` on any consecutive static streak `>= 2.0s` (override via `--max-freeze <sec>`; exit `1` with `--strict`).
+  ```bash
+  python3 scripts/render_py.py --scene scene.py --duration 30 --contact-sheet qa_sheet.jpg --freeze-check --strict
+  ```
 - **Automatic Post-Render `blackdetect` Verification:** Both `scripts/render.mjs` and `scripts/render_py.py` automatically scan every finished `.mp4` with FFmpeg `blackdetect` (`d=0.25:pix_th=0.01`), printing `[QA] blackdetect: 0 unintended black segments` or warning on any black dropout `>= 0.25s` (pass `--allow-black` only when a deliberate black hold is scripted).
 
 ```bash
@@ -106,7 +113,7 @@ Never write hollow checkboxes like `[x] Zero slop`. Always report measured evide
 Recipe: Base [#XX] + Flavor [#YY] | Master: [MNN] | Motion: [MGNN] | Layout: [L04->L01->L12->L02] | Transitions: [T02->T01->T06] | Light/Tex: [LT06/TX01]
 Density: <N> macro scenes / <M> intra-scene beats (<X>% evolution, <S>s/beat avg) | Script Map: <Bab/Paragraf/Kalimat/Keyword> | Heavy wipes: <K> (<R>/30s) | Beats: [B01/B03/B05/B07...]
 Preflight: EXIT 0 (0 errors, 0 warnings, --strict)
-Render Audits: [READCHECK] 0 clipping / 0 safe-zone / 0 speed warnings | [QA] blackdetect: 0 unintended black segments
+Render Audits: [READCHECK] 0 clipping / 0 safe-zone / 0 speed warnings | [FREEZECHECK] 0 dead freezes >= 2.0s | [QA] blackdetect: 0 unintended black segments
 Blind Critic: PASS (0 negative triggers, Mute Test PASS, 1 revision applied: <what changed>)
 Balance: <avg>/5.0 (Spatial: <n>, Scale: <n>, Space: <n>, Color: <n>, Rhythm: <n>, Audio: <n>)
 Audio/VO: <LUFS> integrated, <dBTP> true peak, +<dB> VO headroom
