@@ -115,3 +115,33 @@ Every clip assembled by `scripts/vo_assemble.py` passes through a deterministic 
    ```
    Target **`+8 to +10 dB` vocal headroom** above the ducked groove bed so speech stays effortless on phone speakers.
 5. **Final Delivery Master (`-14 LUFS`):** Target **`-14 LUFS`** integrated loudness (`-1.0` to `-1.5 dBTP` true peak) on the final video master for YouTube, Reels, Shorts, and desktop playback.
+
+---
+
+## 6. Studio AI / TTS Voice Mastering Chain (Anti-Robotic)
+
+When polishing AI/TTS narration in a DAW or FFmpeg post-pass, follow this exact signal order:
+
+`Pitch Shift (Optional) -> Parametric EQ -> De-Esser -> Compressor -> True Peak Limiter`
+
+### A. Pitch & Formant Adjustment (Optional)
+- Shift **`-0.5` to `-1.0` semitone** for heavier editorial authority, or **`+0.5` semitone** for a lighter, relaxed read.
+- **Hard cap:** never exceed `+-1.5` semitones (preserves natural consonant articulation).
+- Always enable **Formant Preservation (ON)** so the voice does not turn muffled or chipmunk-like.
+
+### B. Parametric EQ (Remove Boxy / Metallic AI Edge)
+
+| Band / Filter | Frequency | Gain | Q / Slope | Purpose |
+|---|---|---|---|---|
+| **High-Pass Filter (HPF)** | `80 Hz` (male) / `100 Hz` (female) | - | `12 - 18 dB/oct` | Trim unneeded sub-rumble and low-end mud |
+| **Low-Mid (Warmth)** | `180 - 250 Hz` | `+1.5` to `+2.5 dB` | `Q 1.2 - 1.5` | Add studio-mic vocal weight and chest warmth |
+| **Mid (Boxy / Can Cut)** | `400 - 500 Hz` | `-2.0` to `-3.0 dB` | `Q 2.0 - 3.0` | Cut closed/tinny synthetic resonance |
+| **Upper-Mid (Harshness)** | `2.5 - 3.5 kHz` | `-1.5` to `-2.5 dB` | `Q 2.5 - 3.5` | Soften piercing metallic AI sibilance |
+| **High Shelf (Air)** | `10 - 12 kHz` | `+1.0` to `+1.5 dB` | `Q 0.7` | Add breath/clarity without harshness |
+
+### C. Dynamics, Limiter & Room Tone
+- **De-Esser:** Target **`5.5 - 7.5 kHz`**, `Split-Band` mode, **`-3` to `-6 dB`** gain reduction on harsh `s`/`sy`/`c` consonants.
+- **Compressor:** Ratio **`2.5:1 - 3:1`**, **`-2` to `-4 dB`** gain reduction, Attack **`15 - 25 ms`**, Release **`80 - 120 ms`** (or Auto), Makeup Gain **`+2` to `+4 dB`**.
+- **True Peak Limiter:** Ceiling **`-1.0 dBTP`**, integrated target **`-14 LUFS`** (keep peak reduction within `1 - 2 dB`).
+- **Room Tone Bed:** Lay a quiet, constant room-tone ambience under narration at **`-45` to `-50 dB`** to eliminate sterile digital silence between sentences.
+- **Manual Breath Rhythm:** Break uniform automated gaps; leave slightly longer breath pauses right before key reveals or numbers.

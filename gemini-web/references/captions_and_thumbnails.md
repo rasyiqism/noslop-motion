@@ -43,3 +43,11 @@ The opening frame (`t = 0.00s`) and uploaded cover image share one job: read cle
   - **YouTube `16:9`:** `1280x720` JPG/PNG (`< 2 MB`), keep text away from bottom-right timestamp badge (`160x64px`).
   - **Reels / TikTok / Shorts `9:16`:** `1080x1920`, keep all critical cover text inside the **centered `1080x1350` (`4:5`) / `1080x1080` (`1:1`) crop** so profile grid thumbnails never slice off words!
 - **Banned Thumbnail Slop:** Shocked open-mouth faces with 4 glowing red arrows, 5+ floating badges/stickers, illegible full-page UI screenshots, or generic purple neon sparkles.
+
+---
+
+## 3. Platform Upload Metadata & Compliance (Full-AI / Hybrid Videos)
+
+- **Altered or Synthetic Content Disclosure:** Enable the platform's synthetic-content label (YouTube / TikTok / Meta) whenever AI-generated visuals or audio could realistically be mistaken for real-world events, locations, or real people.
+- **Honest Title & Thumbnail Alignment:** Ensure the title and cover frame reflect verified content inside the video (`FACTS.md`), with zero misleading clickbait claims.
+- **Anti-Template Variation Across Episodes:** Vary opening hooks, chapter count, structure, and color-grade identity across uploads so your channel does not read like mass-produced automated templates.

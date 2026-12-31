@@ -2,6 +2,15 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.13.0] - 2026-12-31
+
+Added studio-grade **AI/TTS Voice Mastering**, **BGM Mixing & Sidechain Ducking**, NLE quick recipes (DaVinci Fairlight, Premiere Pro, CapCut), final mix level targets, and **Altered/Synthetic Content** upload compliance.
+
+### Audio Mastering & Post-Production Playbook
+- **`references/vo_directing.md`:** Added Section 6 (**Studio AI/TTS Voice Mastering Chain**: `Pitch Shift +-0.5..1.0 st Formant ON -> Parametric EQ -> De-Esser -> Compressor -> True Peak Limiter`, exact EQ table, `-45..-50 dB` room tone bed, manual breath rhythm).
+- **`references/sound_architecture.md`:** Added Section 6 (**BGM Mixing Chain**, **Vocal Pocket `1.5-3.0 kHz` EQ**, `<120 Hz` mono + `115-125%` stereo width, Glue Compressor, **Sidechain Ducking table**, DaVinci/Premiere/CapCut recipes, and Final Mix Level Targets summary).
+- **`references/captions_and_thumbnails.md`:** Added Section 3 (**Platform Upload Metadata & Compliance**: Altered/Synthetic Content disclosure, honest title/thumbnail alignment, cross-episode structural variation).
+
 ## [1.12.0] - 2026-12-31
 
 Added **`references/asset_sourcing.md`**, establishing a clear **5-Channel Asset Sourcing Matrix** and compositing playbook for mixing coded graphics, AI-generated imagery, real archival photos, primary-source screenshots, and B-roll footage.

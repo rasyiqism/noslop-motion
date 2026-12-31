@@ -65,3 +65,46 @@ In addition to `groove` beds and one-shot `hits`, `scripts/audio_synth.py` inclu
   - `pad`: Warm sustained harmonic chord/drone layer for breathing holds.
 - **Low-End Balance Rule (`20 - 120 Hz` Mud Guard):** `scripts/audio_synth.py` measures `20 - 120 Hz` RMS against `120 - 8000 Hz` midband RMS on the musical bed before final mixdown, gently attenuating sub-bass whenever `20 - 120 Hz` exceeds **`<= -2 dB`** relative to midband. Keep bass presence audible via upper harmonics (`120 - 360 Hz`) rather than sub buildup that muddies voiceover.
 - **Frame-Accurate Hit Verification (`--cue-check`):** Run `python3 scripts/audio_synth.py --cues cues.json --cue-check timeline_events.json --out audio.wav` to verify visual beat timestamps (`[{"t": ...}]` or `{"events": [{"t": ..., "require_sync": true}]}`) against audio `hits` and `notes`. Reports max drift in `ms` and exits `1` if any `require_sync` event drifts beyond **`<= 45ms`** (1 frame at `24fps`).
+
+---
+
+## 6. BGM Mixing, Sidechain Ducking & Final Level Targets
+
+Use this signal order when mixing background music (BGM) under AI/TTS narration:
+
+`BGM EQ (Mid/Side or Parametric) -> Stereo Width / Imaging -> Glue Compressor -> Sidechain Ducking`
+
+### A. BGM Cleanup EQ (Carve the Vocal Pocket)
+
+| Band / Filter | Frequency | Gain | Q / Slope | Mode | Purpose |
+|---|---|---|---|---|---|
+| **High-Pass Filter (HPF)** | `40 - 60 Hz` | - | `12 dB/oct` | Stereo | Cut wild sub-bass rumble |
+| **Low-Mid Clean** | `200 - 300 Hz` | `-1.5` to `-2.5 dB` | `Q 1.5` | Mid / Stereo | Prevent low-mid buildup colliding with VO warmth |
+| **Vocal Pocket (Key)** | `1.5 - 3.0 kHz` | `-2.5` to `-3.5 dB` | `Q 1.0 - 1.5` | **Mid** | Carve center space so VO articulation cuts through cleanly |
+| **High Cut / Low-Pass** | `12 - 15 kHz` | - | `6 - 12 dB/oct` | Stereo | Reduce cymbal/hi-hat clash with VO air & de-esser |
+
+### B. Stereo Imaging & Glue Compressor
+- **Stereo Width / Imaging:** Lock **`< 120 Hz` to `0%` (Mono)** for rock-solid bass stability. Above **`> 300 Hz`**, widen stereo image gently to **`115% - 125%`** (`+15%` to `+25%`). Always check mono phase compatibility.
+- **Glue Compressor:** Ratio **`2:1 - 3:1`**, **`-2` to `-3 dB`** gain reduction, Attack **`20 - 40 ms`**, Release **`150 - 250 ms`** (or Auto), Makeup Gain **`0 dB`**.
+
+### C. Sidechain Ducking Parameters (Triggered by VO Track)
+
+| Parameter | Target Range | Technical Reason |
+|---|---|---|
+| **Threshold** | `-24` to `-18 dB` | Consistent `-4` to `-6 dB` GR as soon as VO speaks |
+| **Ratio** | `3:1 - 4:1` | Clear dip without burying the musical groove |
+| **Attack** | `15 - 30 ms` | Drops instantly on first syllable |
+| **Release** | `350 - 600 ms` | Returns smoothly in pauses (avoids pumping) |
+| **Hold (optional)** | `150 - 250 ms` | Keeps bed tucked across short intra-phrase breaths |
+| **Knee** | `Soft (4 - 6 dB)` | Natural volume transition curve |
+
+### D. Quick NLE / DAW Implementation
+- **DaVinci Resolve (Fairlight):** On A1 (VO) Dynamics, enable `Send`. On A2 (BGM) Dynamics Compressor, enable `Listen` (sidechain) and apply the table above.
+- **Adobe Premiere Pro:** In Essential Sound, tag VO as `Dialogue` and BGM as `Music`. Enable `Ducking` -> `Duck against: Dialogue`, Sensitivity `5 - 6`, Reduce by `-12` to `-18 dB`, Fades `400 - 600 ms`, click `Generate Keyframes`.
+- **CapCut Desktop:** Place manual volume keyframes at sentence boundaries with `0.4 - 0.6s` ramps, dipping from `-16 dB` baseline to **`-26 dB`** while VO is active.
+
+### E. Final Mix Level Targets Summary
+- **VO / Narration (post-limiter):** **`-14 LUFS`** integrated, **`-1.0 dBTP`** ceiling.
+- **BGM (Intro / no VO):** **`-14` to `-18 dB`**.
+- **BGM (under active VO):** **`-22` to `-26 dB`** (ducked via sidechain).
+- **Room Tone / Ambience:** **`-45` to `-50 dB`** constant floor.
