@@ -2,6 +2,14 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.19.1] - 2026-12-31
+
+Upgraded 3 more Priority-1 plates in `assets/styles/` (`640x420`, rendered at 2x Retina via headless Chrome HTML/SVG/Canvas using bundled offline OFL fonts):
+- `042_minimalism.jpg` (Ellsworth Kelly / Donald Judd inspired gallery minimalism on cotton rag grain).
+- `143_double_exposure.jpg` (smooth anatomical profile silhouette housing moonlit misty mountains & layered pine forest).
+- `146_broadcast_news_pkg.jpg` (aerial container-port night canvas, crisp signal-red broadcast chyron, ticker, and Cape detour inset map).
+- Only 2 Priority-1 plates remain pending image-generator quota reset (`04:18 WIB`): `136_hyperpop_plastic3d.jpg` and `m08_hayao_miyazaki.jpg`.
+
 ## [1.19.0] - 2026-12-31
 
 Regenerated **9 of the 14 Priority-1 weak procedural plates** in `assets/styles/` (`640x420` JPEG q88, visually verified one-by-one) replacing primitive placeholder graphics with gallery/studio-grade references:
