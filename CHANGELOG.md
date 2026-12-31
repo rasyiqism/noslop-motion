@@ -2,6 +2,15 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.14.0] - 2026-12-31
+
+Added the **Anti-Wireframe & Long-Video Richness Gate** so agents cannot game strict text/slop checks by outputting bare `1px` outlined boxes, `[A] <-> [B]` flowcharts, and flat untextured voids on multi-minute videos.
+
+### Visual Richness & Anti-Wireframe Enforcement
+- **`references/critic_rubric.md`:** Added **`Wireframe Minimalism / Empty-Box Syndrome`** trigger to the Blind Visual Critic prompt and Negative Visual FAIL Triggers (flags bare `1px` box-and-arrow flowcharts, repeated identical per-act chrome, and `90%` blank outros).
+- **`references/asset_sourcing.md`:** Added Section 5 (**Long-Video Richness Gate `> 90s`**): mandates mixing `2 - 3` asset channels (`Coded` + archival public-domain photos / primary-source screenshots / graded editorial illustrations / 2.5D depth) and bans flowchart/wireframe shortcuts.
+- **`SKILL.md` & Package Sync:** Wired `Zero Wireframe Minimalism` into Step 4 Anti-Slop Motion Gate, rebuilt `gemini-web/` (`71` files `< 100`).
+
 ## [1.13.0] - 2026-12-31
 
 Added studio-grade **AI/TTS Voice Mastering**, **BGM Mixing & Sidechain Ducking**, NLE quick recipes (DaVinci Fairlight, Premiere Pro, CapCut), final mix level targets, and **Altered/Synthetic Content** upload compliance.

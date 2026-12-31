@@ -46,3 +46,18 @@ Drop every external asset (`Channels 2, 3, 4, 5`) through this **4-step integrat
 - **Zero Watermarks & Resolution Floor:** Reject any image with visible watermarks or `< 800px` wide when displayed full-bleed on `1080p`.
 - **Single-Style Consistency for AI Assets:** When mixing multiple AI-generated plates in one video, keep identical lighting vector, palette hex codes, line weight, and medium keywords across every prompt so shots feel directed by one artist.
 - **Consistent Credit Label (Subtle, Safe-Zone Safe):** Place source credit (`Sumber: Dai et al., Management Science, 2014`) in small crisp mono type *inside* safe zones (`>= 380px` above bottom edge on `9:16`).
+
+---
+
+## 5. Long-Video Richness Gate (`> 90s`, Anti-Wireframe Law)
+
+LLMs often pass `--strict` preflight checks by taking the cheapest visual shortcut: drawing **100% thin `1px` outlined boxes, bare `[A] <-> [B]` flowchart arrows, and flat solid colors**. That looks like an unfinished HTML wireframe, not a finished video essay.
+
+For any video longer than **`90 seconds`**:
+- **Minimum 2 - 3 Asset Channels Required:** Combine `Channel 1 (Coded / Procedural)` with at least **1 - 2 richer visual channels**:
+  - Named thinkers, historical figures, places, or events -> pull real public-domain **archival photos** (`Channel 3`, e.g., Wikimedia Commons / Openverse) with duotone grading + paper grain + 2.5D cutout parallax.
+  - Studies, quotes, news claims -> crop real **primary-source screenshots** (`Channel 4`) with `B02` highlighter sweep + `#camera` push-in.
+  - Abstract concepts without archival photography -> generate **consistent editorial spot illustrations** (`Channel 2`) or bold multi-plane 2.5D layered compositions (`references/depth_and_25d.md`).
+- **Ban Flowchart Boxes & Bare 1px Wireframes:** Replace `[Word A] <-> [Word B]` box diagrams and stick-thin scales with **solid geometric mass, expressive scale contrast, real data curves/axes, and kinetic type acting out meaning (`MG02`, `MG05`)**.
+- **Break Identical Chrome Across Acts:** Do not stamp the exact same tiny header bar + outlined center box + dark subtitle strip across every chapter for 6 minutes. Vary framing (`L01 - L16`), visual density, and outro punch.
+- **No Anti-Climactic Empty Outro:** Never end a multi-minute video with a tiny icon and URL floating in a `90%` blank void. Land on a bold graphic lockup or callback visual anchor.
