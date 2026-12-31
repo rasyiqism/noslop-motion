@@ -2,6 +2,10 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.18.3] - 2026-12-31
+
+Moved `examples/showcase/` to top-level `showcase/` so `examples/` contains strictly technical harness templates and updated links in `README.md` and `SKILL.md`.
+
 ## [1.18.2] - 2026-12-31
 
 Added **`examples/FACTS_example.md`** and clarified in `README.md` that `FACTS.md` is a per-project evidence log created beside each video project.

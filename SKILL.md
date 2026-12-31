@@ -53,4 +53,4 @@ Before writing code, declare both lines:
 
 ## Examples (Technical Harnesses Only)
 
-Showcase outputs (`examples/showcase/*.mp4`) and example files (`examples/*`) are demonstrations, never reusable templates. Cook every video fresh from the 13 shelves.
+Showcase outputs (`showcase/*.mp4`) and example files (`examples/*`) are demonstrations, never reusable templates. Cook every video fresh from the 13 shelves.
