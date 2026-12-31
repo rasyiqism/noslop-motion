@@ -2,6 +2,15 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.10.0] - 2026-12-31
+
+Added dedicated **2.5D Depth Stack, Multi-Plane Camera & Isometric Systems** documentation, deterministic JS/Python helpers, 6 engine-agnostic 2.5D production recipes, and a new procedural reference diagram (`assets/diagrams/depth_stack_25d.jpg`).
+
+### 2.5D Architecture & Assets
+- **`references/depth_and_25d.md`:** 5-Plane Depth Stack (`P0` to `P4`), perspective scale compensation (`zScaleComp`), deterministic `apply25DCamera()` multi-plane rig, pure-Python/Canvas haze blend fallback, 6 production 2.5D recipes (Paper-Cut Lightbox, 2.5D Photo Projection, Exploded Isometric/Axonometric, Editorial Card/UI Space, Pop-Up Cardstock Fold, Grease Pencil/HD-2D Hybrid), global cast-shadow grounding rules, Tier 3/4 engine notes, and Anti-Slop 2.5D Gate.
+- **`assets/diagrams/depth_stack_25d.jpg` (`1600x960`, CC0):** Side-view 5-plane Z-stack frustum, parallax velocity bar chart, 30deg exploded isometric slabs, and grounding/anti-slop rules. Total verified assets: `278` -> **279 JPGs** (`23` docs in `references/`).
+- **Cross-links & Gemini Web Build:** Synced `SKILL.md`, `README.md`, `references/motion_and_transitions.md`, `assets/ATTRIBUTION.md`, `gemini-web/`, and both distribution zips.
+
 ## [1.9.0] - 2026-12-31
 
 Added **Narrative-to-Visual Alignment**, **Keyword-to-Beat Decomposition**, and **3-Tier Motion Hierarchy** (distinguishing continuous motion graphics from slow film cuts and choppy PPT slide decks), plus 2 new procedural reference diagrams and 3 backward-compatible `preflight_check.py` density warnings.

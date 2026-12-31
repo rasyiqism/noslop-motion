@@ -102,7 +102,7 @@ Apply transforms to a single `#camera` container inside `#stage-wrap` so the who
 
 - **Slow Push-In:** `scale(lerp(1.0, 1.06, p))` over 4-6 seconds to build quiet tension on a hold.
 - **1-Frame Punch-Zoom:** Jump `scale(1.0 -> 1.08)` on a beat hit, then decay back to `1.0` over `0.25s` (`easeOutExpo`).
-- **3-Layer Parallax:** Move background layer `0.25x`, midground `0.6x`, foreground `1.0x` along X/Y during pans (`Ukiyo-e`, `Saul Bass`, `Blueprint`).
+- **3-Layer Parallax:** Move background layer `0.25x`, midground `0.6x`, foreground `1.0x` along X/Y during pans (`Ukiyo-e`, `Saul Bass`, `Blueprint`). For full 5-plane `Z`-stack, isometric projection, and 2.5D photo/diorama recipes, see `references/depth_and_25d.md`.
 - **Framing Shift (Rack-Pan):** Pan `#camera` cleanly from left column (`translateX(0)`) to right column (`translateX(-480px)`) to reveal an answer without cutting away.
 
 ---

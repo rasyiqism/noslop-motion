@@ -7,7 +7,7 @@ description: Code-native anti-slop motion graphics and animation cooking engine 
 
 ## Overview
 
-A portable, engine-agnostic **art direction & cooking engine** packaged specifically for **Gemini Web (`gemini.google.com`)** and Chrome-less Python sandboxes. Its **13-shelf pantry** contains all 160 visual art styles, 50 master artists, 56 character systems, 12 motion choreography schools, 16 layout blueprints, 16 transitions, 12 intra-scene keyword beats, 12 lighting setups, 12 surface finishes, and 278 verified visual plates consolidated into **33 crisp contact-sheet boards (`assets/boards/*.jpg`)**.
+A portable, engine-agnostic **art direction & cooking engine** packaged specifically for **Gemini Web (`gemini.google.com`)** and Chrome-less Python sandboxes. Its **13-shelf pantry** contains all 160 visual art styles, 50 master artists, 56 character systems, 12 motion choreography schools, 16 layout blueprints, 16 transitions, 12 intra-scene keyword beats, 5-plane 2.5D depth stack, 12 lighting setups, 12 surface finishes, and 279 verified visual plates consolidated into **34 crisp contact-sheet boards (`assets/boards/*.jpg`)**.
 
 **Core principle:** Typography, silhouette, and geometry are the structure; surfaces are physical or hard-edged; pacing breathes (`Fast-Fast-Hold`); and motion is mechanical or stepped (never floating glass cards, plastic PBR sheen, aimless 360 orbits, or `opacity` fade-ups).
 
@@ -27,7 +27,7 @@ A portable, engine-agnostic **art direction & cooking engine** packaged specific
 | **10. SVG & Code Primitives** | `references/svg_motif_bank.md` + `references/code_primitives.md` | Sharp geometric SVG motifs + 10 deterministic algorithms (plotter flow, Op Art, Girih, Bayer dither, ASCII, Risograph, Molnar grid, Tufte sparkline) |
 | **11. Master Artists (50)** | `references/50_master_artists.md` + `assets/boards/` | 50 legendary motion directors, graphic designers & visual masters (`masters_board_01..04.jpg` + text recipes) |
 | **12. Character Systems (56)** | `references/character_rigging.md` + `assets/boards/` | 22 code-native 2D rigs (`C01-C22`) + 10 3D/DCC archetypes (`C23-C32`) + 8 master styles (`C33-C40`) + 16 game/streaming/hybrid pipelines (`C41-C56`) (`characters_board_01..04.jpg`) |
-| **13. Engine Adapters & Motion Bible** | `references/engine_adapters.md` + `references/motion_bible.md` + `examples/motion_bible_example.json` | Backend playbooks across HTML/Canvas, Python Pillow (`scripts/render_py.py`), Remotion, Manim, Three.js, Babylon.js, Blender, Unreal, Godot 4 + series `motion_bible.json` tokens |
+| **13. Engine Adapters, 2.5D & Motion Bible** | `references/engine_adapters.md` + `references/depth_and_25d.md` + `assets/boards/depth_stack_25d.jpg` + `references/motion_bible.md` + `examples/motion_bible_example.json` | Backend playbooks across HTML/Canvas, Python Pillow (`scripts/render_py.py`), Remotion, Manim, Three.js, Babylon.js, Blender, Unreal, Godot 4, **5-Plane 2.5D Depth Stack**, + series `motion_bible.json` tokens |
 
 ## Step 1: Cook a Fresh Recipe (Before Writing Code)
 

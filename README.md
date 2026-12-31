@@ -1,6 +1,6 @@
 # noslop-motion
 
-Code-native, engine-agnostic anti-slop motion graphics skill for AI coding agents. Zero canned presets: 280 raw visual, master, character, choreography, and narrative-density ingredients.
+Code-native, engine-agnostic anti-slop motion graphics skill for AI coding agents. Zero canned presets: 281 raw visual, master, character, choreography, 2.5D, and narrative-density ingredients.
 
 ## Flagship Showcase
 
@@ -28,7 +28,7 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 
 ## What's Inside
 
-13 creative pantry shelves (**22 reference docs** in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and **278 verified visual reference JPGs**.
+13 creative pantry shelves (**23 reference docs** in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and **279 verified visual reference JPGs**.
 
 ### Pantry Shelves & Verified Assets
 
@@ -42,9 +42,9 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 | **Explainer, SVG & Code Primitives** | `references/explainer_primitives.md`, `svg_motif_bank.md`, `code_primitives.md` | Stepped charts, timelines, node-flow diagrams, sharp SVG motifs, 10 deterministic Canvas/JS algorithms |
 | **Typography & Offline Fonts** | `references/typography_pantry.md` + `assets/fonts/` | 3 bundled SIL OFL 1.1 offline font families (`Space Grotesk`, `Instrument Serif`, `Space Mono`) via `assets/fonts/fonts.css`, plus leading/tracking ratios |
 | **Palettes, Lighting & Surface Finishes** | `references/color_palettes.md`, `lighting_and_atmosphere.md`, `surface_and_textures.md` | 14 WCAG AA hex palettes (`P01`-`P14`, 60-30-10), 12 Lighting Setups (`LT01`-`LT12`) + Anti-Slop Lighting Gate, 12 Surface/Texture Recipes (`TX01`-`TX12`) |
-| **Audio, VO, Adapters & Motion Bible** | `references/vo_directing.md`, `sound_architecture.md`, `engine_adapters.md`, `motion_bible.md`, `scripts/`, `examples/` | Anti-slop VO directing & assembler, BPM/energy arc sound design, 4-tier engine playbooks, multi-episode `motion_bible_example.json`, 9 procedural SFX + 5 grooves + `--vo` auto-ducking |
+| **Audio, VO, 2.5D, Adapters & Motion Bible** | `references/vo_directing.md`, `sound_architecture.md`, `depth_and_25d.md`, `engine_adapters.md`, `motion_bible.md`, `scripts/`, `examples/` | Anti-slop VO directing & assembler, BPM/energy arc sound design, **5-Plane 2.5D Depth Stack** + isometric & 6 recipes (`depth_stack_25d.jpg`), 4-tier engine playbooks, multi-episode `motion_bible_example.json`, 9 procedural SFX + 5 grooves + `--vo` auto-ducking |
 
-Total verified visual assets: **278 JPGs** (`158` styles + `31` masters + `34` characters + `12` motion storyboards + `16` layout wireframes + `12` lighting setups + `12` texture swatches + `1` camera shot-scale diagram + `2` narrative/density diagrams) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
+Total verified visual assets: **279 JPGs** (`158` styles + `31` masters + `34` characters + `12` motion storyboards + `16` layout wireframes + `12` lighting setups + `12` texture swatches + `1` camera shot-scale diagram + `3` narrative/density/2.5D diagrams) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
 
 ### Bundled Pipeline Scripts
 
