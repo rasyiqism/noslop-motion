@@ -2,6 +2,10 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.18.4] - 2026-12-31
+
+Merged `assets/masters/*.jpg` (31 master-artist technique plates, `m01..m47_*.jpg`) into `assets/styles/` (`158` styles + `31` masters = `189` plates in one unified folder; `assets/layouts/` stays separate as wireframe grids), updated all references (`SKILL.md`, `README.md`, `LICENSE`, `references/50_master_artists.md`, `assets/ATTRIBUTION.md`), and rebuilt `gemini-web/`.
+
 ## [1.18.3] - 2026-12-31
 
 Moved `examples/showcase/` to top-level `showcase/` so `examples/` contains strictly technical harness templates and updated links in `README.md` and `SKILL.md`.

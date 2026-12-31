@@ -1,6 +1,6 @@
 # 50 Master Artists, Designers & Motion Directors (Technique Pantry)
 
-Masters `M01` through `M30` plus `M47` (`m47_shigeo_fukuda.jpg`) each have an individual verified visual technique JPG in `assets/masters/<Asset>` (31 verified JPGs total, listed verbatim in the `Asset` column below). The remaining 19 masters (`M31-M46`, `M48-M50`) are `*(text only)*` recipes (no JPGs). Load ONLY the 1-2 master JPGs you pick for your recipe.
+Masters `M01` through `M30` plus `M47` (`m47_shigeo_fukuda.jpg`) each have an individual verified visual technique JPG in `assets/styles/<Asset>` (31 verified JPGs total, listed verbatim in the `Asset` column below). The remaining 19 masters (`M31-M46`, `M48-M50`) are `*(text only)*` recipes (no JPGs). Load ONLY the 1-2 master JPGs you pick for your recipe.
 
 Art movements give you the **world and era**. Master creators give you a **concrete visual or motion technique** to apply in code or 3D.
 

@@ -24,12 +24,12 @@ All external visual reference JPGs listed below were sourced from Wikimedia Comm
 | `assets/characters/c41_live2d_vtuber.jpg` | File:Garnet Live2d - A Free libre Model.png (Garnet Live2D VTuber model by salmon-snake / Salmon Snake Games) | CC0 | https://commons.wikimedia.org/wiki/File:Garnet_Live2d_-_A_Free_libre_Model.png |
 | `assets/characters/c46_grease_pencil_25d.jpg` | Blender Open Movie *Hero* (2018) Grease Pencil 2.5D frame (Blender Studio) | CC BY 4.0 | https://studio.blender.org/films/hero/ |
 | `assets/characters/c52_stylized_pbr.jpg` | Blender Open Movie *Sprite Fright* (2021) stylized PBR characters frame (Blender Studio) | CC BY 4.0 | https://studio.blender.org/films/sprite-fright/ |
-| `assets/masters/m13_paul_rand.jpg` | File:Eye Bee M Rebus Logo.jpg (Paul Rand, 1981) | Public domain | https://commons.wikimedia.org/wiki/File:Eye_Bee_M_Rebus_Logo.jpg |
-| `assets/masters/m15_david_carson.jpg` | File:1970s fanzines (21224199545).jpg (distressed xerox cut-and-paste zine typography collage) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:1970s_fanzines_%2821224199545%29.jpg |
-| `assets/masters/m18_wassily_kandinsky.jpg` | File:Vassily Kandinsky, 1926 - Several Circles, Gugg 0910 25.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg |
-| `assets/masters/m20_mc_escher.jpg` | File:Impossible staircase.svg (Penrose impossible staircase) | Public domain | https://commons.wikimedia.org/wiki/File:Impossible_staircase.svg |
-| `assets/masters/m30_edward_tufte.jpg` | File:Minard.png (Charles Joseph Minard, 1869 *Carte Figurative*) | Public domain | https://commons.wikimedia.org/wiki/File:Minard.png |
-| `assets/masters/m47_shigeo_fukuda.jpg` | File:Romeo and Juliet1.jpg (cropped cleanly to right-page *Romeo and Juliet* figure-ground graphic) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Romeo_and_Juliet1.jpg |
+| `assets/styles/m13_paul_rand.jpg` | File:Eye Bee M Rebus Logo.jpg (Paul Rand, 1981) | Public domain | https://commons.wikimedia.org/wiki/File:Eye_Bee_M_Rebus_Logo.jpg |
+| `assets/styles/m15_david_carson.jpg` | File:1970s fanzines (21224199545).jpg (distressed xerox cut-and-paste zine typography collage) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:1970s_fanzines_%2821224199545%29.jpg |
+| `assets/styles/m18_wassily_kandinsky.jpg` | File:Vassily Kandinsky, 1926 - Several Circles, Gugg 0910 25.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg |
+| `assets/styles/m20_mc_escher.jpg` | File:Impossible staircase.svg (Penrose impossible staircase) | Public domain | https://commons.wikimedia.org/wiki/File:Impossible_staircase.svg |
+| `assets/styles/m30_edward_tufte.jpg` | File:Minard.png (Charles Joseph Minard, 1869 *Carte Figurative*) | Public domain | https://commons.wikimedia.org/wiki/File:Minard.png |
+| `assets/styles/m47_shigeo_fukuda.jpg` | File:Romeo and Juliet1.jpg (cropped cleanly to right-page *Romeo and Juliet* figure-ground graphic) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Romeo_and_Juliet1.jpg |
 | `assets/styles/039_swiss_style.jpg` | File:Josef Müller-Brockmann der Film.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann_der_Film.jpg |
 | `assets/styles/047_street_art_graffiti.jpg` | File:Graffiti aus der Hall of Fame in Ingolstadt.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Graffiti_aus_der_Hall_of_Fame_in_Ingolstadt.jpg |
 | `assets/styles/101_shin_hanga_twilight.jpg` | File:NDL-DC 2586549-15 Kawase Hasui S02.jpg (cropped to woodblock print) | Public domain | https://commons.wikimedia.org/wiki/File:NDL-DC_2586549-15_Kawase_Hasui_S02.jpg |
@@ -72,7 +72,7 @@ The following visual references were authored and rendered directly as local HTM
 | `assets/characters/c54_ragdoll_physics_bean.jpg` | Original studio-lit ragdoll physics bean characters tumbling with motion trail and soft shadows (640x400) | CC0 | Local synthetic reference render |
 | `assets/characters/c55_modular_parametric.jpg` | Original 6-variant modular parametric avatar customization sheet with swappable slots (640x440) | CC0 | Local synthetic reference render |
 | `assets/characters/c56_procedural_ik_creature.jpg` | Original silhouetted multi-jointed procedural IK spider creature with 2-bone solver labels (640x400) | CC0 | Local synthetic reference render |
-| `assets/masters/m14_paula_scher.jpg` | Original Public-Theater-style architectural typographic poster (homage to Paula Scher) | CC0 | Local SVG render (`m14_scher.html`) |
+| `assets/styles/m14_paula_scher.jpg` | Original Public-Theater-style architectural typographic poster (homage to Paula Scher) | CC0 | Local SVG render (`m14_scher.html`) |
 | `assets/styles/111_win95_desktop.jpg` | Original pixel-authentic HTML/CSS Windows 95 desktop reference render (640x420) | CC0 | Local synthetic reference render |
 | `assets/styles/119_vhs_analog_osd.jpg` | Original pixel-authentic HTML/Canvas VHS CRT + phosphor green OSD reference render (640x420) | CC0 | Local synthetic reference render |
 | `assets/styles/121_demoscene_amiga.jpg` | Original procedural HTML5 Canvas Amiga 64KB demoscene render (copper bars, 3D plasma-checkerboard tunnel, Boing Ball, sine scroller, 640x420) | CC0 | Local synthetic reference render |

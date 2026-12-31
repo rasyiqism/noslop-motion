@@ -28,7 +28,7 @@ The MIT License above applies to all original code, pipeline scripts, examples,
 and markdown documentation authored for noslop-motion. Bundled visual
 references and font binaries remain under their respective open licenses:
 
-- Visual reference images under `assets/styles/`, `assets/masters/`,
+- Visual reference images under `assets/styles/`,
   `assets/characters/`, and `assets/motion/` are distributed under CC0, Public
   Domain, CC BY, CC BY-SA, or GPLv3 licenses as documented per file in
   `assets/ATTRIBUTION.md`.

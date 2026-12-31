@@ -38,7 +38,7 @@ Before writing code, declare both lines:
 | **8. Palettes, Lighting & Surface** | `references/color_palettes.md`, `references/lighting_and_atmosphere.md` + `assets/lighting/`, `references/surface_and_textures.md` + `assets/textures/` | Picking palette polarity, lighting setup, and tactile texture |
 | **9. Video Copywriting** | `references/video_copywriting.md` | Deciding what belongs on canvas vs VO vs subtitles |
 | **10. SVG & Code Primitives** | `references/svg_motif_bank.md`, `references/code_primitives.md` | Writing deterministic geometric motifs and Canvas/JS algorithms |
-| **11. Master Artists (50)** | `references/50_master_artists.md` + `assets/masters/` | Adopting a master's composition/motion grammar |
+| **11. Master Artists (50)** | `references/50_master_artists.md` + `assets/styles/` (`m*.jpg`) | Adopting a master's composition/motion grammar |
 | **12. Character Systems (56)** | `references/character_rigging.md` + `assets/characters/` | Adding a 2D, 2.5D, or 3D character pipeline |
 | **13. Backends, 2.5D & Bible** | `references/engine_adapters.md`, `references/depth_and_25d.md` + `assets/diagrams/depth_stack_25d.jpg`, `references/motion_bible.md` | Targeting Remotion/Manim/3D/DCC, building 2.5D depth stacks, or series tokens |
 

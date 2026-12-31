@@ -43,7 +43,7 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 | Component | Location | Contents |
 |---|---|---|
 | **160 Art Styles** | `references/160_art_styles.md` + `assets/styles/` | 158 verified JPGs (`#001`-`#102`, `#105`-`#160`, `<= 640px`) + 2 text recipes (`#103`-`#104`) |
-| **50 Master Artists** | `references/50_master_artists.md` + `assets/masters/` | 31 verified JPGs (`M01`-`M30`, `M47`) + 19 text recipes covering film title, print, and motion masters |
+| **50 Master Artists** | `references/50_master_artists.md` + `assets/styles/` (`m*.jpg`) | 31 verified JPGs (`M01`-`M30`, `M47`) + 19 text recipes covering film title, print, and motion masters |
 | **56 Character Systems** | `references/character_rigging.md` + `assets/characters/` | 22 code-native 2D rigs (`C01`-`C22`), 10 3D/DCC archetypes (`C23`-`C32`), 8 master styles (`C33`-`C40`), 16 game/streaming/hybrid pipelines (`C41`-`C56`); 34 verified JPGs + 22 text recipes |
 | **12 Motion Schools, 16 Transitions & 12 Beats** | `references/motion_and_transitions.md` + `assets/motion/` | `MG01`-`MG12` choreography schools with 12 verified 3-beat storyboard JPGs, physics profiles, 16 transitions (`T01`-`T16`, Heavy vs Light split), 12 intra-scene keyword beats (`B01`-`B12`), and 2D `#camera` grammar |
 | **Pacing, Visual Storytelling & Framing** | `references/pacing_and_story.md`, `visual_storytelling.md`, `cinematography_and_editing.md`, `framing_and_formats.md` + `assets/layouts/` + `assets/diagrams/` | `Fast-Fast-Hold` rhythm, **3-Tier Motion Hierarchy** (Not Film, Not PPT), Density Budgets, Narrative-to-Visual Metaphor Matrix, Keyword-to-Beat decomposition, Mute Test, 16 Layout Blueprints (`L01`-`L16`), safe zones, captions & `160px` thumbnail anatomy |
