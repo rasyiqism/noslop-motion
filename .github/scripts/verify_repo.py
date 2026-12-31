@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""CI & Release verification script for noslop-motion (Python 3 stdlib only)."""
+from __future__ import annotations
+
+import pathlib
+import py_compile
+import re
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+ALLOWED_GW_EXT = {".md", ".py", ".html", ".json", ".txt", ".jpg"}
+
+
+def check_hygiene() -> None:
+    text_ext = {".md", ".py", ".mjs", ".js", ".css", ".html", ".json", ".txt", ".yml", ".yaml"}
+    bad: list[str] = []
+    for p in sorted(ROOT.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(ROOT)
+        if ".git" in rel.parts or "__pycache__" in rel.parts:
+            continue
+        if p.suffix.lower() not in text_ext:
+            continue
+        # Only enforce em/en-dash ban on docs/scripts we control (skip bundled OFL legal text)
+        if rel.name == "OFL_LICENSES.txt":
+            continue
+        raw = p.read_bytes()
+        if b"\r\n" in raw:
+            bad.append(f"CRLF line endings: {rel}")
+        txt = raw.decode("utf-8", errors="replace")
+        if "\u2014" in txt:
+            bad.append(f"Em dash (U+2014): {rel}")
+        if "\u2013" in txt:
+            bad.append(f"En dash (U+2013): {rel}")
+    if bad:
+        raise AssertionError("Hygiene check failed:\n  " + "\n  ".join(bad))
+    if list(ROOT.rglob("__pycache__")):
+        raise AssertionError("Found __pycache__ directories inside repository.")
+    print("[PASS] Hygiene: 0 CRLF, 0 em/en dashes, 0 __pycache__.")
+
+
+def check_python_compile() -> None:
+    scripts = sorted((ROOT / "scripts").glob("*.py")) + sorted((ROOT / "gemini-web/scripts").glob("*.py"))
+    assert scripts, "No Python scripts found."
+    with tempfile.TemporaryDirectory() as tmp:
+        for s in scripts:
+            out = pathlib.Path(tmp) / f"{s.stem}_{abs(hash(str(s)))}.pyc"
+            py_compile.compile(str(s), cfile=str(out), doraise=True)
+    print(f"[PASS] Python compile: {len(scripts)} scripts valid.")
+
+
+def check_preflight_suite() -> None:
+    pf = ROOT / "scripts/preflight_check.py"
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = pathlib.Path(tmp)
+        head = '<!doctype html><html><head><style>@font-face{font-family:X;src:local(Arial);}body{background:#f4f0e8;color:#141416;}</style></head><body><div id="stage">'
+        foot = '</div><script>window.renderAt=function(t){return t;};</script></body></html>'
+
+        ppt = tmp_dir / "ppt_bad.html"
+        ppt.write_text(
+            head
+            + '<section data-layout="L01" data-duration="5.0" data-transition="T01" data-beats="1">A</section>'
+            + '<section data-layout="L02" data-duration="5.0" data-transition="T04" data-beats="1">B</section>'
+            + '<section data-layout="L03" data-duration="5.0" data-transition="T05" data-beats="1">C</section>'
+            + '<section data-layout="L04" data-duration="5.0" data-transition="T06" data-beats="1">D</section>'
+            + '<section data-layout="L05" data-duration="6.5" data-transition="T01" data-beats="1">E</section>'
+            + foot,
+            encoding="utf-8",
+        )
+        r1 = subprocess.run([sys.executable, str(pf), str(ppt), "--strict"], capture_output=True, text=True)
+        assert r1.returncode == 1, f"PPT fixture should fail --strict:\n{r1.stdout}"
+        for code in ("PPT_UNIFORM_CADENCE", "TRANSITION_HEAVY_OVERLOAD", "SPARSE_SCENE_BEATS"):
+            assert code in r1.stdout, f"Missing {code} in preflight output:\n{r1.stdout}"
+
+        mg = tmp_dir / "mg_good.html"
+        mg.write_text(
+            head
+            + '<section data-layout="L01" data-duration="2.8" data-transition="T16" data-beats="2">A</section>'
+            + '<section data-layout="L02" data-duration="9.4" data-transition="T03" data-beats="5">B</section>'
+            + '<section data-layout="L04" data-duration="10.2" data-transition="T08" data-beats="5">C</section>'
+            + '<section data-layout="L03" data-duration="7.2" data-transition="T01" data-beats="3">D</section>'
+            + foot,
+            encoding="utf-8",
+        )
+        r2 = subprocess.run([sys.executable, str(pf), str(mg), "--strict"], capture_output=True, text=True)
+        assert r2.returncode == 0, f"MG fixture should pass --strict:\n{r2.stdout}\n{r2.stderr}"
+
+        r3 = subprocess.run([sys.executable, str(pf), str(ROOT / "examples/reference_engine.html")], capture_output=True, text=True)
+        assert r3.returncode == 0, f"reference_engine.html failed:\n{r3.stdout}\n{r3.stderr}"
+
+    print("[PASS] Preflight unit & regression suite.")
+
+
+def check_gemini_web() -> None:
+    gw = ROOT / "gemini-web"
+    assert gw.is_dir(), "Missing gemini-web/ directory."
+    skill_md = gw / "SKILL.md"
+    assert skill_md.is_file(), "Missing gemini-web/SKILL.md at root."
+    head = skill_md.read_text(encoding="utf-8")[:600]
+    assert re.search(r"^name:\s*noslop-motion\s*$", head, flags=re.MULTILINE), "gemini-web/SKILL.md must have kebab-case name: noslop-motion."
+
+    files = [p for p in sorted(gw.rglob("*")) if p.is_file()]
+    assert len(files) < 100, f"gemini-web/ has {len(files)} files (must be < 100)."
+
+    for p in files:
+        if p.suffix.lower() not in ALLOWED_GW_EXT:
+            raise AssertionError(f"Disallowed file extension in gemini-web/: {p.relative_to(gw)}")
+        if p.suffix.lower() == ".py" and "scripts" in p.relative_to(gw).parts:
+            txt = p.read_text(encoding="utf-8")
+            if re.search(r"https?://", txt):
+                raise AssertionError(f"External URL string found in gemini-web script: {p.relative_to(gw)}")
+
+    print(f"[PASS] Gemini Web compliance: {len(files)} files (<100), root SKILL.md, allowed extensions only.")
+
+
+def build_zips(out_dir: pathlib.Path) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    full_zip = out_dir / "noslop-motion.zip"
+    gw_zip = out_dir / "noslop-motion-gemini-web.zip"
+
+    full_cnt = 0
+    with zipfile.ZipFile(full_zip, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(ROOT.rglob("*")):
+            if not p.is_file():
+                continue
+            rel = p.relative_to(ROOT)
+            if any(part in {".git", "__pycache__", "dist"} for part in rel.parts):
+                continue
+            z.write(p, f"noslop-motion/{rel}")
+            full_cnt += 1
+
+    gw = ROOT / "gemini-web"
+    gw_cnt = 0
+    with zipfile.ZipFile(gw_zip, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(gw.rglob("*")):
+            if not p.is_file():
+                continue
+            rel = p.relative_to(gw)
+            z.write(p, str(rel))
+            gw_cnt += 1
+
+    with zipfile.ZipFile(gw_zip, "r") as z:
+        assert "SKILL.md" in z.namelist(), "Flat-root SKILL.md missing in noslop-motion-gemini-web.zip"
+
+    print(f"[PASS] Built {full_zip.name} ({full_cnt} files, {full_zip.stat().st_size / (1024*1024):.2f} MiB)")
+    print(f"[PASS] Built {gw_zip.name} ({gw_cnt} files, {gw_zip.stat().st_size / (1024*1024):.2f} MiB)")
+
+
+def main() -> int:
+    check_hygiene()
+    check_python_compile()
+    check_preflight_suite()
+    check_gemini_web()
+    if "--build-zips" in sys.argv:
+        idx = sys.argv.index("--build-zips")
+        out_dir = pathlib.Path(sys.argv[idx + 1]) if idx + 1 < len(sys.argv) else ROOT / "dist"
+        build_zips(out_dir)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
