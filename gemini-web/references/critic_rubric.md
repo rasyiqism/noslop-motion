@@ -35,23 +35,46 @@ Inspect EVERY panel (1..9) and return:
 
 ---
 
-## 2. Negative Visual FAIL Triggers (Immediate Stop-and-Fix)
+## 2. Negative Visual FAIL Triggers (5 Faces of AI Motion Slop)
 
-If ANY trigger appears in `qa_sheet.jpg`, the video **cannot** proceed to full MP4 render until fixed and re-inspected:
+AI slop is **not** just neon dark-glow; **PPT-as-Video, bare wireframes, cliché metaphors, and text walls are equally slop.** If ANY trigger appears in `qa_sheet.jpg`, the video **cannot** proceed to full MP4 render until fixed and re-inspected:
 
-- **Clipped / Colliding Text:** Even 1 letter cropped by the viewport or touching another element.
-- **9:16 UI Collision:** Subtitles, badges, or punchlines sitting inside bottom `360px` or right `150px`.
-- **Slide-Deck Syndrome:** 2+ consecutive panels sharing identical centered card grids, identical background values, or uniform reset cadence with zero visual anchor continuity.
-- **Static Paragraph / Wobble-Only Hold:** A long narration segment sitting on 1 visual state with only subtle floating/wobble instead of keyword-triggered `B01 - B12` beats.
-- **Mute Test Failure / Orphan Props:** Unmotivated literal cliché icons (lightbulb, rocket, padlock, glowing brain) or visuals that make no sense without reading the VO transcript.
+### A. Surface Slop
 - **Default AI Slop Surface:** Frosted glass blur, purple-blue radial glow, `#0F172A` slate background, soft floating card shadows, or plastic default 3D PBR.
-- **Karaoke Subtitle Wall / PPT Text Wall:** Giant word-by-word text slabs repeating the VO sentence, OR `> 6-8` word canvas sentences/bullets when subtitles already carry the spoken explanation (double-reading fatigue).
-- **Wireframe Minimalism / Flowchart Slop:** Thin `1px` outlined boxes + bare `[A] <-> [B]` flowchart arrows + flat untextured voids pretending to be "minimalist motion graphics", repeated rigid header-bar chrome across every act, or an anti-climactic `90%` blank outro card. On videos `> 90s`, failing to mix in rich assets (archival photos, screenshots, illustrations, 2.5D depth, or bold textured shapes) is an immediate **REVISE**.
+
+### B. PPT-as-Video Slop
+- **Slide-Deck Syndrome:** 2+ consecutive panels sharing identical centered card grids, identical background values, or uniform reset cadence with zero visual anchor continuity.
 - **PPT Appear-Stack / Zero-Reaction Beat:** Treating `L01 - L16` as empty parking lots filled one-by-one (*appear -> pause -> appear -> wipe*) with zero *Kick, Swap, Morph, Split, Absorb, Dive,* or *Strike/Peel* reactions.
 - **Entrance-Then-Freeze / Missing Secondary Action:** Elements animate only during the first `< 1.0s`, then freeze dead `>= 2.0s` (`[FREEZECHECK]` WARN/FAIL) with zero secondary action (sway, drift, boil, parallax, camera push-in).
+- **Static Paragraph / Wobble-Only Hold:** A long narration segment sitting on 1 visual state with only subtle floating/wobble instead of keyword-triggered `B01 - B12` beats.
 - **Sticker-Box / PPT Shape Layout:** Repeating floating rectangular image/illustration/screenshot boxes centered inside solid color backgrounds instead of *Full-Bleed Worlds*, *Cutout Silhouettes*, *2.5D Text-Subject Overlap*, or *Irregular/Torn/Iris Masks*.
 - **Flat-2D Poster (Zero Depth / Camera):** Zero parallax, zero virtual camera re-framing, and zero dynamic lighting/shadow hierarchy across multiple consecutive shots.
+
+### C. Wireframe Minimalism Slop
+- **Wireframe Minimalism / Flowchart Slop:** Thin `1px` outlined boxes + bare `[A] <-> [B]` flowchart arrows + flat untextured voids pretending to be "minimalist motion graphics", repeated rigid header-bar chrome across every act, or an anti-climactic `90%` blank outro card. On videos `> 90s`, failing to mix in rich assets (archival photos, screenshots, illustrations, 2.5D depth, or bold textured shapes) is an immediate **REVISE**.
+
+### D. Storytelling & Metaphor Slop
+- **Mute Test Failure / Orphan Props:** Unmotivated literal cliché icons (lightbulb, rocket, padlock, glowing brain, magnifying glass), fake retyped journal/news boxes, or visuals that make no sense without reading the VO transcript.
 - **Dead Opening Frame (`t = 0.00s`):** Blank screen, slow fade-in from black, or tiny unreadable logo hold.
+
+### E. Copy, Framing & Legibility Slop
+- **Karaoke Subtitle Wall / PPT Text Wall:** Giant word-by-word text slabs repeating the VO sentence, OR `> 6-8` word canvas sentences/bullets when subtitles already carry the spoken explanation (double-reading fatigue).
+- **Clipped / Colliding Text:** Even 1 letter cropped by the viewport or touching another element.
+- **9:16 UI Collision:** Subtitles, badges, or punchlines sitting inside bottom `360px` or right `150px`.
+
+### Quick DO vs DON'T Gate (Zero-Ambiguity Audit)
+
+| Area | DON'T (Immediate FAIL) | DO (Required for SHIP) |
+|---|---|---|
+| **Surface** | `#0F172A`, neon/purple glow, glass blur, plastic PBR | Matte/print grounds, hard zero-blur shadows, `60-30-10` palette |
+| **Motion** | Entrance `< 1s` then dead freeze `>= 2.0s`; linear A->B | `0` dead freezes (`--freeze-check`); momentum, easing, secondary action |
+| **Beats** | Appear-only stacking (*A muncul, B muncul, wipe*) | `>= 75%` reactive verbs (*Kick, Swap, Morph, Split, Absorb, Dive, Peel*) |
+| **Layout** | Floating square sticker boxes; identical `LNN` or header chrome | Full-bleed worlds, cutout silhouettes, 2.5D overlap, torn/diagonal/iris masks |
+| **Assets (`> 90s`)** | 100% bare `1px` wireframes or fake retyped news/paper cards | Mix `2-3` channels: coded + archival photos + real cropped screenshots |
+| **Metaphor** | Lightbulb, rocket, padlock, glowing brain, magnifying glass | Medium-native visual metaphor + Mute Test PASS + zero orphan props |
+| **Text** | `8+` word PPT sentences on canvas while subtitles run | 3-Channel Separation: Visual `80-90%`, Canvas `0-3` keywords, Subtitles carry sentence |
+| **Outro** | Tiny logo/URL floating in a `90%` empty void | Bold graphic lockup or callback visual anchor |
+| **Audio** | Flat robotic gaps, uncarved BGM masking VO, clipping | `-14 LUFS / -1.0 dBTP`, vocal pocket `1.5-3 kHz`, room tone `-45..-50 dB` |
 
 ---
 

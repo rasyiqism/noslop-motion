@@ -13,9 +13,17 @@ Both 32-second Full HD promo videos below were cooked 100% from raw pantry ingre
 
 ## Philosophy: Cooking Engine, Not Templates
 
-Most agent-generated motion graphics converge on the same look: `#0F172A` dark slate backgrounds, blue-to-purple radial glows, frosted glass cards, and slow `opacity` fade-ups. Templates only swap one repetition for another.
+Most agent-generated motion graphics fail because **AI slop is not just neon dark-glow**; a gorgeous-looking PowerPoint deck turned into video is still slop. `noslop-motion` explicitly guards against all **5 faces of AI motion slop**:
 
-`noslop-motion` ships zero canned scene presets. Before writing a line of animation code, the agent cooks a fresh 1-line recipe from raw pantry ingredients:
+| Slop Category | DON'T (AI Slop) | DO (Studio Motion Graphics) | Where Enforced |
+|---|---|---|---|
+| **1. Surface Slop** | `#0F172A` dark slate, blue/purple radial glow, glassmorphism, glossy plastic PBR, unmotivated bloom | Tactile print/matte grounds, hard offset shadows, `60-30-10` WCAG AA palettes, purposeful raking light (`LT01-LT12`) | `color_palettes.md`, `lighting_and_atmosphere.md`, `surface_and_textures.md`, `preflight_check.py` |
+| **2. PPT-as-Video Slop** | Slide-page flipping, uniform `5/5/5` cadence, rectangular sticker boxes, `Entrance-Then-Freeze` dead holds, appear-only stacking, flat 2D planes | One living canvas: continuous shots (`0` freezes `>= 2.0s`), `>= 75%` reactive beats (`Kick/Swap/Morph/Split/Dive/Peel`), secondary action, 2.5D parallax, full-bleed/cutout/overlap framing | `motion_and_transitions.md`, `framing_and_formats.md`, `depth_and_25d.md`, `render_py.py --freeze-check` |
+| **3. Wireframe Minimalism Slop** | Bare `1px` outlined boxes, `[A] <-> [B]` flowcharts, identical per-act chrome, zero archival/real media on `> 90s` videos, `90%` blank outros | Bold solid mass, real data axes/units, `2-3` mixed asset channels on `> 90s` videos (archival photos, screenshots, illustrations), decisive outro lockup | `asset_sourcing.md`, `critic_rubric.md` |
+| **4. Storytelling & Metaphor Slop** | Literal stock clichés (lightbulb, rocket, padlock, glowing brain, magnifying glass), orphan props, fake retyped paper/news boxes, failing Mute Test | Medium-native metaphors, real cropped primary-source screenshots (`FACTS.md`) + `B02` highlighter sweep, every prop earns its place, Mute Test PASS | `visual_storytelling.md`, `asset_sourcing.md`, `critic_rubric.md` |
+| **5. Copy & Audio Slop** | `8+` word canvas text walls duplicating subtitles, AI buzzwords, em dashes, invented stats, robotic TTS with flat gaps, uncarved BGM masking VO | 3-Channel Separation (Visual `80-90%`, Canvas `0-3` keywords, Subtitles carry full sentence), `-14 LUFS / -1.0 dBTP`, carved vocal pocket, `-45..-50 dB` room tone | `video_copywriting.md`, `vo_directing.md`, `sound_architecture.md`, `vo_assemble.py`, `preflight_check.py` |
+
+`noslop-motion` ships zero canned scene presets. Before writing a line of animation code, the agent reads the required `references/*.md` files and cooks a fresh recipe from raw pantry ingredients:
 
 ```text
 Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN] | Layout: [LNN/LNN...] | Transitions: [TNN/TNN...] | Backend: [Tier/Engine] | Format: 16:9/9:16/1:1 | Palette: [name/hex]
@@ -52,7 +60,7 @@ Total verified visual assets: **279 JPGs** (`158` styles + `31` masters + `34` c
 |---|---|---|
 | `scripts/preflight_check.py` | Python 3 stdlib | Static HTML and cue JSON check: catches `Math.random()`, `requestAnimationFrame`, `<feTurbulence>`, `backdrop-filter: blur`, missing `window.renderAt(t)`, and pacing gaps |
 | `scripts/render.mjs` | Node.js + Chrome CDP + FFmpeg | Zero-npm-dependency parallel headless renderer (`--workers 4`) and 9-frame `--contact-sheet` generator (`16:9`, `9:16`, `1:1`, or custom `--width`/`--height`) |
-| `scripts/render_py.py` | Python + Pillow + FFmpeg | Pure-Python fallback renderer and `--contact-sheet` generator for Chrome-less sandboxes |
+| `scripts/render_py.py` | Python + Pillow + FFmpeg | Pure-Python fallback renderer, `--contact-sheet` generator, `--post-grain`, `blackdetect`, and zero-dep **`--freeze-check`** dead-freeze detector for Chrome-less sandboxes |
 | `scripts/vo_assemble.py` | Python 3 stdlib + FFmpeg | Dry-run VO script linter (`--check-script`: WPM budget, raw digits/symbols/`fps`, buzzwords, karaoke) and per-act EBU R128 (`-16 LUFS` / `-2 dBTP`) 48kHz stereo WAV assembler (`--mode locked` or `--mode vo-first --emit-timeline`, WAV/MP3/M4A + raw 24kHz PCM) |
 | `scripts/audio_synth.py` | Python + NumPy + FFmpeg | Procedural 48kHz stereo WAV synthesizer with 9 SFX (`slam`, `click`, `swish`, `paper_tear`, `retro_click`, `chime`, `snare`, `riser`, `tape_stop`), 5 grooves, room tone, and `--vo` auto-ducking |
 

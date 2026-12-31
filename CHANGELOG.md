@@ -2,6 +2,14 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.18.1] - 2026-12-31
+
+Unified all anti-slop corrections under one crisp **5 Faces of AI Motion Slop** taxonomy (*Surface, PPT-as-Video, Wireframe Minimalism, Storytelling & Metaphor, Copy & Audio*), making explicit that PPT-style videos are AI slop just like neon dark-glow.
+
+### Taxonomy Cleanup
+- **`README.md`:** Replaced the narrow neon-only intro paragraph with a strict **DO vs DON'T** table covering the **5 Faces of AI Motion Slop**; updated `scripts/render_py.py` description to list `--freeze-check`, `--post-grain`, and `blackdetect`.
+- **`references/critic_rubric.md`:** Reorganized Section 2 Negative Visual FAIL Triggers into those exact 5 categories (**A. Surface**, **B. PPT-as-Video**, **C. Wireframe Minimalism**, **D. Storytelling & Metaphor**, **E. Copy, Framing & Legibility**) plus a side-by-side **Quick DO vs DON'T Gate**. Zero rules removed; `SKILL.md` kept slim (`56` lines).
+
 ## [1.18.0] - 2026-12-31
 
 Closed the **`Entrance-Then-Freeze`**, **Slide-Page Mindset**, and **Rectangular Sticker-Box Layout** gaps surfaced by auditing real multi-minute rendered MP4s (`33` dead freezes up to `13.04s` despite strong art direction).
