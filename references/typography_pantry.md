@@ -4,6 +4,8 @@
 
 Typography carries 60% of a motion graphic's perceived craft. In headless or offline environments, web fonts may fail to load and fall back to generic Arial. Always link `assets/fonts/fonts.css` first or check locally installed fonts (`fc-list : family | sort -u`) and declare resilient fallback stacks.
 
+**Mandatory Pairing Rule:** Pick **1 pairing (`2` fonts)** per video (`1` Display/Headline + `1` Body/Technical). Cap at **max `3` font families** (for example, Serif + Sans + Mono) so hierarchy stays disciplined.
+
 ---
 
 ## 1. Curated Font Pairings (Bundled OFL + Offline-Safe System Stacks)

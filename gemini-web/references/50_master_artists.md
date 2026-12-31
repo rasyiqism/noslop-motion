@@ -1,10 +1,10 @@
 # 50 Master Artists, Designers & Motion Directors (Technique Pantry)
 
-Masters `M01` through `M30` plus `M47` (`assets/boards/masters_board_04.jpg`) each have an individual verified visual technique JPG in `assets/boards/<Asset>` (31 verified JPGs total, listed verbatim in the `Asset` column below). The remaining 19 masters (`M31-M46`, `M48-M50`) are `*(text only)*` recipes (no JPGs). Load ONLY the 1-2 master JPGs you pick for your recipe.
+Masters `M01` through `M30` plus `M47` (`assets/boards/masters_board_04.jpg`) each have an individual verified visual technique JPG in `assets/boards/<Asset>` (31 verified JPGs total, listed verbatim in the `Asset` column below). The remaining 19 masters (`M31-M46`, `M48-M50`) are `*(text only)*` recipes (no JPGs). You may load up to 2 JPGs to compare, then **lock 1 Master Technique** per video.
 
 Art movements give you the **world and era**. Master creators give you a **concrete visual or motion technique** to apply in code or 3D.
 
-**How to use:** Pick **1 Master Technique** to anchor how your video moves, composes, or visualizes ideas, and pair it with your 2-3 visual style ingredients from `references/160_art_styles.md`. Never mimic a copyrighted character; extract the **structural, typographic, or kinetic principle**.
+**How to use (Mandatory):** Lock **1 Master Technique** per video to anchor how your video moves, composes, or visualizes ideas, paired with your 2-3 visual style ingredients from `references/160_art_styles.md`. Never mimic a copyrighted character; extract the **structural, typographic, or kinetic principle**.
 
 ---
 

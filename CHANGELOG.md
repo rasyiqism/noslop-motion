@@ -2,6 +2,14 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.23.1] - 2027-01-01
+
+Clarified exact mandatory mixing quantities across the 13-shelf pantry (without inflating `SKILL.md` line count):
+- Added compact **`Qty`** column to the 13-Shelf Pantry table in `SKILL.md` and `gemini-web/SKILL.md` (`2-3` art styles, `1` master anchor, `1` `MGNN` + `2-4` `TNN`, rotate `LNN`, `1` `LTNN`/scene + `1-2` `TXNN`, `1` font pair max `3`, `0` or `1` character system).
+- Made `1` master anchor (`50_master_artists.md`), `1` pairing / `2` fonts (`typography_pantry.md`), `1` explicit light per scene (`LT12` if flat in `lighting_and_atmosphere.md`), and `1-2` surface finishes (`surface_and_textures.md`) explicitly mandatory.
+- Clarified `character_rigging.md` as `0 or 1` per video (use `1` consistent system only when the narrative requires a character).
+- Rebuilt `gemini-web/` (`72` files `< 100`) and distribution zips.
+
 ## [1.23.0] - 2027-01-01
 
 Moved conceptual teaching diagrams out of `assets/` so `assets/` contains strictly the 7 visual ingredient/runtime pantry folders (`art_styles`, `motion_styles`, `layouts`, `lighting`, `textures`, `characters`, `fonts`):

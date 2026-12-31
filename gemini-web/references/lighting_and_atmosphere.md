@@ -1,6 +1,6 @@
 # Lighting, Shading & Atmosphere Grammar (`LT01 - LT12`)
 
-Color palettes decide hue; lighting decides drama, depth, and surface honesty. Pick **1 primary lighting setup (`LT01 - LT12`)** per scene and keep key light direction consistent inside each beat.
+Color palettes decide hue; lighting decides drama, depth, and surface honesty. Pick **1 primary lighting setup (`LT01 - LT12`)** per scene (mandatory; use `LT12 Zero-Shadow Flat Print` for flat ink/vector styles instead of leaving lighting undefined) and keep key light direction consistent inside each beat.
 
 ---
 

@@ -25,6 +25,6 @@ Digital vectors look sterile without restrained surface craft. Use these exact, 
 
 ## 2. Texture Restraint Rule
 
-- **Max 2 Finishes Per Video:** Pick `1 primary surface` (e.g., `TX01 Cotton Paper Grain`) + at most `1 subtle secondary accent` (e.g., `TX03 Halftone` inside shadows). Never stack grain + scanlines + VHS + xerox together.
+- **Mandatory `1-2` Finishes Per Video:** Pick **at least `1` primary surface finish** (`TX01 - TX12`, e.g., `TX01 Cotton Paper Grain`) so digital vectors never stay sterile, and at most `1` subtle secondary accent (e.g., `TX03 Halftone` inside shadows). Never exceed 2 finishes or stack grain + scanlines + VHS + xerox together.
 - **Pre-Bake Once at Init:** Compute noise/grain/wash tiles once in memory using a seeded PRNG (`mulberry32`). Never compute per-pixel noise inside `window.renderAt(t)` for full 1080p frames.
 - **Zero Live Full-Screen `<feTurbulence>`:** SVG turbulence filters stall headless Chrome CPU rendering; `preflight_check.py` blocks them by default.

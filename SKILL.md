@@ -26,21 +26,21 @@ Before writing code, declare both lines:
 
 ## The 13-Shelf Pantry Index
 
-| Shelf | Files | Open When |
-|---|---|---|
-| **1. Art Styles (160)** | `references/160_art_styles.md` + `assets/art_styles/` | Picking visual base, flavor, and spice |
-| **2. Motion & Transitions** | `references/motion_and_transitions.md` + `assets/motion_styles/` | Picking choreography, transitions, beat verbs, and easing |
-| **3. Pacing & Storytelling** | `references/pacing_and_story.md`, `references/visual_storytelling.md`, `references/cinematography_and_editing.md` + `references/diagrams/` | Planning structure, script-driven density, metaphors, and shot scales |
-| **4. Framing & Captions** | `references/framing_and_formats.md` + `assets/layouts/` + `references/captions_and_thumbnails.md` | Choosing layout keyframes, safe zones, captions, and cover/upload rules |
-| **5. Explainers & Asset Sourcing** | `references/explainer_primitives.md`, `references/asset_sourcing.md` | Building charts/diagrams and mixing coded, archival, screenshot, AI, or B-roll assets |
-| **6. Audio & VO Sync** | `references/vo_directing.md`, `references/sound_architecture.md`, `scripts/vo_assemble.py`, `scripts/audio_synth.py`, `examples/*` | Writing VO, mastering TTS/BGM, ducking, SFX cues, and SRT/VTT export |
-| **7. Typography** | `references/typography_pantry.md` + `assets/fonts/fonts.css` | Choosing offline/system font pairings and type ratios |
-| **8. Palettes, Lighting & Surface** | `references/color_palettes.md`, `references/lighting_and_atmosphere.md` + `assets/lighting/`, `references/surface_and_textures.md` + `assets/textures/` | Picking palette polarity, lighting setup, and tactile texture |
-| **9. Video Copywriting** | `references/video_copywriting.md` | Deciding what belongs on canvas vs VO vs subtitles |
-| **10. SVG & Code Primitives** | `references/svg_motif_bank.md`, `references/code_primitives.md` | Writing deterministic geometric motifs and Canvas/JS algorithms |
-| **11. Master Artists (50)** | `references/50_master_artists.md` + `assets/art_styles/` (`m*.jpg`) | Adopting a master's composition/motion grammar |
-| **12. Character Systems (56)** | `references/character_rigging.md` + `assets/characters/` | Adding a 2D, 2.5D, or 3D character pipeline |
-| **13. Backends, 2.5D & Bible** | `references/engine_adapters.md`, `references/depth_and_25d.md` + `references/diagrams/depth_stack_25d.jpg`, `references/motion_bible.md` | Targeting Remotion/Manim/3D/DCC, building 2.5D depth stacks, or series tokens |
+| Shelf | Qty | Files | Open When |
+|---|---|---|---|
+| **1. Art Styles (160)** | `2-3` mix | `references/160_art_styles.md` + `assets/art_styles/` | 1 Base + 1 Flavor + optional Spice (`#56`/`#57` mix-only) |
+| **2. Motion & Transitions** | `1` MG + `2-4` T | `references/motion_and_transitions.md` + `assets/motion_styles/` | Lock 1 school, rotate 2-4 transitions, beat verbs, easing |
+| **3. Pacing & Storytelling** | Required | `references/pacing_and_story.md`, `references/visual_storytelling.md`, `references/cinematography_and_editing.md` + `references/diagrams/` | Structure, script-driven density, metaphors, shot scales |
+| **4. Framing & Captions** | Rotate `LNN` | `references/framing_and_formats.md` + `assets/layouts/` + `references/captions_and_thumbnails.md` | No consecutive layout repeats; safe zones, captions, covers |
+| **5. Explainers & Asset Sourcing** | As needed | `references/explainer_primitives.md`, `references/asset_sourcing.md` | Charts/diagrams; mixing coded, archival, screenshot, AI, B-roll |
+| **6. Audio & VO Sync** | As needed | `references/vo_directing.md`, `references/sound_architecture.md`, `scripts/vo_assemble.py`, `scripts/audio_synth.py`, `examples/*` | VO, TTS/BGM mastering, ducking, SFX cues, SRT/VTT |
+| **7. Typography** | `1` pair (`2`, max `3`) | `references/typography_pantry.md` + `assets/fonts/fonts.css` | 1 Display + 1 Body/Tech OFL pairing, type ratios |
+| **8. Palettes, Lighting & Surface** | `1` P + `1` LT/sc + `1-2` TX | `references/color_palettes.md`, `references/lighting_and_atmosphere.md` + `assets/lighting/`, `references/surface_and_textures.md` + `assets/textures/` | Palette polarity, light per scene (`LT12` if flat), surface finish |
+| **9. Video Copywriting** | Required | `references/video_copywriting.md` | What belongs on canvas vs VO vs subtitles |
+| **10. SVG & Code Primitives** | As needed | `references/svg_motif_bank.md`, `references/code_primitives.md` | Deterministic geometric motifs and Canvas/JS algorithms |
+| **11. Master Artists (50)** | `1` anchor | `references/50_master_artists.md` + `assets/art_styles/` (`m*.jpg`) | Compare up to 2, lock 1 master grammar |
+| **12. Character Systems (56)** | `0` or `1` | `references/character_rigging.md` + `assets/characters/` | Only if story needs a character; lock 1 consistent rig |
+| **13. Backends, 2.5D & Bible** | `1` backend | `references/engine_adapters.md`, `references/depth_and_25d.md` + `references/diagrams/depth_stack_25d.jpg`, `references/motion_bible.md` | Remotion/Manim/3D/DCC, 2.5D depth stacks, series tokens |
 
 ## Execution & Mandatory QA Loop
 
