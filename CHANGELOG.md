@@ -2,6 +2,14 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.15.1] - 2026-12-31
+
+Consistency patch aligning 4 minor drifts caught during cross-document audit:
+- **Audio True Peak & Ducking (`references/sound_architecture.md`, `references/vo_directing.md`):** Locked `-16 LUFS / -2 dBTP` strictly to per-clip pre-mix normalization (`vo_assemble.py`) and **`-14 LUFS / -1.0 dBTP`** strictly to the final delivery master.
+- **Reading Speed (`references/critic_rubric.md`):** Distinguished comfortable target (`<= 3.5 wps` warning in `preflight_check.py`) from hard fail floor (`> 4.2 wps` in `--read-check`).
+- **`README.md` Gemini Web Stats:** Updated stale `65 files / 3.19 MiB / 276 plates / 31 boards` to **`71 files / 3.56 MiB / 279 plates / 34 boards`**.
+- **Beat Tempo Range (`references/pacing_and_story.md`, `references/visual_storytelling.md`):** Aligned Tier 2 and keyword-beat text with `v1.15.0` (`1.5s - 4.0s` avg, rapid `0.5s - 1.2s` bursts).
+
 ## [1.15.0] - 2026-12-31
 
 Established **Script-Driven Motion Grammar**, **8 Beat-to-Beat Kinetic Verbs**, **Layout-as-Keyframe Snapshot Rule**, **Long-Video (`3 - 10 min`) Density Budgets**, and proportional **`SPARSE_SCENE_BEATS`** detection.

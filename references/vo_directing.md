@@ -114,7 +114,7 @@ Every clip assembled by `scripts/vo_assemble.py` passes through a deterministic 
    python3 scripts/audio_synth.py --cues cues.json --vo vo_master.wav --out audio_mix.wav
    ```
    Target **`+8 to +10 dB` vocal headroom** above the ducked groove bed so speech stays effortless on phone speakers.
-5. **Final Delivery Master (`-14 LUFS`):** Target **`-14 LUFS`** integrated loudness (`-1.0` to `-1.5 dBTP` true peak) on the final video master for YouTube, Reels, Shorts, and desktop playback.
+5. **Final Delivery Master (`-14 LUFS`):** Target **`-14 LUFS`** integrated loudness and **`-1.0 dBTP`** true peak ceiling on the final video master for YouTube, Reels, Shorts, and desktop playback.
 
 ---
 

@@ -40,7 +40,7 @@ Whenever designing a hero beat or custom SFX cue, combine up to 3 non-competing 
 
 - **J-Cut (`0.2s - 0.5s` audio lead):** Start the incoming act's SFX/riser or first spoken syllable slightly *before* the visual cut to pull the viewer forward smoothly.
 - **L-Cut (`0.2s - 0.5s` audio tail):** Let the outgoing chime, reverb, or VO sentence finish gently *under* the opening frames of the next act.
-- **Headroom Target:** Keep VO integrated loudness at **`-16 LUFS`** per clip, auto-duck groove/bed by **`-12 dB`** during speech (`+8` to `+10 dB` vocal separation), and master final mix near **`-14 LUFS` / `-2 dBTP`**.
+- **Headroom Target:** Keep VO integrated loudness at **`-16 LUFS` / `-2 dBTP`** per clip (pre-mix normalization in `vo_assemble.py`), auto-duck groove/bed by **`-12 dB`** during speech (`+8` to `+10 dB` vocal separation; `-4` to `-6 dB` GR in DAW sidechain), and master final delivery mix at **`-14 LUFS` / `-1.0 dBTP`**.
 
 ---
 

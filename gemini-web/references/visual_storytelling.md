@@ -48,7 +48,7 @@ The #1 AI motion failure on narrated videos is placing **one paragraph on one sc
 
 **Rule: Every anchor keyword in a long sentence gets its own visible beat.**
 
-Break every narration paragraph into **keyword beats** BEFORE coding (`1 beat` every `1.5s - 3.2s`) while keeping the **same persistent world/canvas** so it reads as continuous motion graphics instead of choppy PPT slides:
+Break every narration paragraph into **keyword beats** BEFORE coding (`1 beat` every `1.5s - 4.0s` avg; rapid `0.5s - 1.2s` bursts allowed on hooks & lists) while keeping the **same persistent world/canvas** so it reads as continuous motion graphics instead of choppy PPT slides:
 
 ```text
 Spoken sentence (10.5s, 1 macro scene, 5 intra-scene beats):

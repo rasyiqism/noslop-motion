@@ -98,7 +98,7 @@ For Cursor or Codex, copy the same directory into your configured workspace skil
 
 Gemini Web Skills has strict upload rules: `SKILL.md` must sit directly in the root folder (not nested inside a wrapper directory), `name` must be lowercase kebab-case (`noslop-motion`), total files must stay under `100`, and `.mp4`, `.ttf`, `.mjs`, and dotfiles are disallowed.
 
-Use the dedicated **`gemini-web/`** edition (`65` files, `3.19 MiB`, all `276` visual plates consolidated into `31` labeled boards in `gemini-web/assets/boards/`):
+Use the dedicated **`gemini-web/`** edition (`71` files, `3.56 MiB`, all `279` visual plates consolidated into `34` labeled boards in `gemini-web/assets/boards/`):
 
 - **Option A (1-Click ZIP Upload):** Download [**`noslop-motion-gemini-web.zip`**](https://github.com/rasyiqism/noslop-motion/releases/latest/download/noslop-motion-gemini-web.zip) from the latest GitHub Release, then open `gemini.google.com -> Customize -> Skills -> Create -> Upload` and select the `.zip` file.
 - **Option B (Direct Folder Upload):** Clone this repo, open `gemini.google.com -> Customize -> Skills -> Create -> Upload`, and select the **`gemini-web/`** folder directly (do **not** select the outer repo root).

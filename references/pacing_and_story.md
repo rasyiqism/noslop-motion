@@ -52,7 +52,7 @@ True motion graphics is **neither** slow cinema cuts **nor** choppy slide-by-sli
 | Tier | What Happens | Narrative Job | Failure Mode |
 |---|---|---|---|
 | **Tier 1: Macro Scene Cut** (Heavy Reset) | Full canvas, palette, and `LNN` layout reset via heavy transition (`T01`, `T04`, `T05`, `T06`, `T10`, `T11`, `T12`, `T15`) | New **chapter / major premise** only | Too frequent = **PPT Slide Deck**. Too sparse without Tier 2 = **dead static slide**. |
-| **Tier 2: Intra-Scene Beat** (In-Place Evolution) | Persistent world & **1 visual anchor** stay on screen while elements morph, slide, annotate, scale, or rack-pan (`B01 - B12`) | **Every anchor keyword / clause** inside a sentence (`1.5s - 3.2s`) | Below `65%` = loses motion-graphic soul and becomes a slideshow. |
+| **Tier 2: Intra-Scene Beat** (In-Place Evolution) | Persistent world & **1 visual anchor** stay on screen while elements morph, slide, annotate, scale, or rack-pan (`B01 - B12`) | **Every anchor keyword / clause** (`1.5s - 4.0s` avg; rapid `0.5s - 1.2s` bursts on hooks & lists) | Below `65%` = loses motion-graphic soul and becomes a slideshow. |
 | **Tier 3: Micro-Motion** (Alive Layer) | Subtle deterministic ticks, `12fps` ink boil, tabular counters, blinking rigs, slow `1.0 -> 1.06` push-in | Keeps reading `HOLD` frames alive | Too busy = drains attention from core copy. |
 
 ### Script-Driven Mapping Hierarchy (The Script Is the Real Clock)
