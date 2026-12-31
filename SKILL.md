@@ -5,11 +5,11 @@ description: Use when creating code-based or agent-driven motion graphics, 2D/3D
 
 # noslop-motion (Anti-Slop Motion Direction Router)
 
-This file is an **index only**, NOT the rulebook. Every rule, catalog, formula, and failure trigger lives inside `references/` and `assets/`.
+This file is a **router only**, NOT the rulebook. `references/` holds **mandatory specifications** (kept under `references/` per the Agent Skills standard), **NOT optional reading**.
 
-## Mandatory Reading Gate (STOP Before Designing or Coding)
+## Mandatory Specification Gate (Proof-of-Read Before Coding)
 
-Do **not** guess codes, limits, or rules from memory or from this summary. Before declaring a Recipe or writing scene code, **open and read** the required references for your task (and inspect the chosen JPG plates):
+Do **not** guess codes, limits, or rules from memory. Before declaring a Recipe or writing scene code, **open and read** the mandatory specs and inspect the chosen JPG plates:
 
 1. **Always required (every video):**
    - `references/160_art_styles.md` (+ inspect ONLY the 2-3 chosen JPGs in `assets/art_styles/`)
@@ -18,15 +18,15 @@ Do **not** guess codes, limits, or rules from memory or from this summary. Befor
    - `references/framing_and_formats.md` (+ chosen `lNN` JPGs in `assets/layouts/`)
    - `references/video_copywriting.md` and `references/asset_sourcing.md`
    - `references/critic_rubric.md` (read before reviewing `qa_sheet.jpg`)
-2. **Open when applicable:** `references/50_master_artists.md`, `references/character_rigging.md`, `references/color_palettes.md`, `references/typography_pantry.md`, `references/lighting_and_atmosphere.md`, `references/surface_and_textures.md`, `references/depth_and_25d.md`, `references/cinematography_and_editing.md`, `references/explainer_primitives.md`, `references/svg_motif_bank.md`, `references/code_primitives.md`, `references/vo_directing.md`, `references/sound_architecture.md`, `references/captions_and_thumbnails.md`, `references/engine_adapters.md`, `references/motion_bible.md`.
+2. **IF/THEN mandatory specs:** Read `50_master_artists.md` (every video: lock 1 anchor), `color_palettes.md` + `typography_pantry.md` + `lighting_and_atmosphere.md` + `surface_and_textures.md` (every video: lock palette, font pair, light/scene, 1-2 finishes); read `character_rigging.md` IF characters are used; read `depth_and_25d.md`, `cinematography_and_editing.md`, `explainer_primitives.md`, `svg_motif_bank.md`, `code_primitives.md`, `vo_directing.md`, `sound_architecture.md`, `captions_and_thumbnails.md`, `engine_adapters.md`, or `motion_bible.md` IF your task uses them.
 
-Before writing code, declare both lines:
-> `Read: [list exact references/*.md and JPGs you actually opened]`
+Before writing code, output BOTH lines (a bare filename list without exact values fails the gate):
+> `Receipt: [cite 1 exact value per opened spec: e.g. MGNN easing curve | PNN hexes | LNN ratio | TXNN blend/opacity | LTNN contrast]`
 > `Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN] | Layout: [LNN...] | Transitions: [TNN...] | Light/Tex: [LTNN/TXNN] | Backend: [Tier/Engine] | Format: [16:9/9:16/1:1] | Palette: [PNN/hex]`
 
 ## The 13-Shelf Pantry Index
 
-| Shelf | Qty | Files | Open When |
+| Shelf | Qty | Mandatory Specs (`references/`) | Trigger (MUST READ) |
 |---|---|---|---|
 | **1. Art Styles (160)** | `2-3` mix | `references/160_art_styles.md` + `assets/art_styles/` | 1 Base + 1 Flavor + optional Spice (`#56`/`#57` mix-only) |
 | **2. Motion & Transitions** | `1` MG + `2-4` T | `references/motion_and_transitions.md` + `assets/motion_styles/` | Lock 1 school, rotate 2-4 transitions, beat verbs, easing |
@@ -44,11 +44,11 @@ Before writing code, declare both lines:
 
 ## Execution & Mandatory QA Loop
 
-1. **Build deterministically** on your chosen backend (`references/engine_adapters.md`; default Tier 1: `examples/reference_engine.html` -> `scripts/render.mjs`, or Chrome-less Python fallback `scripts/render_py.py`).
-2. **Static preflight (Tier 1 HTML):** `python3 scripts/preflight_check.py scene.html --cues cues.json --duration 30 --strict` (must exit `0`).
+1. **Build deterministically** on your chosen backend (`references/engine_adapters.md`; default Tier 1: `examples/reference_engine.html` -> `scripts/render.mjs`, or Chrome-less Python fallback `scripts/render_py.py`). Stamp `data-styles`, `data-master`, `data-motion`, `data-light`, `data-tex`, `data-palette` on `<html>` (or `#stage`).
+2. **Static preflight (Tier 1 HTML):** `python3 scripts/preflight_check.py scene.html --cues cues.json --duration 30 --strict --require-recipe` (must exit `0`).
 3. **Contact-sheet + readability check:** `node scripts/render.mjs --html scene.html --aspect 16:9 --duration 30 --contact-sheet qa_sheet.jpg --read-check` (or `python3 scripts/render_py.py --scene scene.py --contact-sheet qa_sheet.jpg --read-check`).
 4. **Blind Visual Critic (`references/critic_rubric.md`):** Run an independent review of `qa_sheet.jpg`, fix the weakest details, and repeat until `SHIP`.
-5. **User Preview Gate:** Show the verified `qa_sheet.jpg` + `Read:` + `Recipe:` (+ VO draft / HTML preview) to the user for approval before burning TTS quota or full MP4 render (in direct-render mode, still attach `qa_sheet.jpg` with the final MP4).
+5. **User Preview Gate:** Show the verified `qa_sheet.jpg` + `Receipt:` + `Recipe:` (+ VO draft / HTML preview) to the user for approval before burning TTS quota or full MP4 render (in direct-render mode, still attach `qa_sheet.jpg` with the final MP4).
 6. **Audio + Full Render:** Run `scripts/vo_assemble.py` (optional) -> `scripts/audio_synth.py --cues cues.json [--vo vo_master.wav] --out audio.wav` -> full render with `--audio audio.wav` and report the Evidence-Before-Claim block from `references/critic_rubric.md`.
 
 ## Examples (Technical Harnesses Only)

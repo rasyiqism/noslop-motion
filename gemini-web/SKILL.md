@@ -5,11 +5,11 @@ description: Code-native anti-slop motion graphics and animation direction route
 
 # noslop-motion (Gemini Web Edition Router)
 
-This file is an **index only**, NOT the rulebook. Every rule, catalog, formula, and failure trigger lives inside `references/` and `assets/boards/*.jpg` (all 279 visual plates consolidated into 34 labeled boards).
+This file is a **router only**, NOT the rulebook. `references/` holds **mandatory specifications** (kept under `references/` per the Agent Skills standard), **NOT optional reading**; all 279 visual plates are consolidated into 34 labeled boards under `assets/boards/*.jpg`.
 
-## Mandatory Reading Gate (STOP Before Designing or Coding)
+## Mandatory Specification Gate (Proof-of-Read Before Coding)
 
-Do **not** guess codes, limits, or rules from memory or from this summary. Before declaring a Recipe or writing scene code, **open and read** the required references for your task (and inspect the relevant boards in `assets/boards/`):
+Do **not** guess codes, limits, or rules from memory. Before declaring a Recipe or writing scene code, **open and read** the mandatory specs and inspect the relevant boards in `assets/boards/`:
 
 1. **Always required (every video):**
    - `references/160_art_styles.md` (+ inspect chosen boards `styles_board_01..18.jpg`)
@@ -18,15 +18,15 @@ Do **not** guess codes, limits, or rules from memory or from this summary. Befor
    - `references/framing_and_formats.md` (+ `assets/boards/layouts_l01_l16.jpg`)
    - `references/video_copywriting.md` and `references/asset_sourcing.md`
    - `references/critic_rubric.md` (read before reviewing `qa_sheet.jpg`)
-2. **Open when applicable:** `references/50_master_artists.md`, `references/character_rigging.md`, `references/color_palettes.md`, `references/typography_pantry.md`, `references/lighting_and_atmosphere.md`, `references/surface_and_textures.md`, `references/depth_and_25d.md`, `references/cinematography_and_editing.md`, `references/explainer_primitives.md`, `references/svg_motif_bank.md`, `references/code_primitives.md`, `references/vo_directing.md`, `references/sound_architecture.md`, `references/captions_and_thumbnails.md`, `references/engine_adapters.md`, `references/motion_bible.md`.
+2. **IF/THEN mandatory specs:** Read `50_master_artists.md` (every video: lock 1 anchor), `color_palettes.md` + `typography_pantry.md` + `lighting_and_atmosphere.md` + `surface_and_textures.md` (every video: lock palette, font pair, light/scene, 1-2 finishes); read `character_rigging.md` IF characters are used; read `depth_and_25d.md`, `cinematography_and_editing.md`, `explainer_primitives.md`, `svg_motif_bank.md`, `code_primitives.md`, `vo_directing.md`, `sound_architecture.md`, `captions_and_thumbnails.md`, `engine_adapters.md`, or `motion_bible.md` IF your task uses them.
 
-Before writing code, declare both lines:
-> `Read: [list exact references/*.md and assets/boards/*.jpg you actually opened]`
+Before writing code, output BOTH lines (a bare filename list without exact values fails the gate):
+> `Receipt: [cite 1 exact value per opened spec: e.g. MGNN easing curve | PNN hexes | LNN ratio | TXNN blend/opacity | LTNN contrast]`
 > `Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN] | Layout: [LNN...] | Transitions: [TNN...] | Light/Tex: [LTNN/TXNN] | Backend: [Python-Pillow | HTML-Canvas | Three.js] | Format: [16:9/9:16/1:1] | Palette: [PNN/hex]`
 
 ## The 13-Shelf Pantry Index
 
-| Shelf | Qty | Files | Open When |
+| Shelf | Qty | Mandatory Specs (`references/`) | Trigger (MUST READ) |
 |---|---|---|---|
 | **1. Art Styles (160)** | `2-3` mix | `references/160_art_styles.md` + `assets/boards/` (`styles_board_01` to `18`) | 1 Base + 1 Flavor + optional Spice (`#56`/`#57` mix-only) |
 | **2. Motion & Transitions** | `1` MG + `2-4` T | `references/motion_and_transitions.md` + `assets/boards/motion_mg01_mg12.jpg` | Lock 1 school, rotate 2-4 transitions, beat verbs, easing |
@@ -45,5 +45,5 @@ Before writing code, declare both lines:
 ## Execution & Mandatory QA Loop
 
 - **Mode A (MP4 in Python Sandbox):** Write deterministic `scene.py` (`render_frame(t, duration, width, height, ctx) -> PIL.Image.Image`) and render with `scripts/render_py.py`.
-- **Mode B (Interactive HTML Preview):** Write self-contained `scene.html` (`window.renderAt(t)`, see `examples/reference_engine.html`) and lint with `python3 scripts/preflight_check.py scene.html --strict`.
-- **QA & User Preview Gate:** Render `qa_sheet.jpg` (`--contact-sheet qa_sheet.jpg`) -> audit strictly against `references/critic_rubric.md` -> fix weakest details -> show `qa_sheet.jpg` + `Read:` + `Recipe:` to user before final MP4 render (`scripts/audio_synth.py --cues cues.json --out audio.wav` -> `scripts/render_py.py --audio audio.wav --out video.mp4`).
+- **Mode B (Interactive HTML Preview):** Stamp `data-styles`, `data-master`, `data-motion`, `data-light`, `data-tex`, `data-palette` on `<html>` (`window.renderAt(t)`, see `examples/reference_engine.html`) and lint with `python3 scripts/preflight_check.py scene.html --strict --require-recipe`.
+- **QA & User Preview Gate:** Render `qa_sheet.jpg` (`--contact-sheet qa_sheet.jpg`) -> audit strictly against `references/critic_rubric.md` -> fix weakest details -> show `qa_sheet.jpg` + `Receipt:` + `Recipe:` to user before final MP4 render (`scripts/audio_synth.py --cues cues.json --out audio.wav` -> `scripts/render_py.py --audio audio.wav --out video.mp4`).

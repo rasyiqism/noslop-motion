@@ -161,7 +161,7 @@ def find_blurred_box_shadows(css_text: str) -> list[tuple[int, str, bool, str]]:
     return findings
 
 
-def check_html(html_path: Path) -> tuple[list[dict], list[dict]]:
+def check_html(html_path: Path, require_recipe: bool = False) -> tuple[list[dict], list[dict]]:
     errors: list[dict] = []
     warnings: list[dict] = []
 
@@ -558,6 +558,70 @@ def check_html(html_path: Path) -> tuple[list[dict], list[dict]]:
                 "Ensure the asset file exists relative to the HTML file or fix the path.",
             )
 
+    # --- 5. Mechanical Recipe catalog code validation ---
+    def _split_tokens(val: str) -> list[str]:
+        return [tok for tok in re.split(r"[,+\s|]+", val.strip()) if tok]
+
+    def _find_attr_values(attr: str) -> list[tuple[int, str]]:
+        hits: list[tuple[int, str]] = []
+        pat = re.compile(rf"""\b{re.escape(attr)}\s*=\s*(?:["']([^"']+)["']|([^\s>"']+))""", re.IGNORECASE)
+        for m in pat.finditer(clean_html):
+            hits.append((line_number_at(raw, m.start()), (m.group(1) or m.group(2) or "").strip()))
+        return hits
+
+    required_attrs = ("data-styles", "data-master", "data-motion", "data-light", "data-tex", "data-palette")
+    present_attrs: set[str] = set()
+
+    for lineno, val in _find_attr_values("data-styles"):
+        present_attrs.add("data-styles")
+        ids: list[int] = []
+        for tok in _split_tokens(val):
+            m = re.fullmatch(r"#?(\d{1,3})", tok)
+            if not m or not (1 <= int(m.group(1)) <= 160):
+                add_err(lineno, "RECIPE_INVALID_CODE", f"Invalid style ID `{tok}` in `data-styles=\"{val}\"`", "Use valid IDs `#001`-`#160` from `references/160_art_styles.md`.")
+            else:
+                ids.append(int(m.group(1)))
+        uniq = sorted(set(ids))
+        if uniq and set(uniq).issubset({56, 57}):
+            add_err(lineno, "SLOP_MIX_ONLY_SOLO", f"`data-styles=\"{val}\"` uses `#56`/`#57` without a contrasting style", "Cross-mix `#56` or `#57` with at least 1 tactile, historical, or typographic style.")
+        elif uniq and not (2 <= len(uniq) <= 3):
+            add_warn(lineno, "RECIPE_MIX_COUNT", f"`data-styles=\"{val}\"` picks {len(uniq)} style(s) (recommended: 2-3)", "Combine 1 Base + 1 Flavor + optional 1 Spice (2-3 styles max).")
+
+    single_code_specs = [
+        ("data-master", r"M(0[1-9]|[1-4]\d|50)", "M01-M50", "references/50_master_artists.md"),
+        ("data-motion", r"MG(0[1-9]|1[0-2])", "MG01-MG12", "references/motion_and_transitions.md"),
+        ("data-layout", r"L(0[1-9]|1[0-6])", "L01-L16", "references/framing_and_formats.md"),
+        ("data-transition", r"T(0[1-9]|1[0-6])", "T01-T16", "references/motion_and_transitions.md"),
+        ("data-light", r"LT(0[1-9]|1[0-2])", "LT01-LT12", "references/lighting_and_atmosphere.md"),
+    ]
+    for attr, regex, span, doc in single_code_specs:
+        for lineno, val in _find_attr_values(attr):
+            present_attrs.add(attr)
+            toks = _split_tokens(val) if attr == "data-light" else [val]
+            for tok in toks:
+                if not re.fullmatch(regex, tok.upper()):
+                    add_err(lineno, "RECIPE_INVALID_CODE", f"Invalid `{attr}` code `{tok}`", f"Use a real catalog code ({span}) from `{doc}`.")
+
+    for lineno, val in _find_attr_values("data-tex"):
+        present_attrs.add("data-tex")
+        toks = _split_tokens(val)
+        for tok in toks:
+            if not re.fullmatch(r"TX(0[1-9]|1[0-2])", tok.upper()):
+                add_err(lineno, "RECIPE_INVALID_CODE", f"Invalid `data-tex` code `{tok}`", "Use valid codes `TX01`-`TX12` from `references/surface_and_textures.md`.")
+        if len(toks) > 2:
+            add_warn(lineno, "RECIPE_TEX_COUNT", f"`data-tex=\"{val}\"` stacks {len(toks)} finishes (max 2)", "Use 1 primary finish + at most 1 subtle secondary accent.")
+
+    for lineno, val in _find_attr_values("data-palette"):
+        present_attrs.add("data-palette")
+        for tok in _split_tokens(val):
+            if not re.fullmatch(r"(?:P(0[1-9]|1[0-4])|#[0-9A-Fa-f]{6})", tok):
+                add_err(lineno, "RECIPE_INVALID_CODE", f"Invalid `data-palette` token `{tok}`", "Use `P01`-`P14` from `references/color_palettes.md` or explicit `#RRGGBB` hex codes.")
+
+    if require_recipe:
+        missing = [a for a in required_attrs if a not in present_attrs]
+        if missing:
+            add_err(1, "RECIPE_MISSING_ATTR", f"Missing required recipe attribute(s): {', '.join(missing)}", "Stamp `data-styles`, `data-master`, `data-motion`, `data-light`, `data-tex`, and `data-palette` on `<html>` or `#stage`.")
+
     return errors, warnings
 
 
@@ -695,6 +759,7 @@ def main() -> int:
     parser.add_argument("--cues", help="Optional path to cues.json file")
     parser.add_argument("--duration", type=float, default=None, help="Scene duration in seconds (default: cues.json duration or 60)")
     parser.add_argument("--strict", action="store_true", help="Treat warnings as errors (exit 1 if any warning exists)")
+    parser.add_argument("--require-recipe", action="store_true", help="Fail if root/stage recipe attributes (data-styles/master/motion/light/tex/palette) are missing")
     args = parser.parse_args()
 
     html_path = Path(args.html)
@@ -702,7 +767,7 @@ def main() -> int:
         print(f"[ERROR] HTML file not found: {html_path}", file=sys.stderr)
         return 1
 
-    errors, warnings = check_html(html_path)
+    errors, warnings = check_html(html_path, require_recipe=args.require_recipe)
 
     if args.cues:
         c_err, c_warn = check_cues(Path(args.cues), args.duration)

@@ -104,6 +104,34 @@ def check_preflight_suite() -> None:
         r3 = subprocess.run([sys.executable, str(pf), str(ROOT / "examples/reference_engine.html")], capture_output=True, text=True)
         assert r3.returncode == 0, f"reference_engine.html failed:\n{r3.stdout}\n{r3.stderr}"
 
+        # Recipe validation & --require-recipe checks
+        r_miss = subprocess.run([sys.executable, str(pf), str(mg), "--require-recipe"], capture_output=True, text=True)
+        assert r_miss.returncode == 1 and "RECIPE_MISSING_ATTR" in r_miss.stdout, f"Expected RECIPE_MISSING_ATTR:\n{r_miss.stdout}"
+
+        bad_recipe = tmp_dir / "bad_recipe.html"
+        bad_recipe.write_text(
+            '<!doctype html><html data-styles="56,57" data-master="M99" data-motion="MG42" data-light="LT08" data-tex="TX01,TX02,TX03" data-palette="P99">'
+            '<head><style>@font-face{font-family:X;src:local(Arial);}body{background:#f4f0e8;color:#141416;}</style></head>'
+            '<body><div id="stage"><section data-layout="L01" data-duration="3.0" data-transition="T16" data-beats="2">A</section></div>'
+            '<script>window.renderAt=function(t){return t;};</script></body></html>',
+            encoding="utf-8",
+        )
+        r_bad = subprocess.run([sys.executable, str(pf), str(bad_recipe), "--require-recipe"], capture_output=True, text=True)
+        assert r_bad.returncode == 1, f"bad_recipe.html should fail:\n{r_bad.stdout}"
+        for code in ("SLOP_MIX_ONLY_SOLO", "RECIPE_INVALID_CODE", "RECIPE_TEX_COUNT"):
+            assert code in r_bad.stdout, f"Missing {code} in bad_recipe output:\n{r_bad.stdout}"
+
+        good_recipe = tmp_dir / "good_recipe.html"
+        good_recipe.write_text(
+            '<!doctype html><html data-styles="39,44,38" data-master="M01" data-motion="MG04" data-light="LT02" data-tex="TX01,TX02" data-palette="P02">'
+            '<head><style>@font-face{font-family:X;src:local(Arial);}body{background:#f4f0e8;color:#141416;}</style></head>'
+            '<body><div id="stage"><section data-layout="L01" data-duration="3.0" data-transition="T16" data-beats="2">A</section></div>'
+            '<script>window.renderAt=function(t){return t;};</script></body></html>',
+            encoding="utf-8",
+        )
+        r_good = subprocess.run([sys.executable, str(pf), str(good_recipe), "--strict", "--require-recipe"], capture_output=True, text=True)
+        assert r_good.returncode == 0, f"good_recipe.html should pass --strict --require-recipe:\n{r_good.stdout}\n{r_good.stderr}"
+
     print("[PASS] Preflight unit & regression suite.")
 
 

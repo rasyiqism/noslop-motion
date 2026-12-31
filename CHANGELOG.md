@@ -2,6 +2,14 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.24.0] - 2027-01-01
+
+Hardened anti-skip enforcement while preserving the standard Agent Skills `references/` directory name:
+- **`SKILL.md` & `gemini-web/SKILL.md`:** Reframed `references/` explicitly as **mandatory specifications (NOT optional reading)**, changed passive `"Open When"` to `"Trigger (MUST READ)"`, replaced `"Open when applicable"` with **IF/THEN mandatory specs**, and upgraded `Read:` to a **Proof-of-Read `Receipt:`** gate requiring exact quoted values from opened specs (easing curves, hexes, ratios, blend/opacity, contrast).
+- **`scripts/preflight_check.py`:** Added mechanical catalog code validation for `data-styles` (`#001`-`#160`, blocking solo `#56`/`#57` via `SLOP_MIX_ONLY_SOLO`, warning outside `2-3` via `RECIPE_MIX_COUNT`), `data-master` (`M01`-`M50`), `data-motion` (`MG01`-`MG12`), `data-layout` (`L01`-`L16`), `data-transition` (`T01`-`T16`), `data-light` (`LT01`-`LT12`), `data-tex` (`TX01`-`TX12`, warning `>2` via `RECIPE_TEX_COUNT`), and `data-palette` (`P01`-`P14` or `#RRGGBB`), plus `--require-recipe` (`RECIPE_MISSING_ATTR`).
+- **`.github/scripts/verify_repo.py`:** Added unit tests covering `RECIPE_MISSING_ATTR`, `SLOP_MIX_ONLY_SOLO`, `RECIPE_INVALID_CODE`, `RECIPE_TEX_COUNT`, and a passing `--strict --require-recipe` fixture.
+- Rebuilt `gemini-web/` (`72` files `< 100`) and distribution zips.
+
 ## [1.23.1] - 2027-01-01
 
 Clarified exact mandatory mixing quantities across the 13-shelf pantry (without inflating `SKILL.md` line count):
