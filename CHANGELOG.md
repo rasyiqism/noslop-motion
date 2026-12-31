@@ -2,6 +2,14 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.21.0] - 2027-01-01
+
+Upgraded **10 organic/painted/collage master plates (Batch B)** in `assets/styles/` (`640x420` JPEG q88, visually inspected, zero text, zero borders, zero AI neon slop):
+- **Single-plate AI generations (`4`):** `m01_saul_bass.jpg` (cut-paper silkscreen), `m04_pablo_ferro.jpg` (optical multi-panel split-screen with dry-brush slashes), `m05_kyle_cooper.jpg` (scratched 35mm emulsion & acetate collage), `m06_yuri_norstein.jpg` (multi-plane watercolor birch forest & vellum mist).
+- **Symmetrical `2x2` grid crop (`4`, native ~`610x402` per tile):** `m07_satoshi_kon.jpg` (match-cut tram/stairwell anime frame), `m25_herge_ligne_claire.jpg` (uniform-outline flat coastal seaplane), `m26_keith_haring.jpg` (flat screenprint kinetic contour figures), `m27_jean_michel_basquiat.jpg` (oil-stick/kraft-paper neo-expressionist collage).
+- **Symmetrical `2x1` diptych crop (`2`):** `m28_tadanori_yokoo.jpg` (silkscreen sunburst/wave/volcano/compass collage), `m29_affandi.jpg` (thick impasto oil coastal swirl landscape).
+- Rebuilt `gemini-web/` (`72` files `< 100`) and distribution zips.
+
 ## [1.20.0] - 2026-12-31
 
 Upgraded **10 code-native style and master plates** (`640x420` JPEG q88, rendered at 2x Retina HTML/SVG/Canvas using bundled OFL fonts):
