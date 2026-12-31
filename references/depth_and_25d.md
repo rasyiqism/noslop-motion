@@ -2,7 +2,7 @@
 
 True **2.5D** gives flat graphic ingredients (paper cutouts, SVG architecture, archival photos, typography, sprites) real spatial depth without turning the video into generic glossy 3D CGI.
 
-Reference plate: `assets/diagrams/depth_stack_25d.jpg` (5-plane Z-stack side view, parallax velocity ratios, atmospheric haze ladder, and isometric projection ratios).
+Reference plate: `references/diagrams/depth_stack_25d.jpg` (5-plane Z-stack side view, parallax velocity ratios, atmospheric haze ladder, and isometric projection ratios).
 
 ---
 

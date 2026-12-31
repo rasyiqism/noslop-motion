@@ -47,7 +47,7 @@ Alternate rapid kinetic hits with deliberate holds so the viewer's brain can abs
 
 ## 3. 3-Tier Motion Hierarchy & Density Budgets (Not Film, Not PPT)
 
-True motion graphics is **neither** slow cinema cuts **nor** choppy slide-by-slide PPT decks. It is a **continuous evolving visual system** where the stage and anchor persist while information morphs on every keyword. See `assets/diagrams/density_curve_film_ppt_mg.jpg`.
+True motion graphics is **neither** slow cinema cuts **nor** choppy slide-by-slide PPT decks. It is a **continuous evolving visual system** where the stage and anchor persist while information morphs on every keyword. See `references/diagrams/density_curve_film_ppt_mg.jpg`.
 
 | Tier | What Happens | Narrative Job | Failure Mode |
 |---|---|---|---|

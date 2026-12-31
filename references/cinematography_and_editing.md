@@ -6,7 +6,7 @@ Motion graphics feel like amateur slide decks when every shot stays at the exact
 
 ## 1. Six Shot Scales
 
-Visual comparison diagram: `assets/camera/shot_scales_ecu_ews.jpg`.
+Visual comparison diagram: `references/diagrams/shot_scales_ecu_ews.jpg`.
 
 | Code | Scale | Framing | Best Purpose | `9:16` Vertical Adaptation |
 |---|---|---|---|---|

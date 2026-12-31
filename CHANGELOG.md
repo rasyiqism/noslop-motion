@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.23.0] - 2027-01-01
+
+Moved conceptual teaching diagrams out of `assets/` so `assets/` contains strictly the 7 visual ingredient/runtime pantry folders (`art_styles`, `motion_styles`, `layouts`, `lighting`, `textures`, `characters`, `fonts`):
+- Merged `assets/camera/` (`shot_scales_ecu_ews.jpg`) and `assets/diagrams/` (`density_curve_film_ppt_mg.jpg`, `depth_stack_25d.jpg`, `visual_metaphor_map.jpg`) into `references/diagrams/` (note for custom scripts: update hardcoded paths).
+- Updated active references in `README.md`, `SKILL.md`, `references/cinematography_and_editing.md`, `references/depth_and_25d.md`, `references/pacing_and_story.md`, `references/visual_storytelling.md`, and `assets/ATTRIBUTION.md`.
+- Rebuilt `gemini-web/` (`72` files `< 100`) and distribution zips.
+
 ## [1.22.0] - 2027-01-01
 
 Renamed two visual reference directories to make art-direction vs choreography roles explicit (note for custom scripts: update hardcoded paths):

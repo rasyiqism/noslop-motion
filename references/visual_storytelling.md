@@ -3,8 +3,8 @@
 Great art direction alone still fails when visuals act as **stylish wallpaper** behind a spoken script. Every element on screen must actively translate what the viewer hears into a concrete, memorable visual idea.
 
 Reference plates:
-- `assets/diagrams/visual_metaphor_map.jpg`: Literal Cliché vs Medium-Native Metaphor + Keyword-to-Beat decomposition.
-- `assets/diagrams/density_curve_film_ppt_mg.jpg`: Film vs PPT Slide Deck vs True Motion Graphics pacing across a 30s timeline.
+- `references/diagrams/visual_metaphor_map.jpg`: Literal Cliché vs Medium-Native Metaphor + Keyword-to-Beat decomposition.
+- `references/diagrams/density_curve_film_ppt_mg.jpg`: Film vs PPT Slide Deck vs True Motion Graphics pacing across a 30s timeline.
 
 ---
 

@@ -30,7 +30,7 @@ Before writing code, declare both lines:
 |---|---|---|
 | **1. Art Styles (160)** | `references/160_art_styles.md` + `assets/art_styles/` | Picking visual base, flavor, and spice |
 | **2. Motion & Transitions** | `references/motion_and_transitions.md` + `assets/motion_styles/` | Picking choreography, transitions, beat verbs, and easing |
-| **3. Pacing & Storytelling** | `references/pacing_and_story.md`, `references/visual_storytelling.md`, `references/cinematography_and_editing.md` + `assets/camera/` + `assets/diagrams/` | Planning structure, script-driven density, metaphors, and shot scales |
+| **3. Pacing & Storytelling** | `references/pacing_and_story.md`, `references/visual_storytelling.md`, `references/cinematography_and_editing.md` + `references/diagrams/` | Planning structure, script-driven density, metaphors, and shot scales |
 | **4. Framing & Captions** | `references/framing_and_formats.md` + `assets/layouts/` + `references/captions_and_thumbnails.md` | Choosing layout keyframes, safe zones, captions, and cover/upload rules |
 | **5. Explainers & Asset Sourcing** | `references/explainer_primitives.md`, `references/asset_sourcing.md` | Building charts/diagrams and mixing coded, archival, screenshot, AI, or B-roll assets |
 | **6. Audio & VO Sync** | `references/vo_directing.md`, `references/sound_architecture.md`, `scripts/vo_assemble.py`, `scripts/audio_synth.py`, `examples/*` | Writing VO, mastering TTS/BGM, ducking, SFX cues, and SRT/VTT export |
@@ -40,7 +40,7 @@ Before writing code, declare both lines:
 | **10. SVG & Code Primitives** | `references/svg_motif_bank.md`, `references/code_primitives.md` | Writing deterministic geometric motifs and Canvas/JS algorithms |
 | **11. Master Artists (50)** | `references/50_master_artists.md` + `assets/art_styles/` (`m*.jpg`) | Adopting a master's composition/motion grammar |
 | **12. Character Systems (56)** | `references/character_rigging.md` + `assets/characters/` | Adding a 2D, 2.5D, or 3D character pipeline |
-| **13. Backends, 2.5D & Bible** | `references/engine_adapters.md`, `references/depth_and_25d.md` + `assets/diagrams/depth_stack_25d.jpg`, `references/motion_bible.md` | Targeting Remotion/Manim/3D/DCC, building 2.5D depth stacks, or series tokens |
+| **13. Backends, 2.5D & Bible** | `references/engine_adapters.md`, `references/depth_and_25d.md` + `references/diagrams/depth_stack_25d.jpg`, `references/motion_bible.md` | Targeting Remotion/Manim/3D/DCC, building 2.5D depth stacks, or series tokens |
 
 ## Execution & Mandatory QA Loop
 
