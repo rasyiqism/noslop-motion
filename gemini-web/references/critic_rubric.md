@@ -52,7 +52,24 @@ If ANY trigger appears in `qa_sheet.jpg`, the video **cannot** proceed to full M
 
 ---
 
-## 3. Mandatory Minimum 1 Revision Rule & User Preview Gate
+## 3. Six-Dimension Balance Scorecard (`1 - 5` Each)
+
+Pair the binary Negative Triggers above with a **numeric balance score** so frames cannot sneak through as lopsided, cramped, or hollow:
+
+| Dimension | `1` (Fail) | `3` (Acceptable) | `5` (Balanced / Studio-Grade) |
+|---|---|---|---|
+| **1. Spatial Weight** (L/R & T/B) | Heavily lopsided or floating dead-center with awkward empty side | Readable anchor with minor counterweight gap | Deliberate asymmetric or symmetric counterweight across margins |
+| **2. Scale Hierarchy** | Every object/word same medium size (flat visual priority) | Clear hero vs label, slight crowding | Unmistakable dominant hero (`35-60%`) + crisp secondary + quiet meta |
+| **3. Whitespace vs Density** | Either `90%` empty dead void OR jammed wall-to-wall | Clears `>= 30%` breathing room on most panels | Purposeful negative space (`Ma`) alternating with rich focal density |
+| **4. Color Balance (`60-30-10`)** | Muddy flat monotony or screaming multi-neon clash | Ground/ink/accent separation holds | Crisp polarity shifts across acts; accent reserved strictly for meaning |
+| **5. Rhythm & Beat Balance** | Uniform `5/5/5` PPT cadence, static `40s` hold, or nonstop chaos | Varied scene lengths with basic beat shifts | `Fast-Fast-Hold` contrast, rapid bursts balanced by clean reading holds |
+| **6. Audio & VO Balance** | Clipped, robotic dry silence, or BGM masking speech | Clean `-14 LUFS`, intelligible VO | `-14 LUFS / -1.0 dBTP`, carved vocal pocket, warm room tone, tight hit sync |
+
+**Pass Threshold:** Overall average **`>= 4.0 / 5.0`** and **zero dimensions `< 3`**. Any score of `1` or `2` forces a targeted revision before `SHIP`.
+
+---
+
+## 4. Mandatory Minimum 1 Revision Rule & User Preview Gate
 
 After inspecting the **first** `qa_sheet.jpg`:
 1. List the **2 weakest visual details** (even if there are zero crashes or errors).
@@ -64,7 +81,7 @@ After inspecting the **first** `qa_sheet.jpg`:
 
 ---
 
-## 4. Evidence-Before-Claim Checks & Delivery Block
+## 5. Evidence-Before-Claim Checks & Delivery Block
 
 Run automated DOM, grain, and dropout verification alongside the Blind Visual Critic before declaring any render complete:
 
@@ -91,6 +108,7 @@ Density: <N> macro scenes / <M> intra-scene beats (<X>% evolution, <S>s/beat avg
 Preflight: EXIT 0 (0 errors, 0 warnings, --strict)
 Render Audits: [READCHECK] 0 clipping / 0 safe-zone / 0 speed warnings | [QA] blackdetect: 0 unintended black segments
 Blind Critic: PASS (0 negative triggers, Mute Test PASS, 1 revision applied: <what changed>)
+Balance: <avg>/5.0 (Spatial: <n>, Scale: <n>, Space: <n>, Color: <n>, Rhythm: <n>, Audio: <n>)
 Audio/VO: <LUFS> integrated, <dBTP> true peak, +<dB> VO headroom
 Output: <WxH>, <fps>fps, <duration>s, <codec>, post-grain <N>, <size>
 ```

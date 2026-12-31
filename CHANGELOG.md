@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.17.0] - 2026-12-31
+
+Added the **Six-Dimension Balance Scorecard (`1 - 5`)** to `references/critic_rubric.md` so visual, spatial, color, rhythm, and audio balance are scored numerically instead of binary `PASS/FAIL` alone.
+
+### Balance Rubric Upgrade
+- **`references/critic_rubric.md`:** Added Section 3 (**Six-Dimension Balance Scorecard**: Spatial Weight, Scale Hierarchy, Whitespace vs Density, Color `60-30-10`, Rhythm & Beat Balance, Audio & VO Balance) with pass threshold (`>= 4.0 / 5.0` avg, zero dimensions `< 3`) and a `Balance:` evidence line in the delivery block.
+
 ## [1.16.0] - 2026-12-31
 
 Refactored both **`SKILL.md`** and **`gemini-web/SKILL.md`** into slim **progressive-disclosure routers** (~50-55 lines) with a **Mandatory Reading Gate** to eliminate *Premature Comprehension Bias* (where agents skipped reading `references/*.md` and JPG plates because `SKILL.md` leaked rules inline).
