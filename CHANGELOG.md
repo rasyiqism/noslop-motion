@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.20.0] - 2026-12-31
+
+Upgraded **10 code-native style and master plates** (`640x420` JPEG q88, rendered at 2x Retina HTML/SVG/Canvas using bundled OFL fonts):
+- **Optional Style Plates (`3`):** `153_brick_toy_modular.jpg` (isometric studded brick harbor diorama), `156_pcb_circuit_trace.jpg` (emerald/gold octilinear QFP-64 PCB board), `158_transit_diagram_map.jpg` (Harry Beck 6-line metro map with halo-stroked labels).
+- **Priority-2 Geometric/System Masters (`7`, upgraded from ~244px to `640x420`):** `m02_oskar_fischinger.jpg`, `m03_norman_mclaren.jpg`, `m09_josef_muller_brockmann.jpg`, `m10_massimo_vignelli.jpg`, `m21_bridget_riley.jpg`, `m22_vera_molnar.jpg`, `m23_sol_lewitt.jpg`.
+- Rebuilt `gemini-web/` (`72` files `< 100`) and distribution zips.
+
 ## [1.19.2] - 2026-12-31
 
 Completed all **14 of 14 Priority-1 style plate upgrades** in `assets/styles/` (`640x420` JPEG q88; `11` AI-generated + `3` 2x Retina HTML/SVG/Canvas):
