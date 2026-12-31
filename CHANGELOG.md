@@ -2,6 +2,14 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.12.0] - 2026-12-31
+
+Added **`references/asset_sourcing.md`**, establishing a clear **5-Channel Asset Sourcing Matrix** and compositing playbook for mixing coded graphics, AI-generated imagery, real archival photos, primary-source screenshots, and B-roll footage.
+
+### Asset Sourcing & Real-Media Integration
+- **`references/asset_sourcing.md`:** Defines when to use and ban each channel (**Coded/Procedural**, **AI-Generated**, **Sourced Real Images/Archives**, **Primary-Source Screenshots** for `FACTS.md` evidence instead of fake retyped CSS boxes, and **Real Video/B-Roll**), plus a 4-step anti-slop compositing pass (`crop`, `multiply`/paper harmony, `B02`/`#camera`/`B08` motion motivation, optional 2.5D depth) and attribution/resolution safety rules (`24` docs in `references/`).
+- **Docs & Package Sync:** Updated `SKILL.md`, `README.md`, `CHANGELOG.md`, and rebuilt `gemini-web/` (`71` files `< 100`).
+
 ## [1.11.0] - 2026-12-31
 
 Tightened on-screen copy rules into a **Visual-First Zero-PPT Text Discipline** so narrated videos with subtitles never suffer from double-reading fatigue.
