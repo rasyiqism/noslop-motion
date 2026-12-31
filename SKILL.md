@@ -12,8 +12,8 @@ This file is an **index only**, NOT the rulebook. Every rule, catalog, formula, 
 Do **not** guess codes, limits, or rules from memory or from this summary. Before declaring a Recipe or writing scene code, **open and read** the required references for your task (and inspect the chosen JPG plates):
 
 1. **Always required (every video):**
-   - `references/160_art_styles.md` (+ inspect ONLY the 2-3 chosen JPGs in `assets/styles/`)
-   - `references/motion_and_transitions.md` (+ chosen `mgNN` JPG in `assets/motion/`)
+   - `references/160_art_styles.md` (+ inspect ONLY the 2-3 chosen JPGs in `assets/art_styles/`)
+   - `references/motion_and_transitions.md` (+ chosen `mgNN` JPG in `assets/motion_styles/`)
    - `references/pacing_and_story.md` and `references/visual_storytelling.md`
    - `references/framing_and_formats.md` (+ chosen `lNN` JPGs in `assets/layouts/`)
    - `references/video_copywriting.md` and `references/asset_sourcing.md`
@@ -28,8 +28,8 @@ Before writing code, declare both lines:
 
 | Shelf | Files | Open When |
 |---|---|---|
-| **1. Art Styles (160)** | `references/160_art_styles.md` + `assets/styles/` | Picking visual base, flavor, and spice |
-| **2. Motion & Transitions** | `references/motion_and_transitions.md` + `assets/motion/` | Picking choreography, transitions, beat verbs, and easing |
+| **1. Art Styles (160)** | `references/160_art_styles.md` + `assets/art_styles/` | Picking visual base, flavor, and spice |
+| **2. Motion & Transitions** | `references/motion_and_transitions.md` + `assets/motion_styles/` | Picking choreography, transitions, beat verbs, and easing |
 | **3. Pacing & Storytelling** | `references/pacing_and_story.md`, `references/visual_storytelling.md`, `references/cinematography_and_editing.md` + `assets/camera/` + `assets/diagrams/` | Planning structure, script-driven density, metaphors, and shot scales |
 | **4. Framing & Captions** | `references/framing_and_formats.md` + `assets/layouts/` + `references/captions_and_thumbnails.md` | Choosing layout keyframes, safe zones, captions, and cover/upload rules |
 | **5. Explainers & Asset Sourcing** | `references/explainer_primitives.md`, `references/asset_sourcing.md` | Building charts/diagrams and mixing coded, archival, screenshot, AI, or B-roll assets |
@@ -38,7 +38,7 @@ Before writing code, declare both lines:
 | **8. Palettes, Lighting & Surface** | `references/color_palettes.md`, `references/lighting_and_atmosphere.md` + `assets/lighting/`, `references/surface_and_textures.md` + `assets/textures/` | Picking palette polarity, lighting setup, and tactile texture |
 | **9. Video Copywriting** | `references/video_copywriting.md` | Deciding what belongs on canvas vs VO vs subtitles |
 | **10. SVG & Code Primitives** | `references/svg_motif_bank.md`, `references/code_primitives.md` | Writing deterministic geometric motifs and Canvas/JS algorithms |
-| **11. Master Artists (50)** | `references/50_master_artists.md` + `assets/styles/` (`m*.jpg`) | Adopting a master's composition/motion grammar |
+| **11. Master Artists (50)** | `references/50_master_artists.md` + `assets/art_styles/` (`m*.jpg`) | Adopting a master's composition/motion grammar |
 | **12. Character Systems (56)** | `references/character_rigging.md` + `assets/characters/` | Adding a 2D, 2.5D, or 3D character pipeline |
 | **13. Backends, 2.5D & Bible** | `references/engine_adapters.md`, `references/depth_and_25d.md` + `assets/diagrams/depth_stack_25d.jpg`, `references/motion_bible.md` | Targeting Remotion/Manim/3D/DCC, building 2.5D depth stacks, or series tokens |
 

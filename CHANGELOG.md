@@ -2,6 +2,14 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.22.0] - 2027-01-01
+
+Renamed two visual reference directories to make art-direction vs choreography roles explicit (note for custom scripts: update hardcoded paths):
+- `assets/styles/` -> `assets/art_styles/` (`189` JPGs: `158` art style plates + `31` master artist plates `m*.jpg`).
+- `assets/motion/` -> `assets/motion_styles/` (`12` JPGs: `MG01`-`MG12` 3-beat choreography storyboards).
+- Updated active references in `LICENSE`, `README.md`, `SKILL.md`, `references/160_art_styles.md`, `references/50_master_artists.md`, `references/motion_and_transitions.md`, and `assets/ATTRIBUTION.md` (earlier changelog entries remain untouched as historical record).
+- Rebuilt `gemini-web/` (`72` files `< 100`) and distribution zips.
+
 ## [1.21.0] - 2027-01-01
 
 Upgraded **10 organic/painted/collage master plates (Batch B)** in `assets/styles/` (`640x420` JPEG q88, visually inspected, zero text, zero borders, zero AI neon slop):

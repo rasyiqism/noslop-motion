@@ -1,6 +1,6 @@
 # 160 World, Game & Digital Visual Art Style Ingredients (Pantry Reference)
 
-Styles `#001` through `#102` and `#105` through `#160` (158 of 160 styles) each have an individual verified visual reference JPG in `assets/styles/<Asset>` (listed verbatim in the `Asset` column below; see `assets/ATTRIBUTION.md` for open-license attribution on external plates and local CC0 renders). Styles `#103` and `#104` are `*(text only)*` recipes (no JPGs). Load ONLY the 2-3 individual JPGs you select for your recipe.
+Styles `#001` through `#102` and `#105` through `#160` (158 of 160 styles) each have an individual verified visual reference JPG in `assets/art_styles/<Asset>` (listed verbatim in the `Asset` column below; see `assets/ATTRIBUTION.md` for open-license attribution on external plates and local CC0 renders). Styles `#103` and `#104` are `*(text only)*` recipes (no JPGs). Load ONLY the 2-3 individual JPGs you select for your recipe.
 
 Use this pantry to **cook** a distinct, non-generic motion graphic style for any video topic.
 Do **not** mix more than **2-3 ingredients** per video. Always combine:

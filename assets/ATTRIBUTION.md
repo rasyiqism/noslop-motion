@@ -24,37 +24,37 @@ All external visual reference JPGs listed below were sourced from Wikimedia Comm
 | `assets/characters/c41_live2d_vtuber.jpg` | File:Garnet Live2d - A Free libre Model.png (Garnet Live2D VTuber model by salmon-snake / Salmon Snake Games) | CC0 | https://commons.wikimedia.org/wiki/File:Garnet_Live2d_-_A_Free_libre_Model.png |
 | `assets/characters/c46_grease_pencil_25d.jpg` | Blender Open Movie *Hero* (2018) Grease Pencil 2.5D frame (Blender Studio) | CC BY 4.0 | https://studio.blender.org/films/hero/ |
 | `assets/characters/c52_stylized_pbr.jpg` | Blender Open Movie *Sprite Fright* (2021) stylized PBR characters frame (Blender Studio) | CC BY 4.0 | https://studio.blender.org/films/sprite-fright/ |
-| `assets/styles/m13_paul_rand.jpg` | File:Eye Bee M Rebus Logo.jpg (Paul Rand, 1981) | Public domain | https://commons.wikimedia.org/wiki/File:Eye_Bee_M_Rebus_Logo.jpg |
-| `assets/styles/m15_david_carson.jpg` | File:1970s fanzines (21224199545).jpg (distressed xerox cut-and-paste zine typography collage) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:1970s_fanzines_%2821224199545%29.jpg |
-| `assets/styles/m18_wassily_kandinsky.jpg` | File:Vassily Kandinsky, 1926 - Several Circles, Gugg 0910 25.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg |
-| `assets/styles/m20_mc_escher.jpg` | File:Impossible staircase.svg (Penrose impossible staircase) | Public domain | https://commons.wikimedia.org/wiki/File:Impossible_staircase.svg |
-| `assets/styles/m30_edward_tufte.jpg` | File:Minard.png (Charles Joseph Minard, 1869 *Carte Figurative*) | Public domain | https://commons.wikimedia.org/wiki/File:Minard.png |
-| `assets/styles/m47_shigeo_fukuda.jpg` | File:Romeo and Juliet1.jpg (cropped cleanly to right-page *Romeo and Juliet* figure-ground graphic) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Romeo_and_Juliet1.jpg |
-| `assets/styles/039_swiss_style.jpg` | File:Josef Müller-Brockmann der Film.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann_der_Film.jpg |
-| `assets/styles/047_street_art_graffiti.jpg` | File:Graffiti aus der Hall of Fame in Ingolstadt.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Graffiti_aus_der_Hall_of_Fame_in_Ingolstadt.jpg |
-| `assets/styles/101_shin_hanga_twilight.jpg` | File:NDL-DC 2586549-15 Kawase Hasui S02.jpg (cropped to woodblock print) | Public domain | https://commons.wikimedia.org/wiki/File:NDL-DC_2586549-15_Kawase_Hasui_S02.jpg |
-| `assets/styles/102_soviet_space_poster.jpg` | File:1959 CPA 2275.jpg | Public domain | https://commons.wikimedia.org/wiki/File:1959_CPA_2275.jpg |
-| `assets/styles/105_wabi_sabi_linen.jpg` | File:Linen canvas.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Linen_canvas.jpg |
-| `assets/styles/106_bauhaus_photogram.jpg` | File:-Photogram; Laboratory Equipment- MET DP106486.jpg | CC0 | https://commons.wikimedia.org/wiki/File:-Photogram;_Laboratory_Equipment-_MET_DP106486.jpg |
-| `assets/styles/107_cyanotype_blueprint.jpg` | File:Anna Atkins, Ferns. Specimen of Cyanotype, 1840s, NGA 136477.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Anna_Atkins,_Ferns._Specimen_of_Cyanotype,_1840s,_NGA_136477.jpg |
-| `assets/styles/108_letterpress_deboss.jpg` | Embossed/debossed (we couldn't decide) by Marcin Wichary (via Openverse/Flickr) | CC BY 2.0 | https://www.flickr.com/photos/8399025@N07/2406511083 |
-| `assets/styles/109_screenprint_gig_poster.jpg` | File:WPA-Forum-for-Artists-poster-1936.jpg | Public domain | https://commons.wikimedia.org/wiki/File:WPA-Forum-for-Artists-poster-1936.jpg |
-| `assets/styles/110_teletext_80s.jpg` | File:Bultekst-p103-1984.png | CC0 | https://commons.wikimedia.org/wiki/File:Bultekst-p103-1984.png |
-| `assets/styles/112_avionics_hud.jpg` | File:Head-Up Display information on a McDonnell Douglas FA-18C Hornet of VFA-136 at Naval Air Station Jacksonville, Florida (USA), 1 June 1993 (6486714).jpg | Public domain | https://commons.wikimedia.org/wiki/File:Head-Up_Display_information_on_a_McDonnell_Douglas_FA-18C_Hornet_of_VFA-136_at_Naval_Air_Station_Jacksonville,_Florida_(USA),_1_June_1993_(6486714).jpg |
-| `assets/styles/113_haeckel_botanical.jpg` | File:Haeckel Actiniae.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Haeckel_Actiniae.jpg |
-| `assets/styles/114_topographic_contour.jpg` | File:Sussex Airport on USGS Hamburg quadrangle, 1954.png | Public domain | https://commons.wikimedia.org/wiki/File:Sussex_Airport_on_USGS_Hamburg_quadrangle,_1954.png |
-| `assets/styles/115_axonometric_cutaway.jpg` | File:Saint-Philibert Tournus in Auguste Choisy bpt6k6584016q 213.png (composited on #F7F4EC paper) | Public domain | https://commons.wikimedia.org/wiki/File:Saint-Philibert_Tournus_in_Auguste_Choisy_bpt6k6584016q_213.png |
-| `assets/styles/116_thermal_infrared.jpg` | File:Infrared dog.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Infrared_dog.jpg |
-| `assets/styles/117_xray_radiograph.jpg` | File:Two hands, viewed through x-ray. Photoprint from radiograph Wellcome V0029554.jpg (inverted & tinted to #0C1A24 cyan-slate) | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Two_hands,_viewed_through_x-ray._Photoprint_from_radiograph_Wellcome_V0029554.jpg |
-| `assets/styles/118_stained_glass_2d.jpg` | File:Vitrail Chartres 210209 07.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Vitrail_Chartres_210209_07.jpg |
-| `assets/styles/120_brutalist_manifesto.jpg` | File:RIAN archive 674327 Premiere poster of "Bug" play based on Vladimir Mayakovsky's work.jpg | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:RIAN_archive_674327_Premiere_poster_of_%22Bug%22_play_based_on_Vladimir_Mayakovsky%27s_work.jpg |
-| `assets/styles/122_fractal_raymarching.jpg` | File:050 Mandelbulb 3D.jpg (Mariagata1959) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:050_Mandelbulb_3D.jpg |
-| `assets/styles/124_oscilloscope_vector.jpg` | File:Lissajous figure.JPG (Greg Francke) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Lissajous_figure.JPG |
-| `assets/styles/130_ansi_petscii_art.jpg` | File:More ANSI art.png (Ranunculoid) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:More_ANSI_art.png |
-| `assets/styles/133_webcore_weirdcore.jpg` | File:DFC 3491 Dimly lit hotel corridor with a deep red carpet stretching into the distance flanked by warm-toned walls and evenly spaced doorways.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:DFC_3491_Dimly_lit_hotel_corridor_with_a_deep_red_carpet_stretching_into_the_distance_flanked_by_warm-toned_walls_and_evenly_spaced_doorways.jpg |
-| `assets/styles/134_solarpunk.jpg` | File:Berlin Friedrichstraße Utopia 2048 small file.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Berlin_Friedrichstra%C3%9Fe_Utopia_2048_small_file.jpg |
-| `assets/styles/138_lidar_point_cloud.jpg` | File:Ouster OS1-64 lidar point cloud of intersection of Folsom and Dore St, San Francisco.png | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Ouster_OS1-64_lidar_point_cloud_of_intersection_of_Folsom_and_Dore_St,_San_Francisco.png |
-| `assets/styles/140_matte_painting_scifi.jpg` | File:SpringOpenMovie-desend.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:SpringOpenMovie-desend.jpg |
+| `assets/art_styles/m13_paul_rand.jpg` | File:Eye Bee M Rebus Logo.jpg (Paul Rand, 1981) | Public domain | https://commons.wikimedia.org/wiki/File:Eye_Bee_M_Rebus_Logo.jpg |
+| `assets/art_styles/m15_david_carson.jpg` | File:1970s fanzines (21224199545).jpg (distressed xerox cut-and-paste zine typography collage) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:1970s_fanzines_%2821224199545%29.jpg |
+| `assets/art_styles/m18_wassily_kandinsky.jpg` | File:Vassily Kandinsky, 1926 - Several Circles, Gugg 0910 25.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg |
+| `assets/art_styles/m20_mc_escher.jpg` | File:Impossible staircase.svg (Penrose impossible staircase) | Public domain | https://commons.wikimedia.org/wiki/File:Impossible_staircase.svg |
+| `assets/art_styles/m30_edward_tufte.jpg` | File:Minard.png (Charles Joseph Minard, 1869 *Carte Figurative*) | Public domain | https://commons.wikimedia.org/wiki/File:Minard.png |
+| `assets/art_styles/m47_shigeo_fukuda.jpg` | File:Romeo and Juliet1.jpg (cropped cleanly to right-page *Romeo and Juliet* figure-ground graphic) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Romeo_and_Juliet1.jpg |
+| `assets/art_styles/039_swiss_style.jpg` | File:Josef Müller-Brockmann der Film.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Josef_M%C3%BCller-Brockmann_der_Film.jpg |
+| `assets/art_styles/047_street_art_graffiti.jpg` | File:Graffiti aus der Hall of Fame in Ingolstadt.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Graffiti_aus_der_Hall_of_Fame_in_Ingolstadt.jpg |
+| `assets/art_styles/101_shin_hanga_twilight.jpg` | File:NDL-DC 2586549-15 Kawase Hasui S02.jpg (cropped to woodblock print) | Public domain | https://commons.wikimedia.org/wiki/File:NDL-DC_2586549-15_Kawase_Hasui_S02.jpg |
+| `assets/art_styles/102_soviet_space_poster.jpg` | File:1959 CPA 2275.jpg | Public domain | https://commons.wikimedia.org/wiki/File:1959_CPA_2275.jpg |
+| `assets/art_styles/105_wabi_sabi_linen.jpg` | File:Linen canvas.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Linen_canvas.jpg |
+| `assets/art_styles/106_bauhaus_photogram.jpg` | File:-Photogram; Laboratory Equipment- MET DP106486.jpg | CC0 | https://commons.wikimedia.org/wiki/File:-Photogram;_Laboratory_Equipment-_MET_DP106486.jpg |
+| `assets/art_styles/107_cyanotype_blueprint.jpg` | File:Anna Atkins, Ferns. Specimen of Cyanotype, 1840s, NGA 136477.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Anna_Atkins,_Ferns._Specimen_of_Cyanotype,_1840s,_NGA_136477.jpg |
+| `assets/art_styles/108_letterpress_deboss.jpg` | Embossed/debossed (we couldn't decide) by Marcin Wichary (via Openverse/Flickr) | CC BY 2.0 | https://www.flickr.com/photos/8399025@N07/2406511083 |
+| `assets/art_styles/109_screenprint_gig_poster.jpg` | File:WPA-Forum-for-Artists-poster-1936.jpg | Public domain | https://commons.wikimedia.org/wiki/File:WPA-Forum-for-Artists-poster-1936.jpg |
+| `assets/art_styles/110_teletext_80s.jpg` | File:Bultekst-p103-1984.png | CC0 | https://commons.wikimedia.org/wiki/File:Bultekst-p103-1984.png |
+| `assets/art_styles/112_avionics_hud.jpg` | File:Head-Up Display information on a McDonnell Douglas FA-18C Hornet of VFA-136 at Naval Air Station Jacksonville, Florida (USA), 1 June 1993 (6486714).jpg | Public domain | https://commons.wikimedia.org/wiki/File:Head-Up_Display_information_on_a_McDonnell_Douglas_FA-18C_Hornet_of_VFA-136_at_Naval_Air_Station_Jacksonville,_Florida_(USA),_1_June_1993_(6486714).jpg |
+| `assets/art_styles/113_haeckel_botanical.jpg` | File:Haeckel Actiniae.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Haeckel_Actiniae.jpg |
+| `assets/art_styles/114_topographic_contour.jpg` | File:Sussex Airport on USGS Hamburg quadrangle, 1954.png | Public domain | https://commons.wikimedia.org/wiki/File:Sussex_Airport_on_USGS_Hamburg_quadrangle,_1954.png |
+| `assets/art_styles/115_axonometric_cutaway.jpg` | File:Saint-Philibert Tournus in Auguste Choisy bpt6k6584016q 213.png (composited on #F7F4EC paper) | Public domain | https://commons.wikimedia.org/wiki/File:Saint-Philibert_Tournus_in_Auguste_Choisy_bpt6k6584016q_213.png |
+| `assets/art_styles/116_thermal_infrared.jpg` | File:Infrared dog.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Infrared_dog.jpg |
+| `assets/art_styles/117_xray_radiograph.jpg` | File:Two hands, viewed through x-ray. Photoprint from radiograph Wellcome V0029554.jpg (inverted & tinted to #0C1A24 cyan-slate) | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Two_hands,_viewed_through_x-ray._Photoprint_from_radiograph_Wellcome_V0029554.jpg |
+| `assets/art_styles/118_stained_glass_2d.jpg` | File:Vitrail Chartres 210209 07.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Vitrail_Chartres_210209_07.jpg |
+| `assets/art_styles/120_brutalist_manifesto.jpg` | File:RIAN archive 674327 Premiere poster of "Bug" play based on Vladimir Mayakovsky's work.jpg | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:RIAN_archive_674327_Premiere_poster_of_%22Bug%22_play_based_on_Vladimir_Mayakovsky%27s_work.jpg |
+| `assets/art_styles/122_fractal_raymarching.jpg` | File:050 Mandelbulb 3D.jpg (Mariagata1959) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:050_Mandelbulb_3D.jpg |
+| `assets/art_styles/124_oscilloscope_vector.jpg` | File:Lissajous figure.JPG (Greg Francke) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Lissajous_figure.JPG |
+| `assets/art_styles/130_ansi_petscii_art.jpg` | File:More ANSI art.png (Ranunculoid) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:More_ANSI_art.png |
+| `assets/art_styles/133_webcore_weirdcore.jpg` | File:DFC 3491 Dimly lit hotel corridor with a deep red carpet stretching into the distance flanked by warm-toned walls and evenly spaced doorways.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:DFC_3491_Dimly_lit_hotel_corridor_with_a_deep_red_carpet_stretching_into_the_distance_flanked_by_warm-toned_walls_and_evenly_spaced_doorways.jpg |
+| `assets/art_styles/134_solarpunk.jpg` | File:Berlin Friedrichstraße Utopia 2048 small file.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Berlin_Friedrichstra%C3%9Fe_Utopia_2048_small_file.jpg |
+| `assets/art_styles/138_lidar_point_cloud.jpg` | File:Ouster OS1-64 lidar point cloud of intersection of Folsom and Dore St, San Francisco.png | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Ouster_OS1-64_lidar_point_cloud_of_intersection_of_Folsom_and_Dore_St,_San_Francisco.png |
+| `assets/art_styles/140_matte_painting_scifi.jpg` | File:SpringOpenMovie-desend.jpg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:SpringOpenMovie-desend.jpg |
 
 ## Project-Generated Digital and SVG Reference Renders
 
@@ -72,24 +72,24 @@ The following visual references were authored and rendered directly as local HTM
 | `assets/characters/c54_ragdoll_physics_bean.jpg` | Original studio-lit ragdoll physics bean characters tumbling with motion trail and soft shadows (640x400) | CC0 | Local synthetic reference render |
 | `assets/characters/c55_modular_parametric.jpg` | Original 6-variant modular parametric avatar customization sheet with swappable slots (640x440) | CC0 | Local synthetic reference render |
 | `assets/characters/c56_procedural_ik_creature.jpg` | Original silhouetted multi-jointed procedural IK spider creature with 2-bone solver labels (640x400) | CC0 | Local synthetic reference render |
-| `assets/styles/m14_paula_scher.jpg` | Original Public-Theater-style architectural typographic poster (homage to Paula Scher) | CC0 | Local SVG render (`m14_scher.html`) |
-| `assets/styles/111_win95_desktop.jpg` | Original pixel-authentic HTML/CSS Windows 95 desktop reference render (640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/119_vhs_analog_osd.jpg` | Original pixel-authentic HTML/Canvas VHS CRT + phosphor green OSD reference render (640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/121_demoscene_amiga.jpg` | Original procedural HTML5 Canvas Amiga 64KB demoscene render (copper bars, 3D plasma-checkerboard tunnel, Boing Ball, sine scroller, 640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/123_cellular_automata.jpg` | Original Python/NumPy Gray-Scott reaction-diffusion PDE simulation (Du=0.16, Dv=0.08, f=0.037, k=0.060, 4800 steps, 640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/125_data_minimalism_ikeda.jpg` | Original HTML5 Canvas Ryoji Ikeda-style data minimalism render (B&W barcode strips, micro hex/binary grids, spectral scanlines, 640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/126_fui_scifi_hud.jpg` | Original HTML5 Canvas FUI sci-fi HUD render (concentric radial arcs, 3D wireframe globe, orbital telemetry, FFT and waveforms, 640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/127_web1_geocities.jpg` | Original HTML/CSS Web 1.0 GeoCities (1996) render (starry tiled bg, beveled #C0C0C0 tables, #0000EE links, Under Construction banner, hit counter, 640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/128_net_art_glitch.jpg` | Original HTML/CSS 1990s Net.art browser-error render (JODI-style green-on-black raw HTML/ASCII, broken-image icons, cascading error dialogs, 640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/129_skeuomorphism_aqua.jpg` | Original HTML/CSS Mac OS X Aqua / iOS 6 skeuomorphism render (woven linen, brushed metal titlebar, translucent gel buttons, metallic rotary knob, Aqua progress bar, 640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/131_synthwave_outrun.jpg` | Original HTML5 Canvas Synthwave / Outrun sunset, wireframe mountains and perspective laser grid render (640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/132_frutiger_metro.jpg` | Original SVG/HTML Frutiger Metro / Vectorbloom concentric rings, ribbons and floral flourishes render (640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/135_cybersigilism_chrome.jpg` | Original normal-mapped liquid-mercury chrome symmetrical Cyber-Sigilism render (640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/136_hyperpop_plastic3d.jpg` | Hyperpop / Post-Internet Plastic reference plate (mirror-chrome torus, inflated candy-magenta starbursts, acid-lime ribbon, cyan acrylic, holographic foil, 640x420) | CC0 | Regenerated project reference plate (v1.19.2) |
-| `assets/styles/137_abstract_3d_sculpture.jpg` | Original SDF raymarched studio-lit twisted metallic ribbon and glass orb 3D sculpture render (640x420) | CC0 | Local synthetic reference render |
-| `assets/styles/139_liquid_glsl_shader.jpg` | Original double domain-warped fBM oil-slick liquid marble shader render in NumPy (640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/m14_paula_scher.jpg` | Original Public-Theater-style architectural typographic poster (homage to Paula Scher) | CC0 | Local SVG render (`m14_scher.html`) |
+| `assets/art_styles/111_win95_desktop.jpg` | Original pixel-authentic HTML/CSS Windows 95 desktop reference render (640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/119_vhs_analog_osd.jpg` | Original pixel-authentic HTML/Canvas VHS CRT + phosphor green OSD reference render (640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/121_demoscene_amiga.jpg` | Original procedural HTML5 Canvas Amiga 64KB demoscene render (copper bars, 3D plasma-checkerboard tunnel, Boing Ball, sine scroller, 640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/123_cellular_automata.jpg` | Original Python/NumPy Gray-Scott reaction-diffusion PDE simulation (Du=0.16, Dv=0.08, f=0.037, k=0.060, 4800 steps, 640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/125_data_minimalism_ikeda.jpg` | Original HTML5 Canvas Ryoji Ikeda-style data minimalism render (B&W barcode strips, micro hex/binary grids, spectral scanlines, 640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/126_fui_scifi_hud.jpg` | Original HTML5 Canvas FUI sci-fi HUD render (concentric radial arcs, 3D wireframe globe, orbital telemetry, FFT and waveforms, 640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/127_web1_geocities.jpg` | Original HTML/CSS Web 1.0 GeoCities (1996) render (starry tiled bg, beveled #C0C0C0 tables, #0000EE links, Under Construction banner, hit counter, 640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/128_net_art_glitch.jpg` | Original HTML/CSS 1990s Net.art browser-error render (JODI-style green-on-black raw HTML/ASCII, broken-image icons, cascading error dialogs, 640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/129_skeuomorphism_aqua.jpg` | Original HTML/CSS Mac OS X Aqua / iOS 6 skeuomorphism render (woven linen, brushed metal titlebar, translucent gel buttons, metallic rotary knob, Aqua progress bar, 640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/131_synthwave_outrun.jpg` | Original HTML5 Canvas Synthwave / Outrun sunset, wireframe mountains and perspective laser grid render (640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/132_frutiger_metro.jpg` | Original SVG/HTML Frutiger Metro / Vectorbloom concentric rings, ribbons and floral flourishes render (640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/135_cybersigilism_chrome.jpg` | Original normal-mapped liquid-mercury chrome symmetrical Cyber-Sigilism render (640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/136_hyperpop_plastic3d.jpg` | Hyperpop / Post-Internet Plastic reference plate (mirror-chrome torus, inflated candy-magenta starbursts, acid-lime ribbon, cyan acrylic, holographic foil, 640x420) | CC0 | Regenerated project reference plate (v1.19.2) |
+| `assets/art_styles/137_abstract_3d_sculpture.jpg` | Original SDF raymarched studio-lit twisted metallic ribbon and glass orb 3D sculpture render (640x420) | CC0 | Local synthetic reference render |
+| `assets/art_styles/139_liquid_glsl_shader.jpg` | Original double domain-warped fBM oil-slick liquid marble shader render in NumPy (640x420) | CC0 | Local synthetic reference render |
 
-## Motion Choreography 3-Beat Storyboards (`assets/motion/`)
+## Motion Choreography 3-Beat Storyboards (`assets/motion_styles/`)
 
 The following 12 3-beat motion choreography storyboard references (`640x260`, JPEG q85) were authored and rendered directly as local HTML/SVG/Canvas artwork under CC0:
 
@@ -98,18 +98,18 @@ The following 12 3-beat motion choreography storyboard references (`640x260`, JP
 | `assets/diagrams/depth_stack_25d.jpg` | 5-plane 2.5D Z-stack camera frustum, parallax velocity bars, exploded 30deg isometric slabs, and grounding rules (1600x960) | CC0 | Local procedural Pillow render (`gen_v1100_25d.py`) |
 | `assets/diagrams/density_curve_film_ppt_mg.jpg` | 30-second timeline anatomy diagram comparing Film vs PPT Slide Deck vs True Motion Graphics (1600x960) | CC0 | Local procedural Pillow render (`gen_v190_diagrams.py`) |
 | `assets/diagrams/visual_metaphor_map.jpg` | Visual metaphor mapping (cliche vs medium-native) and 10.5s keyword-to-beat decomposition diagram (1600x960) | CC0 | Local procedural Pillow render (`gen_v190_diagrams.py`) |
-| `assets/motion/mg01_visual_music.jpg` | MG01 Visual Music & Abstract Film 3-beat storyboard (Beat Pulse -> Chord Burst -> Wave Sweep) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
-| `assets/motion/mg02_title_modernism.jpg` | MG02 Film Title Sequence Modernism 3-beat storyboard (Paper Slant -> 3-Panel Split -> Silhouette Cut) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
-| `assets/motion/mg03_broadcast_ident.jpg` | MG03 Broadcast Design & Channel Ident 3-beat storyboard (Collage Bumper -> Logo Snap -> Lower-Third) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
-| `assets/motion/mg04_swiss_grid_reflow.jpg` | MG04 Swiss / Editorial Grid-Reflow 3-beat storyboard (6-Col Grid -> Dynamic Reflow -> Asymmetric Lock) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
-| `assets/motion/mg05_variable_type.jpg` | MG05 Variable-Type & Kinetic Typography 3-beat storyboard (Ultra-Condensed -> Wave & Slit-Scan -> Expanded Impact) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
-| `assets/motion/mg06_documentary_vox.jpg` | MG06 Documentary & Visual Journalism 3-beat storyboard (Clip Highlight -> Topo Map Route -> Data Callout) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
-| `assets/motion/mg07_cel_tactile_12fps.jpg` | MG07 Cel & Mixed-Media Tactile 12fps 3-beat storyboard (Hand-Inked Pose -> 12FPS Smear Arc -> Starburst Settle) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
-| `assets/motion/mg08_explainer_morph.jpg` | MG08 Explainer & Visual Metaphor 2D 3-beat storyboard (Gear & Bulb -> Fluid Morph -> Rocket Metaphor) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
-| `assets/motion/mg09_3d_matchcut.jpg` | MG09 3D Product & Abstract Satisfying Motion 3-beat storyboard (Matte Sphere -> Chrome Swap -> Prism Macro) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
-| `assets/motion/mg10_ui_choreography.jpg` | MG10 UI / Product Choreography 3-beat storyboard (Cursor Approach -> Spring Click -> Card Expansion) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
-| `assets/motion/mg11_fui_telemetry.jpg` | MG11 FUI & Telemetry Motion 3-beat storyboard (Boot Cascade -> Radial HUD Lock -> Wireframe Live) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
-| `assets/motion/mg12_acid_brutalist.jpg` | MG12 Anti-Design / Acid & Brutalist Motion 3-beat storyboard (Acid Slab -> 2F Invert Flash -> Edge Collision) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
+| `assets/motion_styles/mg01_visual_music.jpg` | MG01 Visual Music & Abstract Film 3-beat storyboard (Beat Pulse -> Chord Burst -> Wave Sweep) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
+| `assets/motion_styles/mg02_title_modernism.jpg` | MG02 Film Title Sequence Modernism 3-beat storyboard (Paper Slant -> 3-Panel Split -> Silhouette Cut) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
+| `assets/motion_styles/mg03_broadcast_ident.jpg` | MG03 Broadcast Design & Channel Ident 3-beat storyboard (Collage Bumper -> Logo Snap -> Lower-Third) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
+| `assets/motion_styles/mg04_swiss_grid_reflow.jpg` | MG04 Swiss / Editorial Grid-Reflow 3-beat storyboard (6-Col Grid -> Dynamic Reflow -> Asymmetric Lock) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
+| `assets/motion_styles/mg05_variable_type.jpg` | MG05 Variable-Type & Kinetic Typography 3-beat storyboard (Ultra-Condensed -> Wave & Slit-Scan -> Expanded Impact) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
+| `assets/motion_styles/mg06_documentary_vox.jpg` | MG06 Documentary & Visual Journalism 3-beat storyboard (Clip Highlight -> Topo Map Route -> Data Callout) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
+| `assets/motion_styles/mg07_cel_tactile_12fps.jpg` | MG07 Cel & Mixed-Media Tactile 12fps 3-beat storyboard (Hand-Inked Pose -> 12FPS Smear Arc -> Starburst Settle) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
+| `assets/motion_styles/mg08_explainer_morph.jpg` | MG08 Explainer & Visual Metaphor 2D 3-beat storyboard (Gear & Bulb -> Fluid Morph -> Rocket Metaphor) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
+| `assets/motion_styles/mg09_3d_matchcut.jpg` | MG09 3D Product & Abstract Satisfying Motion 3-beat storyboard (Matte Sphere -> Chrome Swap -> Prism Macro) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
+| `assets/motion_styles/mg10_ui_choreography.jpg` | MG10 UI / Product Choreography 3-beat storyboard (Cursor Approach -> Spring Click -> Card Expansion) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
+| `assets/motion_styles/mg11_fui_telemetry.jpg` | MG11 FUI & Telemetry Motion 3-beat storyboard (Boot Cascade -> Radial HUD Lock -> Wireframe Live) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
+| `assets/motion_styles/mg12_acid_brutalist.jpg` | MG12 Anti-Design / Acid & Brutalist Motion 3-beat storyboard (Acid Slab -> 2F Invert Flash -> Edge Collision) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
 
 ## Anti-Slop Layout Wireframes (`assets/layouts/`)
 
@@ -158,4 +158,4 @@ Original procedural ray-cast lighting studies, surface/print-finish swatches, an
 
 Original procedural visual reference plates generated with Python/NumPy/Pillow and bundled SIL OFL 1.1 offline fonts, dedicated to the public domain (CC0 1.0).
 
-- `assets/styles/141_silent_film_1920s.jpg` through `assets/styles/160_agent_crowd_sim.jpg` (20 styles, `640x420`)
+- `assets/art_styles/141_silent_film_1920s.jpg` through `assets/art_styles/160_agent_crowd_sim.jpg` (20 styles, `640x420`)
