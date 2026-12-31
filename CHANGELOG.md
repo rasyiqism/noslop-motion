@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.26.0] - 2027-01-01
+
+Redesigned all **16 `assets/layouts/` diagrams (`L01`-`L16`)** from PowerPoint-like cream/black/vermilion slide wireframes into **neutral monochrome kinetic composition & flow diagrams** (`640x360` JPEG q88, 2x Retina HTML/SVG via headless Chrome):
+- Removed all cream/black/vermilion palette contamination, skeleton paragraph bars, red `[X]` placeholder boxes, `VS`/`01`/`84%`/`+42.8%` badges, and `//` corner chrome.
+- Replaced static poster mockups with neutral graphite/slate silhouettes + cobalt `t0 -> t1` motion flow vectors (notably turning `L09` from 4 SmartArt boxes into a continuous S-spline morph path, `L07` from a browser mockup into a `Z+` camera dive portal, `L11` from a KPI dashboard into a live-drawing axis sweep, and `L16` from a chapter slide into an abstract corner counter-weight).
+- Synced `references/framing_and_formats.md`, `assets/ATTRIBUTION.md`, and `gemini-web/` board header (`KINETIC COMPOSITION FLOWS`).
+
 ## [1.25.0] - 2027-01-01
 
 Upgraded QA contact sheets from hardcoded `3x3` poster grids into **adaptive timeline filmstrips**:

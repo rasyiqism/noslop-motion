@@ -111,28 +111,28 @@ The following 12 3-beat motion choreography storyboard references (`640x260`, JP
 | `assets/boards/motion_mg01_mg12.jpg` | MG11 FUI & Telemetry Motion 3-beat storyboard (Boot Cascade -> Radial HUD Lock -> Wireframe Live) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
 | `assets/boards/motion_mg01_mg12.jpg` | MG12 Anti-Design / Acid & Brutalist Motion 3-beat storyboard (Acid Slab -> 2F Invert Flash -> Edge Collision) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
 
-## Anti-Slop Layout Wireframes (`assets/boards/`)
+## Kinetic Composition Flow Diagrams (`assets/boards/`)
 
-The following 16 Swiss-editorial architectural wireframe references (`640x360`, JPEG q85) were authored and rendered locally with HTML/SVG + Chrome CDP under CC0:
+All 16 neutral monochrome kinetic flow diagrams (`L01`-`L16`, `640x360`, JPEG q88, v1.26.0) were authored and rendered locally at 2x Retina via HTML/SVG + headless Chrome using neutral graphite/slate planes + single cobalt `t0 -> t1` motion arrows under CC0 (zero cream/red palette, zero paragraph bars, zero `[X]` boxes):
 
 | Local Asset | Description | License | Source |
 |---|---|---|---|
-| `assets/boards/layouts_l01_l16.jpg` | L01 Asymmetric 6-Col Swiss architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L02 Hard Split 50/50 architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L03 Asymmetric Split 70/30 architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L04 Extreme Scale Contrast architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L05 Negative Space Ma > 60% architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L06 Diagonal Axis Tension architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L07 Frame-Within-Frame architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L08 Full-Bleed Poster Edge architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L09 Editorial Z-Flow architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L10 Stacked Monumental Bands architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L11 Full-Bleed Data Band architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L12 Archival Pinboard Collage architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L13 L-Frame Caption Anchor architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L14 Comic Gutter Multi-Panel architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L15 Rule-of-Thirds Hero architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
-| `assets/boards/layouts_l01_l16.jpg` | L16 Offset Corner Index architectural wireframe (640x360) | CC0 | Local HTML/SVG + Chrome CDP wireframe render |
+| `assets/boards/layouts_l01_l16.jpg` | L01 Grid-Track Reflow kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L02 Counter-Polarity Wipe kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L03 Parallax Push 70/30 kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L04 Extreme Scale Zoom kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L05 Negative Space Ma Drift kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L06 Diagonal Slice Whip kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L07 Camera Dive Portal kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L08 Edge-Bleed Rush kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L09 Continuous Path Morph kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L10 Counter-Scroll Bands kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L11 Living Axis Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L12 Depth-Plane Stack 2.5D kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L13 Anchor Rail + Morph kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L14 Async Panel Split kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L15 Thirds-Grid Orbit kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l16.jpg` | L16 Corner Counter-Weight kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 
 ## Bundled Offline Fonts (`references/typography_pantry.md`)
 
