@@ -2,6 +2,10 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.18.2] - 2026-12-31
+
+Added **`examples/FACTS_example.md`** and clarified in `README.md` that `FACTS.md` is a per-project evidence log created beside each video project.
+
 ## [1.18.1] - 2026-12-31
 
 Unified all anti-slop corrections under one crisp **5 Faces of AI Motion Slop** taxonomy (*Surface, PPT-as-Video, Wireframe Minimalism, Storytelling & Metaphor, Copy & Audio*), making explicit that PPT-style videos are AI slop just like neon dark-glow.
