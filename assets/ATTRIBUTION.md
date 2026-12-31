@@ -95,6 +95,8 @@ The following 12 3-beat motion choreography storyboard references (`640x260`, JP
 
 | Local Asset | Description | License | Source |
 |---|---|---|---|
+| `assets/diagrams/density_curve_film_ppt_mg.jpg` | 30-second timeline anatomy diagram comparing Film vs PPT Slide Deck vs True Motion Graphics (1600x960) | CC0 | Local procedural Pillow render (`gen_v190_diagrams.py`) |
+| `assets/diagrams/visual_metaphor_map.jpg` | Visual metaphor mapping (cliche vs medium-native) and 10.5s keyword-to-beat decomposition diagram (1600x960) | CC0 | Local procedural Pillow render (`gen_v190_diagrams.py`) |
 | `assets/motion/mg01_visual_music.jpg` | MG01 Visual Music & Abstract Film 3-beat storyboard (Beat Pulse -> Chord Burst -> Wave Sweep) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
 | `assets/motion/mg02_title_modernism.jpg` | MG02 Film Title Sequence Modernism 3-beat storyboard (Paper Slant -> 3-Panel Split -> Silhouette Cut) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
 | `assets/motion/mg03_broadcast_ident.jpg` | MG03 Broadcast Design & Channel Ident 3-beat storyboard (Collage Bumper -> Logo Snap -> Lower-Third) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |

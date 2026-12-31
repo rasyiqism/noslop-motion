@@ -57,6 +57,14 @@ const stepTime = (t, fps = 12) => Math.floor(t * fps) / fps;
 | `T15` | **Foreground Pass-By Wipe** | Sweep an oversized opaque foreground silhouette (pillar, card edge, vehicle, bold bar) across `100%` of the stage, cutting the background behind its trailing edge | `0.20s - 0.35s` | Spatial camera-motivated transitions (`MG02`, `MG07`, `MG09`, `#38 Saul Bass`) |
 | `T16` | **Hard Cut on Action / Beat** | Zero-frame instant swap timed precisely to peak motion velocity (mid-swing, mid-pan) or a downbeat / SFX `slam` onset in `cues.json` | `0.00s` (instant) | Tight rhythmic pacing, beat-locked edits (`MG01`, `MG04`, `MG06`, `MG11`) |
 
+### Heavy vs Light Transition Classification (Anti-PPT Gate)
+
+Not every sentence boundary deserves a full-screen wipe. Split `T01 - T16` into two roles:
+
+- **Heavy Full-Stage Transitions (Macro Act Breaks Only, capped by Density Budget):** `T01`, `T04`, `T05`, `T06`, `T10`, `T11`, `T12`, `T15`. Use these only when the **chapter or premise resets completely** (max `1` heavy wipe per `5 - 9s` depending on format; never 3 heavy wipes back-to-back).
+- **Light / Continuity / Impact Moves (Beat & Clause Flow):** `T02`, `T03`, `T07`, `T08`, `T09`, `T13`, `T14`, `T16`. Safe for fast rhythmic handoffs while preserving visual continuity.
+- **When NOT to Use Any Transition:** Inside the same paragraph or concept, do **not** trigger a scene wipe at all. Mutate the persistent world in place using **`B01 - B12` Intra-Scene Beat Motions** below.
+
 ### Anti-Monotony Transition Rotation Rule
 
 - **Zero default `opacity` cross-dissolves:** Never fall back to alpha cross-fades between scenes; they flatten rhythm and create muddy mid-transition frames. Reserve alpha fades strictly for intentional final-frame outro fades to black/paper.
@@ -65,7 +73,30 @@ const stepTime = (t, fps = 12) => Math.floor(t * fps) / fps;
 
 ---
 
-## 3. 2D Camera Grammar (Wrap Scene Content in `#camera`)
+## 3. 12 Intra-Scene Beat & Keyword-Triggered Motions (`B01 - B12`)
+
+Use these **in-place evolution mechanics** whenever a spoken paragraph contains multiple anchor keywords so the frame visibly transforms every `1.5s - 3.2s` without resetting into a PPT slide deck:
+
+| Code | Beat Motion | Exact Mechanic (JS / SVG / CSS) | Best Keyword Trigger |
+|---|---|---|---|
+| `B01` | **Masked Text Line Wipe** | Wrap line in `overflow: hidden`; snap child `translateY(110% -> 0%)` via `easeOutExpo` over `0.25s - 0.35s` | Opening clause, label, verdict |
+| `B02` | **Highlighter Sweep** | Solid accent strip (`mix-blend-mode: multiply` on light ground) scaling `scaleX(0 -> 1)` from left behind key phrase | Key stat, turning word, quote emphasis |
+| `B03` | **Anchor Morph / Reflow** | Keep 1 hero shape/card on stage; `lerp` its `(x, y, w, h, color)` smoothly into the next role (badge -> bar -> monolith) | "turns into", "becomes", cause-to-effect |
+| `B04` | **Strike-Through & Replace** | Animate horizontal `scaleX(0 -> 1)` bar striking old claim (`0.18s`), dim old ink to `35%`, stamp replacement beside/below | Myth-vs-truth, corrections, contradictions |
+| `B05` | **Stepped Bar / Counter Snap** | Quantize bar width and `tabular-nums` counter on `12fps` or `easeOutExpo` to exact real-world value (`FACTS.md`) | Numbers, ratios, latency, growth |
+| `B06` | **SVG Callout Leader Draw** | Draw crisp elbow connector line via `stroke-dashoffset: len -> 0` (`0.25s`), then hard-snap annotation box open | Pointing to a specific map/chart/object detail |
+| `B07` | **Camera Rack-Pan (`#camera`)** | Slide single `#camera` world horizontally/vertically from focal zone A to zone B without cutting away | "meanwhile", "next step", spatial reveal |
+| `B08` | **Focus Spotlight Dim** | Lower opacity of non-hero siblings to `0.25` (or desaturate) while scaling active item `1.0 -> 1.06` (`easeOutExpo`) | Isolating 1 item in a crowded diagram/grid |
+| `B09` | **Cell Split / Expand** | Expand 1 selected grid cell or table row via interpolated CSS `fr` track or `clip-path: inset(...)` to become the new focal stage | Deep-diving into a single sub-component |
+| `B10` | **Redaction Bar Reveal / Hide** | Hard-edged black ink bars slide across sensitive/hidden words or peel back (`translateX`) to expose hidden truth | Secrets, security, censored facts, twist |
+| `B11` | **Kinetic Stamp / Bracket Lock** | Snap 4 corner brackets inward (`scale(1.6 -> 1.0)`) around a target word/object with optional 2-frame hold | Targeting, "this exact bug", proof lock-on |
+| `B12` | **Layered Stack Push** | Push existing content slightly up/back (`scale(0.92), translateY(-32px)`) as new proof strip slides into the foreground band | Escalating list (Point 1 -> 2 -> 3) inside 1 world |
+
+**Anti-Wobble Rule:** Gentle sine floating (`sin(t) * 4px`) does **not** count as an intra-scene beat. Every keyword beat must produce a **readable state change** that is obvious even when comparing two still frames in `qa_sheet.jpg`.
+
+---
+
+## 4. 2D Camera Grammar (Wrap Scene Content in `#camera`)
 
 Apply transforms to a single `#camera` container inside `#stage-wrap` so the whole world moves together:
 
@@ -76,7 +107,7 @@ Apply transforms to a single `#camera` container inside `#stage-wrap` so the who
 
 ---
 
-## 4. 12 Motion Graphic Choreography Schools (`MG01 - MG12`)
+## 5. 12 Motion Graphic Choreography Schools (`MG01 - MG12`)
 
 Treat these 12 schools strictly as **raw motion-direction ingredients** (never ready-made house presets). Pick **1 primary school** (or pair 1 primary timing DNA with 1 secondary cut mechanic) and combine it fresh with your chosen visual style (`references/160_art_styles.md`), palette, and typography.
 

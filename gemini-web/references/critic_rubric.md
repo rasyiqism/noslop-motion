@@ -23,6 +23,9 @@ Inspect EVERY panel (1..9) and return:
    - Two consecutive panels using the exact same layout or background?
    - Weak/empty frame 0.00s (no clear focal anchor)?
    - System fallback font (ugly plain Arial/DejaVu) instead of intentional display/mono type?
+   - Mute Test FAIL: with audio muted, is the story/pivot unreadable from the visual sequence?
+   - Orphan Props: decorative icons/blobs/shapes that do not explain, compare, point, or frame?
+   - PPT / Static Paragraph Trap: panels look like disconnected slides with zero anchor continuity, or multiple panels barely change state (wobble-only)?
 3. Name the TWO weakest visual elements across the entire sheet and the exact pixel-level fix required.
 4. Overall verdict: SHIP or REVISE.
 ```
@@ -35,7 +38,9 @@ If ANY trigger appears in `qa_sheet.jpg`, the video **cannot** proceed to full M
 
 - **Clipped / Colliding Text:** Even 1 letter cropped by the viewport or touching another element.
 - **9:16 UI Collision:** Subtitles, badges, or punchlines sitting inside bottom `360px` or right `150px`.
-- **Slide-Deck Syndrome:** 2+ consecutive panels sharing identical centered card grids or identical background values.
+- **Slide-Deck Syndrome:** 2+ consecutive panels sharing identical centered card grids, identical background values, or uniform reset cadence with zero visual anchor continuity.
+- **Static Paragraph / Wobble-Only Hold:** A long narration segment sitting on 1 visual state with only subtle floating/wobble instead of keyword-triggered `B01 - B12` beats.
+- **Mute Test Failure / Orphan Props:** Unmotivated literal cliché icons (lightbulb, rocket, padlock, glowing brain) or visuals that make no sense without reading the VO transcript.
 - **Default AI Slop Surface:** Frosted glass blur, purple-blue radial glow, `#0F172A` slate background, soft floating card shadows, or plastic default 3D PBR.
 - **Karaoke Subtitle Wall:** Giant word-by-word text slabs repeating the full VO sentence over the hero visual.
 - **Dead Opening Frame (`t = 0.00s`):** Blank screen, slow fade-in from black, or tiny unreadable logo hold.
@@ -77,9 +82,10 @@ Never write hollow checkboxes like `[x] Zero slop`. Always report measured evide
 
 ```text
 Recipe: Base [#XX] + Flavor [#YY] | Master: [MNN] | Motion: [MGNN] | Layout: [L04->L01->L12->L02] | Transitions: [T02->T01->T06] | Light/Tex: [LT06/TX01]
+Density: <N> macro scenes / <M> intra-scene beats (<X>% evolution) | Heavy wipes: <K> (<R>/30s) | Beats: [B01/B03/B05/B07...]
 Preflight: EXIT 0 (0 errors, 0 warnings, --strict)
 Render Audits: [READCHECK] 0 clipping / 0 safe-zone / 0 speed warnings | [QA] blackdetect: 0 unintended black segments
-Blind Critic: PASS (0 negative triggers, 1 revision applied: <what changed>)
+Blind Critic: PASS (0 negative triggers, Mute Test PASS, 1 revision applied: <what changed>)
 Audio/VO: <LUFS> integrated, <dBTP> true peak, +<dB> VO headroom
 Output: <WxH>, <fps>fps, <duration>s, <codec>, post-grain <N>, <size>
 ```

@@ -370,6 +370,7 @@ def check_html(html_path: Path) -> tuple[list[dict], list[dict]]:
         prev_layout = cur
 
     prev_trans = None
+    trans_seq: list[tuple[str, int]] = []
     for hit in re.finditer(r'data-transition\s*=\s*["\']\s*(T\d{2})\s*["\']', clean_html, flags=re.IGNORECASE):
         cur = hit.group(1).upper()
         lineno = line_number_at(raw, hit.start())
@@ -381,6 +382,78 @@ def check_html(html_path: Path) -> tuple[list[dict], list[dict]]:
                 "Rotate transitions from references/motion_and_transitions.md (Anti-Monotony Rotation Rule).",
             )
         prev_trans = cur
+        if "preflight-allow" not in line_text_at(raw_lines, lineno):
+            trans_seq.append((cur, lineno))
+
+    # Optional PPT/density heuristics (backward-compatible; trigger only when data-duration / data-transition / data-beats are present)
+    heavy_codes = {"T01", "T04", "T05", "T06", "T10", "T11", "T12", "T15"}
+    scene_durs: list[tuple[float, int]] = []
+    for hit in re.finditer(r'data-duration\s*=\s*["\']\s*(\d+(?:\.\d+)?)\s*["\']', clean_html, flags=re.IGNORECASE):
+        lineno = line_number_at(raw, hit.start())
+        if "preflight-allow" in line_text_at(raw_lines, lineno):
+            continue
+        dur_val = float(hit.group(1))
+        if dur_val > 0:
+            scene_durs.append((dur_val, lineno))
+
+    if len(scene_durs) >= 4:
+        vals = [v for v, _ in scene_durs]
+        mean_d = sum(vals) / len(vals)
+        spread = (max(vals) - min(vals)) / mean_d if mean_d > 0 else 0.0
+        var = sum((v - mean_d) ** 2 for v in vals) / len(vals)
+        cv = (var ** 0.5) / mean_d if mean_d > 0 else 0.0
+        if cv < 0.12 or spread < 0.20:
+            add_warn(
+                scene_durs[0][1],
+                "PPT_UNIFORM_CADENCE",
+                f"Uniform scene durations detected ({', '.join(f'{v:.1f}s' for v in vals)}; spread={spread*100:.0f}%)",
+                "Vary macro scene lengths (Fast-Fast-Hold) with >= 25% spread instead of uniform PPT slides (see references/pacing_and_story.md).",
+            )
+
+    # Heavy transition overload: 3 consecutive heavy wipes OR > 1 heavy wipe per 5s when total duration is known from data-duration
+    heavy_streak = 0
+    for code, lineno in trans_seq:
+        if code in heavy_codes:
+            heavy_streak += 1
+            if heavy_streak == 3:
+                add_warn(
+                    lineno,
+                    "TRANSITION_HEAVY_OVERLOAD",
+                    f"3 consecutive heavy full-stage transitions ending with `{code}` detected",
+                    "Mix in light continuity/beat moves (T03, T08, T09, T16 or B01-B12 in-place beats) to avoid PPT slide-wipe fatigue.",
+                )
+        else:
+            heavy_streak = 0
+
+    if scene_durs and trans_seq:
+        total_d = sum(v for v, _ in scene_durs)
+        heavy_count = sum(1 for c, _ in trans_seq if c in heavy_codes)
+        if total_d > 0 and heavy_count > 1 and (total_d / heavy_count) < 5.0:
+            add_warn(
+                trans_seq[0][1],
+                "TRANSITION_HEAVY_OVERLOAD",
+                f"Heavy wipe density too high ({heavy_count} heavy wipes in {total_d:.1f}s = 1 every {total_d/heavy_count:.1f}s < 5.0s)",
+                "Limit heavy wipes to major act breaks and evolve scenes in place using B01-B12 keyword beats.",
+            )
+
+    # Sparse scene beats: long scene (>= 6.0s) explicitly annotated with data-beats <= 1
+    for tag_m in re.finditer(r"<[a-zA-Z0-9_-]+[^>]*>", clean_html):
+        tag = tag_m.group(0)
+        dm = re.search(r'data-duration\s*=\s*["\']\s*(\d+(?:\.\d+)?)\s*["\']', tag, flags=re.IGNORECASE)
+        bm = re.search(r'data-beats\s*=\s*["\']\s*(\d+)\s*["\']', tag, flags=re.IGNORECASE)
+        if dm and bm:
+            lineno = line_number_at(raw, tag_m.start())
+            if "preflight-allow" in line_text_at(raw_lines, lineno):
+                continue
+            d_val = float(dm.group(1))
+            b_val = int(bm.group(1))
+            if d_val >= 6.0 and b_val <= 1:
+                add_warn(
+                    lineno,
+                    "SPARSE_SCENE_BEATS",
+                    f"Long scene ({d_val:.1f}s) has only {b_val} intra-scene beat(s) (`data-beats=\"{b_val}\"`)",
+                    "Decompose long spoken paragraphs into keyword-triggered B01-B12 beats (1 beat every 1.5s-3.2s; see references/visual_storytelling.md).",
+                )
 
     # Inline style blurred box-shadow check
     for m in re.finditer(r'style\s*=\s*(["\'])(.*?)\1', clean_html, flags=re.DOTALL | re.IGNORECASE):

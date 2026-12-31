@@ -2,6 +2,19 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.9.0] - 2026-12-31
+
+Added **Narrative-to-Visual Alignment**, **Keyword-to-Beat Decomposition**, and **3-Tier Motion Hierarchy** (distinguishing continuous motion graphics from slow film cuts and choppy PPT slide decks), plus 2 new procedural reference diagrams and 3 backward-compatible `preflight_check.py` density warnings.
+
+### Narrative Storytelling & Metaphors
+- **`references/visual_storytelling.md`:** Added Narrative-to-Visual Mapping Matrix (8 clause types), Literal Cliché Ban List (lightbulb, rocket, padlock, glowing brain, handshake, stopwatch, magnifying glass, spinning globe), Keyword-to-Beat Decomposition walkthrough, No Orphan Props rule, Metaphor Consistency, and the Mute Test.
+- **2 Procedural Reference Diagrams (`assets/diagrams/`, CC0):** Added `density_curve_film_ppt_mg.jpg` (30s timeline anatomy: Film vs PPT vs True Motion Graphics) and `visual_metaphor_map.jpg` (cliché vs metaphor pairs + 10.5s keyword-to-beat breakdown). Total verified assets: `276` -> **278 JPGs** (`22` docs in `references/`).
+
+### Motion Density, Beats & Verification
+- **`references/pacing_and_story.md`:** Added **3-Tier Motion Hierarchy** (Macro Scene Cut vs Intra-Scene Beat vs Micro-Motion Alive Layer), **Transition & Scene Density Budget Table** (`15-30s` Reels/Shorts, `45-60s` Explainer, `45-60s` Vox/Data Story), and Anti-PPT / Anti-Static-Paragraph / Anti-Overcut Laws.
+- **`references/motion_and_transitions.md`:** Split `T01 - T16` into **Heavy Full-Stage Transitions** vs **Light/Continuity/Impact Moves**, added When NOT to Use a Transition, and added **`B01 - B12` Intra-Scene Beat & Keyword-Triggered Motions** (plus Anti-Wobble Rule).
+- **`references/critic_rubric.md` & `scripts/preflight_check.py`:** Added Mute Test, Orphan Props, and PPT/Static Paragraph checks to the Blind Visual Critic and Evidence-Before-Claim block, plus 3 backward-compatible `[WARN]` checks (`PPT_UNIFORM_CADENCE`, `TRANSITION_HEAVY_OVERLOAD`, `SPARSE_SCENE_BEATS`).
+
 ## [1.8.0] - 2026-12-30
 
 Expanded visual style coverage to **160 art styles** (`+20` new formats `#141 - #160` covering silent film, scratch film, double exposure, telestrator, light table, broadcast news, crayon/pen-wash/one-line/sketchnote, pop-up book, paper-cut lightbox, brick toy, tilt-shift, spreadsheet cinema, PCB traces, microscope, transit diagram, satellite briefing, and crowd simulation) and absorbed 5 high-impact pipeline features inspired by code-film workflows while staying lightweight and Gemini-Web compatible.

@@ -1,6 +1,6 @@
 # noslop-motion
 
-Code-native, engine-agnostic anti-slop motion graphics skill for AI coding agents. Zero canned presets: 278 raw visual, master, character, and choreography ingredients.
+Code-native, engine-agnostic anti-slop motion graphics skill for AI coding agents. Zero canned presets: 280 raw visual, master, character, choreography, and narrative-density ingredients.
 
 ## Flagship Showcase
 
@@ -28,7 +28,7 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 
 ## What's Inside
 
-13 creative pantry shelves (**21 reference docs** in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and **276 verified visual reference JPGs**.
+13 creative pantry shelves (**22 reference docs** in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and **278 verified visual reference JPGs**.
 
 ### Pantry Shelves & Verified Assets
 
@@ -37,14 +37,14 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 | **160 Art Styles** | `references/160_art_styles.md` + `assets/styles/` | 158 verified JPGs (`#001`-`#102`, `#105`-`#160`, `<= 640px`) + 2 text recipes (`#103`-`#104`) |
 | **50 Master Artists** | `references/50_master_artists.md` + `assets/masters/` | 31 verified JPGs (`M01`-`M30`, `M47`) + 19 text recipes covering film title, print, and motion masters |
 | **56 Character Systems** | `references/character_rigging.md` + `assets/characters/` | 22 code-native 2D rigs (`C01`-`C22`), 10 3D/DCC archetypes (`C23`-`C32`), 8 master styles (`C33`-`C40`), 16 game/streaming/hybrid pipelines (`C41`-`C56`); 34 verified JPGs + 22 text recipes |
-| **12 Motion Schools & 16 Transitions** | `references/motion_and_transitions.md` + `assets/motion/` | `MG01`-`MG12` choreography schools with 12 verified 3-beat storyboard JPGs, physics profiles (`easeOutExpo`, `hardSnap`, `12fps`), 16 transitions (`T01`-`T16`) with Anti-Monotony Rotation Rule, and 2D `#camera` grammar |
-| **Pacing, Framing, Editing & Captions** | `references/pacing_and_story.md`, `cinematography_and_editing.md`, `framing_and_formats.md` + `assets/layouts/`, `captions_and_thumbnails.md`, `video_copywriting.md` | `Fast-Fast-Hold` rhythm, 6 shot scales + lens/Rule of 6, 16 Anti-Slop Layout Blueprints (`L01`-`L16`) with 16 wireframe JPGs, safe zones, editorial captions & `160px` thumbnail anatomy |
+| **12 Motion Schools, 16 Transitions & 12 Beats** | `references/motion_and_transitions.md` + `assets/motion/` | `MG01`-`MG12` choreography schools with 12 verified 3-beat storyboard JPGs, physics profiles, 16 transitions (`T01`-`T16`, Heavy vs Light split), 12 intra-scene keyword beats (`B01`-`B12`), and 2D `#camera` grammar |
+| **Pacing, Visual Storytelling & Framing** | `references/pacing_and_story.md`, `visual_storytelling.md`, `cinematography_and_editing.md`, `framing_and_formats.md` + `assets/layouts/` + `assets/diagrams/` | `Fast-Fast-Hold` rhythm, **3-Tier Motion Hierarchy** (Not Film, Not PPT), Density Budgets, Narrative-to-Visual Metaphor Matrix, Keyword-to-Beat decomposition, Mute Test, 16 Layout Blueprints (`L01`-`L16`), safe zones, captions & `160px` thumbnail anatomy |
 | **Explainer, SVG & Code Primitives** | `references/explainer_primitives.md`, `svg_motif_bank.md`, `code_primitives.md` | Stepped charts, timelines, node-flow diagrams, sharp SVG motifs, 10 deterministic Canvas/JS algorithms |
 | **Typography & Offline Fonts** | `references/typography_pantry.md` + `assets/fonts/` | 3 bundled SIL OFL 1.1 offline font families (`Space Grotesk`, `Instrument Serif`, `Space Mono`) via `assets/fonts/fonts.css`, plus leading/tracking ratios |
 | **Palettes, Lighting & Surface Finishes** | `references/color_palettes.md`, `lighting_and_atmosphere.md`, `surface_and_textures.md` | 14 WCAG AA hex palettes (`P01`-`P14`, 60-30-10), 12 Lighting Setups (`LT01`-`LT12`) + Anti-Slop Lighting Gate, 12 Surface/Texture Recipes (`TX01`-`TX12`) |
 | **Audio, VO, Adapters & Motion Bible** | `references/vo_directing.md`, `sound_architecture.md`, `engine_adapters.md`, `motion_bible.md`, `scripts/`, `examples/` | Anti-slop VO directing & assembler, BPM/energy arc sound design, 4-tier engine playbooks, multi-episode `motion_bible_example.json`, 9 procedural SFX + 5 grooves + `--vo` auto-ducking |
 
-Total verified visual assets: **276 JPGs** (`158` styles + `31` masters + `34` characters + `12` motion storyboards + `16` layout wireframes + `12` lighting setups + `12` texture swatches + `1` camera shot-scale diagram) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
+Total verified visual assets: **278 JPGs** (`158` styles + `31` masters + `34` characters + `12` motion storyboards + `16` layout wireframes + `12` lighting setups + `12` texture swatches + `1` camera shot-scale diagram + `2` narrative/density diagrams) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
 
 ### Bundled Pipeline Scripts
 

@@ -45,7 +45,34 @@ Alternate rapid kinetic hits with deliberate holds so the viewer's brain can abs
 
 ---
 
-## 3. Anti-Monotony Scene Checklist
+## 3. 3-Tier Motion Hierarchy & Density Budgets (Not Film, Not PPT)
+
+True motion graphics is **neither** slow cinema cuts **nor** choppy slide-by-slide PPT decks. It is a **continuous evolving visual system** where the stage and anchor persist while information morphs on every keyword. See `assets/diagrams/density_curve_film_ppt_mg.jpg`.
+
+| Tier | What Happens | Narrative Job | Failure Mode |
+|---|---|---|---|
+| **Tier 1: Macro Scene Cut** (Heavy Reset) | Full canvas, palette, and `LNN` layout reset via heavy transition (`T01`, `T04`, `T05`, `T06`, `T10`, `T11`, `T12`, `T15`) | New **chapter / major premise** only | Too frequent = **PPT Slide Deck**. Too sparse without Tier 2 = **dead static slide**. |
+| **Tier 2: Intra-Scene Beat** (In-Place Evolution) | Persistent world & **1 visual anchor** stay on screen while elements morph, slide, annotate, scale, or rack-pan (`B01 - B12`) | **Every anchor keyword / clause** inside a sentence (`1.5s - 3.2s`) | Below `65%` = loses motion-graphic soul and becomes a slideshow. |
+| **Tier 3: Micro-Motion** (Alive Layer) | Subtle deterministic ticks, `12fps` ink boil, tabular counters, blinking rigs, slow `1.0 -> 1.06` push-in | Keeps reading `HOLD` frames alive | Too busy = drains attention from core copy. |
+
+### Transition & Scene Density Budget Table
+
+| Format / Duration | Macro Scenes (Full Reset) | Intra-Scene Beats (`B01 - B12`) | Target Evolution Ratio | Heavy Wipe Cap | Example Non-Uniform Cadence |
+|---|---|---|---|---|---|
+| **Reels / Shorts / Hook (`15 - 30s`)** | `3 - 5` scenes | `10 - 18` beats (`1` per `1.5 - 2.5s`) | `>= 65%` intra-scene | Max `1` heavy wipe per `5 - 6s` | `2.8s / 6.2s / 4.0s / 8.5s / 3.5s` |
+| **Explainer / Essay (`45 - 60s`)** | `5 - 7` scenes | `18 - 28` beats (`1` per `2.0 - 3.2s`) | `>= 70%` intra-scene | Max `1` heavy wipe per `7 - 9s` | `4.5s / 9.5s / 14.0s / 11.0s / 7.5s / 6.5s` |
+| **Vox / Data Story (`45 - 60s`)** | `4 - 6` scenes | `14 - 22` beats (`1` per `2.5 - 3.8s`) | `>= 75%` intra-scene | Max `1` heavy wipe per `9 - 12s` | `6.0s / 16.5s / 17.0s / 10.5s` |
+
+### Anti-PPT, Anti-Static-Paragraph & Anti-Overcut Laws
+
+1. **No Uniform Slide Cadence:** Never assign identical durations to every scene (`5s / 5s / 5s / 5s`). Require visible short-long contrast (`>= 25%` spread between shortest and longest body scenes).
+2. **1 Keyword = 1 Beat, Not 1 Wipe:** Never park an entire spoken paragraph on 1 static scene with tiny wobble motion. Break each sentence into keyword beats (`B01 - B12` in `references/motion_and_transitions.md`) inside the same macro scene (`references/visual_storytelling.md`).
+3. **Anti-Overcut Cap:** Never stack `> 2` consecutive Macro Scene Cuts shorter than `2.0s` (exception: deliberate `0 - 3s` hook montage or `MG03` / `MG12` followed by a clear `HOLD`).
+4. **Anchor Continuity:** When moving between related clauses without a chapter break, keep at least 1 visual anchor alive on screen (shared accent bar, geometric token, grid rail, or `#camera` coordinate).
+
+---
+
+## 4. Anti-Monotony Scene Checklist
 
 Before finalizing your timeline, verify **no two consecutive scenes** share the same layout or background value:
 - Alternate **Light ground -> Dark/Accent ground -> Split screen -> Diagram -> Pure Typography**.
@@ -53,7 +80,7 @@ Before finalizing your timeline, verify **no two consecutive scenes** share the 
 
 ---
 
-## 4. Anti-Cliche 3-Structure Treatment & Benchmark Discipline
+## 5. Anti-Cliche 3-Structure Treatment & Benchmark Discipline
 
 The first narrative structure an LLM proposes is almost always a cliche explainer template. Draft a short pre-code treatment before opening any HTML, Python, or 3D scene file:
 
@@ -75,7 +102,7 @@ Peak Move: At 00:38, a 45deg copper PCB trace (#156) illuminates across a throug
 
 ---
 
-## 5. `FACTS.md` Verifiable Claims Discipline
+## 6. `FACTS.md` Verifiable Claims Discipline
 
 Whenever a video states real-world statistics, historical dates, scientific measurements, financial figures, or investigative claims, record every factual claim in a `FACTS.md` file beside the project before rendering:
 
