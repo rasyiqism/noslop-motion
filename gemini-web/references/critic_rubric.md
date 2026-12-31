@@ -9,10 +9,10 @@ LLMs suffer from **self-evaluation bias**: the same agent that just wrote a scen
 Pass **ONLY** `qa_sheet.jpg` (plus format `16:9` / `9:16` / `1:1`) to a separate reviewer agent. Do **NOT** pass your creative rationale, self-praise, or source code.
 
 ```text
-You are a ruthless, independent motion-design critic reviewing a 3x3 contact sheet (`qa_sheet.jpg`, format: <16:9|9:16|1:1>).
-Judge strictly from the pixels you see. Do NOT be polite or assume intent.
+You are a ruthless, independent motion-design critic reviewing an adaptive timeline filmstrip (`qa_sheet.jpg`, 9-24 frames scaled by duration, format: <16:9|9:16|1:1>).
+Treat this as a **continuous living filmstrip, NOT standalone poster slides**. Check motion-delta badges (`d=` / `LIVE` vs `HOLD`) if present, and judge continuity BETWEEN adjacent panels. Do NOT be polite or assume intent.
 
-Inspect EVERY panel (1..9) and return:
+Inspect EVERY panel (1..N) and return:
 1. Per-panel verdict: PASS or FAIL + 1 concrete visual reason.
 2. Negative Trigger scan: YES/NO for each trigger below (any YES = overall FAIL):
    - Text clipped, overlapping, or unreadable at thumbnail size?

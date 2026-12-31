@@ -10,7 +10,7 @@ Usage:
   python3 scripts/render_py.py --demo --duration 2 --out demo.mp4
   python3 scripts/render_py.py --scene my_scene.py --out out.mp4 \
       [--duration 10] [--fps 24] [--aspect 16:9|9:16|1:1] \
-      [--audio audio.wav] [--contact-sheet sheet.jpg]
+      [--audio audio.wav] [--contact-sheet sheet.jpg] [--frames auto|N]
 
 Custom scene module interface:
   Optional:
@@ -590,8 +590,49 @@ def invoke_render_frame(
 
 
 # ---------------------------------------------------------------------------
-# 3x3 QA Contact Sheet Renderer (< 1 second)
+# Adaptive Timeline Filmstrip QA Contact Sheet Renderer (with d0.5s delta)
 # ---------------------------------------------------------------------------
+
+def auto_frames_for_duration(duration: float) -> int:
+    if duration <= 30.0:
+        return 9
+    if duration <= 90.0:
+        return 12
+    if duration <= 180.0:
+        return 16
+    if duration <= 300.0:
+        return 20
+    return 24
+
+
+def choose_grid(n: int) -> Tuple[int, int]:
+    presets = {9: (3, 3), 12: (4, 3), 16: (4, 4), 20: (5, 4), 24: (6, 4)}
+    if n in presets:
+        return presets[n]
+    cols = math.ceil(math.sqrt(n))
+    rows = math.ceil(n / cols)
+    return cols, rows
+
+
+def resolve_frame_count(raw_frames: str, duration: float) -> int:
+    val = str(raw_frames).strip().lower()
+    if val == "auto":
+        return auto_frames_for_duration(duration)
+    try:
+        n = int(val)
+    except ValueError as exc:
+        raise ValueError(f"Invalid --frames value '{raw_frames}' (use 'auto' or integer >= 1)") from exc
+    if n < 1:
+        raise ValueError(f"Invalid --frames value '{raw_frames}' (must be >= 1)")
+    return min(36, n)
+
+
+def _thumb_delta(a: Image.Image, b: Image.Image) -> float:
+    sa = a.convert("L").resize((160, 90), Image.Resampling.BILINEAR)
+    sb = b.convert("L").resize((160, 90), Image.Resampling.BILINEAR)
+    diff = ImageChops.difference(sa, sb)
+    return float(ImageStat.Stat(diff).mean[0])
+
 
 def render_contact_sheet(
     render_fn: Callable,
@@ -602,20 +643,27 @@ def render_contact_sheet(
     height: int,
     ctx: Dict[str, Any],
     scene_label: str,
-) -> float:
+    frame_count: Optional[int] = None,
+) -> Tuple[float, int, int, int, int]:
     t0 = time.perf_counter()
     total_frames = max(1, int(round(duration * fps)))
-    n_tiles = 9
-    cols, rows = 3, 3
+    n_tiles = frame_count if frame_count is not None else auto_frames_for_duration(duration)
+    n_tiles = max(1, int(n_tiles))
+    cols, rows = choose_grid(n_tiles)
 
-    # Choose 9 evenly spaced frame indices across [0, total_frames - 1]
-    if total_frames == 1:
+    # Evenly spaced timeline samples across [0, total_frames - 1]
+    if total_frames == 1 or n_tiles == 1:
         indices = [0] * n_tiles
     else:
         indices = [int(round(i * (total_frames - 1) / (n_tiles - 1))) for i in range(n_tiles)]
 
-    # Tile dimensions scaled to crisp ~420px wide (or proportional for 9:16)
-    tile_w = 420 if width >= height else 270
+    step_s = (duration / (n_tiles - 1)) if n_tiles > 1 else duration
+
+    # Tile dimensions keep multi-row filmstrips crisp and readable
+    if width >= height:
+        tile_w = 420 if cols <= 3 else (340 if cols <= 4 else 290)
+    else:
+        tile_w = 270 if cols <= 4 else 220
     tile_h = max(120, int(round(tile_w * (height / width))))
     label_h = 28
     gap = 12
@@ -627,31 +675,45 @@ def render_contact_sheet(
     draw = ImageDraw.Draw(sheet)
 
     fonts: FontBank = ctx["fonts"]
-    f_hdr = fonts.mono_bold(15)
-    f_lbl = fonts.mono(13)
+    f_hdr = fonts.mono_bold(14)
+    f_lbl = fonts.mono(12)
 
-    header_txt = f"QA CONTACT SHEET  |  {scene_label}  |  {width}x{height} @ {fps}fps  |  {duration:.2f}s"
-    draw.text((gap, 13), header_txt, font=f_hdr, fill=(238, 235, 228))
+    header_txt = (
+        f"QA FILMSTRIP (NOT SLIDES)  |  {scene_label}  |  {width}x{height} @ {fps}fps  |  "
+        f"{duration:.2f}s  |  {n_tiles}f ({cols}x{rows}, ~{step_s:.1f}s step)"
+    )
+    draw.text((gap, 14), header_txt, font=f_hdr, fill=(238, 235, 228))
 
+    hold_count = 0
+    dt = min(0.5, max(0.1, duration * 0.2)) if duration > 0 else 0.0
     for i, f_idx in enumerate(indices):
         t = f_idx / float(fps)
         frame = invoke_render_frame(render_fn, t, duration, width, height, ctx)
-        thumb = frame.resize((tile_w, tile_h), Image.Resampling.BILINEAR)
+        t_probe = min(duration, t + dt) if (t + dt <= duration + 1e-6) else max(0.0, t - dt)
+        probe_frame = invoke_render_frame(render_fn, t_probe, duration, width, height, ctx)
+        delta = _thumb_delta(frame, probe_frame) if abs(t_probe - t) > 1e-4 else 0.0
+        is_hold = delta < 1.5
+        if is_hold:
+            hold_count += 1
 
+        thumb = frame.resize((tile_w, tile_h), Image.Resampling.BILINEAR)
         r, c = divmod(i, cols)
         x = gap + c * (tile_w + gap)
         y = header_h + gap + r * (tile_h + label_h + gap)
         sheet.paste(thumb, (x, y))
 
-        # Tile label strip
-        draw.rectangle([x, y + tile_h, x + tile_w, y + tile_h + label_h], fill=(28, 28, 32))
-        lbl = f"#{i + 1:02d}  f{f_idx:04d}  t={t:05.2f}s"
-        draw.text((x + 8, y + tile_h + 6), lbl, font=f_lbl, fill=(210, 206, 198))
+        # Tile label strip with live/hold motion indicator
+        strip_bg = (68, 32, 24) if is_hold else (28, 32, 30)
+        txt_fg = (255, 198, 128) if is_hold else (206, 224, 206)
+        state = "HOLD" if is_hold else "LIVE"
+        draw.rectangle([x, y + tile_h, x + tile_w, y + tile_h + label_h], fill=strip_bg)
+        lbl = f"#{i + 1:02d} t={t:05.2f}s d={delta:4.1f} {state}"
+        draw.text((x + 6, y + tile_h + 7), lbl, font=f_lbl, fill=txt_fg)
 
     out_p = Path(out_path)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(str(out_p), format="JPEG", quality=92, optimize=True)
-    return time.perf_counter() - t0
+    return time.perf_counter() - t0, n_tiles, cols, rows, hold_count
 
 
 # ---------------------------------------------------------------------------
@@ -859,7 +921,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument("--width", type=int, default=None, help="Override output width (even integer)")
     parser.add_argument("--height", type=int, default=None, help="Override output height (even integer)")
     parser.add_argument("--audio", type=str, default=None, help="Optional audio file (.wav/.mp3/.m4a) muxed as AAC stereo")
-    parser.add_argument("--contact-sheet", type=str, default=None, help="Render a 9-frame labeled 3x3 QA contact sheet (.jpg)")
+    parser.add_argument("--contact-sheet", type=str, default=None, help="Render an adaptive timeline filmstrip QA contact sheet (.jpg) with d0.5s motion delta")
+    parser.add_argument("--frames", type=str, default="auto", help="Contact sheet tile count: 'auto' (scales 9..24 by duration) or integer 1..36")
     parser.add_argument("--fonts-dir", type=str, default=None, help="Override offline fonts directory")
     parser.add_argument("--post-grain", type=float, default=0.0, help="FFmpeg post-encode temporal film grain strength 0..25 (default: 0)")
     parser.add_argument("--allow-black", action="store_true", help="Suppress post-render blackdetect warning for intentional black segments")
@@ -920,10 +983,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         )
 
     if args.contact_sheet:
-        elapsed = render_contact_sheet(
-            render_fn, args.contact_sheet, args.duration, args.fps, width, height, ctx, scene_label
+        try:
+            frame_count = resolve_frame_count(args.frames, args.duration)
+        except ValueError as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 2
+        elapsed, n_tiles, cols, rows, hold_count = render_contact_sheet(
+            render_fn, args.contact_sheet, args.duration, args.fps, width, height, ctx, scene_label, frame_count=frame_count
         )
-        print(f"[contact-sheet] {args.contact_sheet} (9 frames, 3x3) in {elapsed:.2f}s")
+        hold_note = f", hold={hold_count}" if hold_count > 0 else ", hold=0"
+        print(f"[contact-sheet] {args.contact_sheet} ({n_tiles} frames, {cols}x{rows}{hold_note}) in {elapsed:.2f}s")
 
     if args.strict and freeze_streaks:
         return 1

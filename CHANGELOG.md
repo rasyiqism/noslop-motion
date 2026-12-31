@@ -2,6 +2,14 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.25.0] - 2027-01-01
+
+Upgraded QA contact sheets from hardcoded `3x3` poster grids into **adaptive timeline filmstrips**:
+- **`scripts/render.mjs` & `scripts/render_py.py`:** Default `--frames auto` now scales tile count by duration (`<=30s -> 9 / 3x3`, `31-90s -> 12 / 4x3`, `91-180s -> 16 / 4x4`, `181-300s -> 20 / 5x4`, `>300s -> 24 / 6x4`), with explicit `--frames N` (`1..36`) override.
+- **`scripts/render_py.py`:** Header labeled `QA FILMSTRIP (NOT SLIDES)` with step interval, and each tile now probes `d0.5s` motion delta (`LIVE` vs amber-red `HOLD` badge) so frozen PPT holds jump out immediately.
+- **`references/critic_rubric.md`, `SKILL.md`, `gemini-web/SKILL.md`:** Replaced hardcoded `3x3` / `1..9` wording with adaptive `9-24` continuous timeline filmstrip guidance.
+- **`.github/scripts/verify_repo.py`:** Added unit tests for `45s` auto-scaling (`12 frames, 4x3`) and `--frames 6` override (`6 frames, 3x2`).
+
 ## [1.24.1] - 2027-01-01
 
 Moved the 5 remaining every-video mandatory specs (`50_master_artists.md`, `color_palettes.md`, `typography_pantry.md`, `lighting_and_atmosphere.md`, `surface_and_textures.md`) out of bullet 2 into bullet 1 (`Always required`) in `SKILL.md` and `gemini-web/SKILL.md` so bullet 2 contains strictly conditional `IF/THEN` specs.

@@ -9,7 +9,7 @@
  *   node render.mjs --html scene.html --out out.mp4 [--audio audio.wav] \
  *     [--aspect 16:9|9:16|1:1] [--duration 30] [--fps 24] [--workers 4] \
  *     [--post-grain 0..25] [--allow-black]
- *   node render.mjs --html scene.html --duration 30 --contact-sheet sheet.jpg [--frames 9]
+ *   node render.mjs --html scene.html --duration 30 --contact-sheet sheet.jpg [--frames auto|N]
  *   node render.mjs --html scene.html --duration 30 --read-check [--strict] [--aspect 16:9|9:16]
  */
 import { spawn, execSync } from 'node:child_process';
@@ -33,7 +33,7 @@ function parseArgs(argv) {
     aspect: '16:9',
     workers: 4,
     quality: 94,
-    frames: 9,
+    frames: 'auto',
     'post-grain': 0,
   };
   for (let i = 2; i < argv.length; i++) {
@@ -249,10 +249,42 @@ async function renderChunk(chromeBin, htmlUrl, cfg, workerIdx, startFrame, endFr
   }
 }
 
-async function renderContactSheet(chromeBin, htmlUrl, cfg, outPath, frameCount) {
-  const n = Math.max(1, Math.floor(frameCount));
+function autoFramesForDuration(duration) {
+  if (duration <= 30) return 9;
+  if (duration <= 90) return 12;
+  if (duration <= 180) return 16;
+  if (duration <= 300) return 20;
+  return 24;
+}
+
+function chooseGrid(n) {
+  const presets = {
+    9: [3, 3],
+    12: [4, 3],
+    16: [4, 4],
+    20: [5, 4],
+    24: [6, 4],
+  };
+  if (presets[n]) return presets[n];
   const cols = Math.ceil(Math.sqrt(n));
   const rows = Math.ceil(n / cols);
+  return [cols, rows];
+}
+
+function resolveFrameCount(rawFrames, duration) {
+  if (rawFrames === undefined || rawFrames === null || String(rawFrames).toLowerCase() === 'auto') {
+    return autoFramesForDuration(duration);
+  }
+  const parsed = Number(rawFrames);
+  if (!Number.isFinite(parsed) || parsed < 1) {
+    throw new Error(`Invalid --frames value: ${rawFrames} (use "auto" or integer >= 1)`);
+  }
+  return Math.max(1, Math.min(36, Math.round(parsed)));
+}
+
+async function renderContactSheet(chromeBin, htmlUrl, cfg, outPath, frameCount) {
+  const n = Math.max(1, Math.floor(frameCount));
+  const [cols, rows] = chooseGrid(n);
   const basePort = 9300 + ((process.pid % 400) * 10);
   const port = basePort;
   const profileDir = mkdtempSync(join(tmpdir(), 'noslop-cs-prof-'));
@@ -340,7 +372,7 @@ async function renderContactSheet(chromeBin, htmlUrl, cfg, outPath, frameCount) 
     }
 
     mkdirSync(dirname(outPath), { recursive: true });
-    const tileW = Math.min(cfg.width, 640);
+    const tileW = cols <= 3 ? Math.min(cfg.width, 640) : Math.min(cfg.width, 460);
     const vf = `scale=${tileW}:-1,tile=${cols}x${rows}:padding=8:margin=8:color=0x111111`;
 
     await new Promise((resolve, reject) => {
@@ -774,7 +806,7 @@ async function main() {
     height: raw.height ? Number(raw.height) : presetDim.height,
     workers: Math.max(1, Number(raw.workers)),
     quality: Number(raw.quality),
-    frames: Math.max(1, Number(raw.frames)),
+    frames: resolveFrameCount(raw.frames, Number(raw.duration)),
     postGrain: Math.round(rawGrain),
     readCheck,
     strict: Boolean(raw.strict),
@@ -805,9 +837,11 @@ async function main() {
   }
 
   if (contactSheet) {
-    console.log(`Rendering ${cfg.frames}-frame contact sheet (${cfg.width}x${cfg.height}, 0..${cfg.duration}s)...`);
+    const [cols, rows] = chooseGrid(cfg.frames);
+    const step = cfg.frames > 1 ? (cfg.duration / (cfg.frames - 1)) : cfg.duration;
+    console.log(`Rendering ${cfg.frames}-frame filmstrip contact sheet (${cols}x${rows}, ~${step.toFixed(1)}s step, ${cfg.width}x${cfg.height}, 0..${cfg.duration}s)...`);
     await renderContactSheet(chromeBin, htmlUrl, cfg, contactSheet, cfg.frames);
-    console.log(`DONE CONTACT SHEET: ${contactSheet} (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+    console.log(`DONE CONTACT SHEET: ${contactSheet} (${cfg.frames} frames, ${cols}x${rows}, ~${step.toFixed(1)}s step, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
     if (!cfg.out) return;
   }
 

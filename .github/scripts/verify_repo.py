@@ -232,7 +232,27 @@ def check_freeze_check_suite() -> None:
         assert r2.returncode == 0, f"alive_scene.py should pass --freeze-check --strict:\n{r2.stdout}\n{r2.stderr}"
         assert "[FREEZECHECK] PASS" in r2.stdout, f"Expected [FREEZECHECK] PASS in stdout:\n{r2.stdout}"
 
-    print("[PASS] Freeze-check unit suite (frozen=FAIL, alive=PASS).")
+        cs_auto = tmp_dir / "cs_auto.jpg"
+        r3 = subprocess.run(
+            [sys.executable, str(rp), "--scene", str(alive), "--duration", "45.0", "--width", "320", "--height", "180", "--contact-sheet", str(cs_auto)],
+            capture_output=True,
+            text=True,
+        )
+        assert r3.returncode == 0 and cs_auto.exists() and "12 frames, 4x3" in r3.stdout, (
+            f"Expected auto-scaled 12 frames (4x3) filmstrip for 45s:\n{r3.stdout}\n{r3.stderr}"
+        )
+
+        cs_override = tmp_dir / "cs_6.jpg"
+        r4 = subprocess.run(
+            [sys.executable, str(rp), "--scene", str(alive), "--duration", "10.0", "--width", "320", "--height", "180", "--frames", "6", "--contact-sheet", str(cs_override)],
+            capture_output=True,
+            text=True,
+        )
+        assert r4.returncode == 0 and cs_override.exists() and "6 frames, 3x2" in r4.stdout, (
+            f"Expected 6 frames (3x2) override filmstrip:\n{r4.stdout}\n{r4.stderr}"
+        )
+
+    print("[PASS] Freeze-check & adaptive filmstrip unit suite.")
 
 
 def main() -> int:
