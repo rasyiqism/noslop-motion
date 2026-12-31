@@ -2,6 +2,12 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.19.0] - 2026-12-31
+
+Regenerated **9 of the 14 Priority-1 weak procedural plates** in `assets/styles/` (`640x420` JPEG q88, visually verified one-by-one) replacing primitive placeholder graphics with gallery/studio-grade references:
+- `142_scratch_film_mclaren.jpg`, `145_archive_light_table.jpg`, `147_crayon_picture_book.jpg`, `148_colored_pencil_urbansketch.jpg`, `149_one_line_continuous.jpg`, `150_sketchnote_marker.jpg`, `151_paper_popup_book.jpg`, `154_tilt_shift_miniature.jpg`, `157_microscope_optics.jpg`.
+- Rebuilt `gemini-web/` (`72` files `< 100`) and distribution zips. Remaining 5 Priority-1 plates (`146`, `143`, `136`, `m08`, `042`) paused pending image-generation quota reset.
+
 ## [1.18.4] - 2026-12-31
 
 Merged `assets/masters/*.jpg` (31 master-artist technique plates, `m01..m47_*.jpg`) into `assets/styles/` (`158` styles + `31` masters = `189` plates in one unified folder; `assets/layouts/` stays separate as wireframe grids), updated all references (`SKILL.md`, `README.md`, `LICENSE`, `references/50_master_artists.md`, `assets/ATTRIBUTION.md`), and rebuilt `gemini-web/`.
