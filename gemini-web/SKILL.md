@@ -13,12 +13,13 @@ Do **not** guess codes, limits, or rules from memory. Before declaring a Recipe 
 
 1. **Always required (every video):**
    - `references/160_art_styles.md` (+ inspect chosen boards `styles_board_01..18.jpg`)
+   - `references/50_master_artists.md` (+ inspect chosen board in `masters_board_01..04.jpg`, lock 1 anchor)
    - `references/motion_and_transitions.md` (+ `assets/boards/motion_mg01_mg12.jpg`)
-   - `references/pacing_and_story.md` and `references/visual_storytelling.md`
    - `references/framing_and_formats.md` (+ `assets/boards/layouts_l01_l16.jpg`)
-   - `references/video_copywriting.md` and `references/asset_sourcing.md`
+   - `references/color_palettes.md`, `references/typography_pantry.md`, `references/lighting_and_atmosphere.md`, `references/surface_and_textures.md`
+   - `references/pacing_and_story.md`, `references/visual_storytelling.md`, `references/video_copywriting.md`, `references/asset_sourcing.md`
    - `references/critic_rubric.md` (read before reviewing `qa_sheet.jpg`)
-2. **IF/THEN mandatory specs:** Read `50_master_artists.md` (every video: lock 1 anchor), `color_palettes.md` + `typography_pantry.md` + `lighting_and_atmosphere.md` + `surface_and_textures.md` (every video: lock palette, font pair, light/scene, 1-2 finishes); read `character_rigging.md` IF characters are used; read `depth_and_25d.md`, `cinematography_and_editing.md`, `explainer_primitives.md`, `svg_motif_bank.md`, `code_primitives.md`, `vo_directing.md`, `sound_architecture.md`, `captions_and_thumbnails.md`, `engine_adapters.md`, or `motion_bible.md` IF your task uses them.
+2. **IF/THEN mandatory specs:** Read `character_rigging.md` IF characters are used; read `depth_and_25d.md`, `cinematography_and_editing.md`, `explainer_primitives.md`, `svg_motif_bank.md`, `code_primitives.md`, `vo_directing.md`, `sound_architecture.md`, `captions_and_thumbnails.md`, `engine_adapters.md`, or `motion_bible.md` IF your task uses them.
 
 Before writing code, output BOTH lines (a bare filename list without exact values fails the gate):
 > `Receipt: [cite 1 exact value per opened spec: e.g. MGNN easing curve | PNN hexes | LNN ratio | TXNN blend/opacity | LTNN contrast]`

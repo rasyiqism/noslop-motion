@@ -2,6 +2,10 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.24.1] - 2027-01-01
+
+Moved the 5 remaining every-video mandatory specs (`50_master_artists.md`, `color_palettes.md`, `typography_pantry.md`, `lighting_and_atmosphere.md`, `surface_and_textures.md`) out of bullet 2 into bullet 1 (`Always required`) in `SKILL.md` and `gemini-web/SKILL.md` so bullet 2 contains strictly conditional `IF/THEN` specs.
+
 ## [1.24.0] - 2027-01-01
 
 Hardened anti-skip enforcement while preserving the standard Agent Skills `references/` directory name:
