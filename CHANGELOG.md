@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.16.0] - 2026-12-31
+
+Refactored both **`SKILL.md`** and **`gemini-web/SKILL.md`** into slim **progressive-disclosure routers** (~50-55 lines) with a **Mandatory Reading Gate** to eliminate *Premature Comprehension Bias* (where agents skipped reading `references/*.md` and JPG plates because `SKILL.md` leaked rules inline).
+
+### Router Refactor
+- **`SKILL.md` (`104` -> `56` lines) & `gemini-web/SKILL.md` (`72` -> `51` lines):** Stripped inline rule dumps, exact numeric leaks, and duplicated checklists (including stale `4-7 words` copy inside `gemini-web/SKILL.md`); replaced with a strict **Mandatory Reading Gate**, required `Read:` evidence declaration before `Recipe:`, concise `Open When` table, and direct pointers to `references/*.md` + `scripts/`.
+
 ## [1.15.1] - 2026-12-31
 
 Consistency patch aligning 4 minor drifts caught during cross-document audit:
