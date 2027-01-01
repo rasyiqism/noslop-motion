@@ -2,6 +2,16 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.32.0] - 2027-01-01
+
+Replaced the last **5 PPT-box-shaped layout diagrams** (`L01`, `L02`, `L03`, `L13`, `L14`) with **Camera-Stage compositions** (zero sidebars, zero footer rails, zero 2-column or bento boxes; filenames kept stable for backward compatibility):
+- `L01` -> **Foreground Occluder Pass** (giant dark silhouette sweeping across the lens over a full-bleed world).
+- `L02` -> **Depth Scale Clash** (macro foreground curve vs tiny distant depth subject, no 50/50 split line).
+- `L03` -> **Off-Axis Parallax World** (full-bleed 3-speed drifting layers, no 70/30 sidebar rail).
+- `L13` -> **Text-Behind-Cutout 2.5D** (giant display type gliding behind a foreground cutout, no L-rail/footer).
+- `L14` -> **Diagonal Sliver Cuts** (3 steep slanted film slivers moving across full-bleed frame, no 3-box bento grid).
+- Updated `references/framing_and_formats.md`, `assets/ATTRIBUTION.md`, and rebuilt `gemini-web/assets/boards/layouts_l01_l24.jpg` (`75` files `< 100`).
+
 ## [1.31.2] - 2027-01-01
 
 Added a compact 7-item **`Hard Bans Checklist (Any Hit = FAIL)`** to `SKILL.md` (`67` lines) and `gemini-web/SKILL.md` (`61` lines) summarizing the non-negotiable anti-slop bans without re-bloating the router.

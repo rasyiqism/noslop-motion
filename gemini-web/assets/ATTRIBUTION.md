@@ -129,9 +129,9 @@ All 24 neutral monochrome kinetic flow diagrams (`L01`-`L24`, `640x360`, JPEG q8
 
 | Local Asset | Description | License | Source |
 |---|---|---|---|
-| `assets/boards/layouts_l01_l24.jpg` | L01 Grid-Track Reflow kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l24.jpg` | L02 Counter-Polarity Wipe kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l24.jpg` | L03 Parallax Push 70/30 kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L01 Foreground Occluder Pass Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L02 Depth Scale Clash Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L03 Off-Axis Parallax World Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 | `assets/boards/layouts_l01_l24.jpg` | L04 Extreme Scale Zoom kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 | `assets/boards/layouts_l01_l24.jpg` | L05 Negative Space Ma Drift kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 | `assets/boards/layouts_l01_l24.jpg` | L06 Diagonal Slice Whip kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
@@ -141,8 +141,8 @@ All 24 neutral monochrome kinetic flow diagrams (`L01`-`L24`, `640x360`, JPEG q8
 | `assets/boards/layouts_l01_l24.jpg` | L10 Counter-Scroll Bands kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 | `assets/boards/layouts_l01_l24.jpg` | L11 Living Axis Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 | `assets/boards/layouts_l01_l24.jpg` | L12 Depth-Plane Stack 2.5D kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l24.jpg` | L13 Anchor Rail + Morph kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l24.jpg` | L14 Async Panel Split kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L13 Text-Behind-Cutout 2.5D Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L14 Diagonal Sliver Cuts Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 | `assets/boards/layouts_l01_l24.jpg` | L15 Thirds-Grid Orbit kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 | `assets/boards/layouts_l01_l24.jpg` | L16 Corner Counter-Weight kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 | `assets/boards/layouts_l01_l24.jpg` | L17 Radial / Orbital Hub kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
