@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.35.2] - 2027-01-01
+
+Clarified `assets/lighting/` (`LT01`-`LT12`) as a **locked recipe ingredient** (NOT rotated per beat) and tidied docs/attribution:
+- **`SKILL.md`, `gemini-web/SKILL.md`, `references/lighting_and_atmosphere.md`:** Clarified `LT01`-`LT12` is locked as `1` dominant lighting setup per video (switch only on motivated act/location changes, `LT12` if flat; sphere renders serve as neutral contrast/direction studies).
+- **`README.md`:** Listed `+ assets/lighting/` and `+ assets/textures/` explicitly so all 6 ingredient folders under `assets/` are visible in the table.
+- **`gemini-web/assets/ATTRIBUTION.md`:** Cleaned duplicate rewritten board strings (`X through X` -> `X`, and duplicate `references/typography_pantry.md` wording).
+
 ## [1.35.1] - 2027-01-01
 
 Moved `assets/staging/` (`L01`-`L36`) to **`references/staging/`** to separate **recipe ingredients** from **rotated camera grammar**:

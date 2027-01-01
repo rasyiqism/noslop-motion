@@ -168,7 +168,7 @@ All 36 neutral monochrome camera staging & framing diagrams (`L01`-`L36`, `640x3
 
 ## Bundled Offline Fonts (`references/typography_pantry.md`)
 
-The bundled offline font families in `references/typography_pantry.md` (wired via `references/typography_pantry.md`) are distributed under the SIL Open Font License 1.1. Full license text and copyright notices are included in `LICENSE.txt`.
+The bundled offline font families documented in `references/typography_pantry.md` are distributed under the SIL Open Font License 1.1. Full license text and copyright notices are included in `LICENSE.txt`.
 
 | Font Family | Bundled Files | License |
 |---|---|---|
@@ -182,9 +182,9 @@ All remaining unlisted JPGs in `assets/` are original project-generated referenc
 
 Original procedural ray-cast lighting studies, surface/print-finish swatches, and cinematography shot-scale diagram generated with Python/NumPy/Pillow and bundled SIL OFL 1.1 offline fonts, dedicated to the public domain (CC0 1.0).
 
-- `assets/boards/lighting_lt01_lt12.jpg` through `assets/boards/lighting_lt01_lt12.jpg` (12 lighting setups `LT01 - LT12`, `640x420`)
-- `assets/boards/textures_tx01_tx12.jpg` through `assets/boards/textures_tx01_tx12.jpg` (12 surface/print-finish swatches `TX01 - TX12`, `640x420`)
-- `assets/boards/textures_tx13_tx24.jpg` through `assets/boards/textures_tx13_tx24.jpg` (12 procedural Pillow/NumPy swatches `TX13 - TX24`, `640x420`, v1.29.0, CC0)
+- `assets/boards/lighting_lt01_lt12.jpg` (12 lighting setups `LT01 - LT12`, `640x420`)
+- `assets/boards/textures_tx01_tx12.jpg` (12 surface/print-finish swatches `TX01 - TX12`, `640x420`)
+- `assets/boards/textures_tx13_tx24.jpg` (12 procedural Pillow/NumPy swatches `TX13 - TX24`, `640x420`, v1.29.0, CC0)
 - `assets/boards/camera_shot_scales.jpg` (1 shot-scale diagram `ECU - EWS`, `1280x420`)
 
 ## Procedural Style Expansion Plates #141-#160 (CC0)

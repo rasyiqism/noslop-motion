@@ -1,6 +1,8 @@
 # Lighting, Shading & Atmosphere Grammar (`LT01 - LT12`)
 
-Color palettes decide hue; lighting decides drama, depth, and surface honesty. Pick **1 primary lighting setup (`LT01 - LT12`)** per scene (mandatory; use `LT12 Zero-Shadow Flat Print` for flat ink/vector styles instead of leaving lighting undefined) and keep key light direction consistent inside each beat.
+Color palettes decide hue; lighting decides drama, depth, and surface honesty. Lock **1 dominant lighting setup (`LT01 - LT12`)** as a recipe ingredient for the video (switch only on motivated act/location changes, e.g. day `LT05` -> night `LT10`, **NOT** rotated per beat like `references/staging/`). Use `LT12 Zero-Shadow Flat Print` for flat ink/vector styles instead of leaving lighting undefined, and keep key light direction consistent inside each act.
+
+> **Reference note:** The `LT01 - LT12` sphere renders in `assets/lighting/` are neutral contrast/direction studies (applicable to 2D masks/offset shadows as well as 3D rigs).
 
 ---
 

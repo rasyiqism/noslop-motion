@@ -37,7 +37,7 @@ Before writing code, output ALL THREE lines (a bare filename list without exact 
 | **5. Explainers & Asset Sourcing** | As needed | `references/explainer_primitives.md`, `references/asset_sourcing.md` | Charts/diagrams; mixing coded, archival, screenshot, AI, B-roll |
 | **6. Audio & VO Sync** | As needed | `references/vo_directing.md`, `references/sound_architecture.md`, `scripts/vo_assemble.py`, `scripts/audio_synth.py`, `examples/*` | VO, TTS/BGM mastering, ducking, SFX cues, SRT/VTT |
 | **7. Typography** | `1` pair (`2`, max `3`) | `references/typography_pantry.md` + `assets/fonts/fonts.css` | 1 Display + 1 Body/Tech OFL pairing, type ratios |
-| **8. Palettes, Lighting & Surface** | `1` P + `1` LT/sc + `1-2` TX | `references/color_palettes.md`, `references/lighting_and_atmosphere.md` + `assets/lighting/`, `references/surface_and_textures.md` + `assets/textures/` | Palette polarity, light per scene (`LT12` if flat), surface finish |
+| **8. Palettes, Lighting & Surface** | `1` P + `1` LT/act + `1-2` TX | `references/color_palettes.md`, `references/lighting_and_atmosphere.md` + `assets/lighting/`, `references/surface_and_textures.md` + `assets/textures/` | Palette polarity, 1 locked light per video/act (`LT12` if flat; NOT rotated per beat), surface finish |
 | **9. Video Copywriting** | Required | `references/video_copywriting.md` | What belongs on canvas vs VO vs subtitles |
 | **10. SVG & Code Primitives** | As needed | `references/svg_motif_bank.md`, `references/code_primitives.md` | Deterministic geometric motifs and Canvas/JS algorithms |
 | **11. Master Artists (50)** | `1` anchor | `references/50_master_artists.md` + `assets/art_styles/` (`m*.jpg`) | Compare up to 2, lock 1 master grammar |
