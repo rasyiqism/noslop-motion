@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.31.0] - 2027-01-01
+
+Bundled **`scripts/render.mjs`** directly inside `gemini-web/` to unlock headless Chrome + HTML/SVG/Canvas/Three.js rendering in Gemini Web Task mode:
+- Added `gemini-web/scripts/render.mjs` (exact copy of `scripts/render.mjs`, `75` files `< 100`) and removed the blind `render.mjs -> render_py.py` rewrite from the Gemini Web builder.
+- Updated `gemini-web/SKILL.md`: **Mode A** now runs `node scripts/render.mjs` for HTML/Canvas/standalone Three.js when headless Chrome is available, while **Mode B** retains `scripts/render_py.py` as the Chrome-less fallback.
+- Updated `ALLOWED_GW_EXT` in `.github/scripts/verify_repo.py` to permit `.mjs`.
+
 ## [1.30.1] - 2027-01-01
 
 Updated stale visual count in `gemini-web/SKILL.md` from `279 visual plates / 34 labeled boards` to **`311 visual plates / 36 labeled boards`** (matching `189` art styles & masters + `24` motion schools + `24` kinetic flows + `12` lighting + `24` textures + `34` characters + `4` diagrams).
