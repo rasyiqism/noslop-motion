@@ -2,6 +2,10 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.30.1] - 2027-01-01
+
+Updated stale visual count in `gemini-web/SKILL.md` from `279 visual plates / 34 labeled boards` to **`311 visual plates / 36 labeled boards`** (matching `189` art styles & masters + `24` motion schools + `24` kinetic flows + `12` lighting + `24` textures + `34` characters + `4` diagrams).
+
 ## [1.30.0] - 2027-01-01
 
 Added **automatic multi-sheet segmented QA filmstrips** so long videos (`> 3 min`) never rely on 1 sparse contact sheet:

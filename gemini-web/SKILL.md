@@ -5,7 +5,7 @@ description: Code-native anti-slop motion graphics and animation direction route
 
 # noslop-motion (Gemini Web Edition Router)
 
-This file is a **router only**, NOT the rulebook. `references/` holds **mandatory specifications** (kept under `references/` per the Agent Skills standard), **NOT optional reading**; all 279 visual plates are consolidated into 34 labeled boards under `assets/boards/*.jpg`.
+This file is a **router only**, NOT the rulebook. `references/` holds **mandatory specifications** (kept under `references/` per the Agent Skills standard), **NOT optional reading**; all 311 visual plates are consolidated into 36 labeled boards under `assets/boards/*.jpg`.
 
 ## Mandatory Specification Gate (Proof-of-Read Before Coding)
 
