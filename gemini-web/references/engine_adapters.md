@@ -53,4 +53,8 @@ Before rendering final 3D frames, verify ALL items pass:
 - **Zero Aimless 360-Degree Orbit:** Every camera move must serve a beat (`Fast-Fast-Hold`, rack-focus, match-cut, or deliberate push-in). Never spin the camera continuously around a floating logo.
 - **Zero Default Neon-Void Lighting:** No pitch-black void with generic cyan-left / purple-right rim lights unless explicitly cooking `#50 Cyberpunk` or `#87 Vector CRT`.
 - **Zero Unmotivated Bloom / Chromatic Aberration:** Keep bloom at `0` by default; reserve glow strictly for 1 focal accent.
-- **Audio & Verification:** Always mux synced stereo audio (`scripts/audio_synth.py` with optional `--vo` auto-ducking) and inspect a 3x3 contact sheet via FFmpeg before delivery.
+- **Audio & Verification:** Always mux synced stereo audio (`scripts/audio_synth.py` with optional `--vo` auto-ducking, or Remotion `<Audio />` / FFmpeg) and inspect an **adaptive `9-24` frame filmstrip** (`<=30s: 3x3`, `31-90s: 4x3`, `91-180s: 4x4`, `181-300s: 5x4`, `>300s: 6x4`) before delivery:
+  ```bash
+  # Example for Remotion/Manim/Blender/Godot/Unreal draft MP4 (adjust fps & tile to match duration)
+  ffmpeg -y -i draft.mp4 -vf "fps=12/45,scale=420:-1,tile=4x3:padding=8:margin=8:color=0x111111" -frames:v 1 -q:v 2 qa_sheet.jpg
+  ```

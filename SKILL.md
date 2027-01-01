@@ -43,14 +43,14 @@ Before writing code, output BOTH lines (a bare filename list without exact value
 | **12. Character Systems (56)** | `0` or `1` | `references/character_rigging.md` + `assets/characters/` | Only if story needs a character; lock 1 consistent rig |
 | **13. Backends, 2.5D & Bible** | `1` backend | `references/engine_adapters.md`, `references/depth_and_25d.md` + `references/diagrams/depth_stack_25d.jpg`, `references/motion_bible.md` | Remotion/Manim/3D/DCC, 2.5D depth stacks, series tokens |
 
-## Execution & Mandatory QA Loop
+## Execution & Mandatory QA Loop (All Backends)
 
-1. **Build deterministically** on your chosen backend (`references/engine_adapters.md`; default Tier 1: `examples/reference_engine.html` -> `scripts/render.mjs`, or Chrome-less Python fallback `scripts/render_py.py`). Stamp `data-styles`, `data-master`, `data-motion`, `data-light`, `data-tex`, `data-palette` on `<html>` (or `#stage`).
-2. **Static preflight (Tier 1 HTML):** `python3 scripts/preflight_check.py scene.html --cues cues.json --duration 30 --strict --require-recipe` (must exit `0`).
-3. **Filmstrip contact-sheet + readability check:** `node scripts/render.mjs --html scene.html --aspect 16:9 --duration 30 --contact-sheet qa_sheet.jpg --frames auto --read-check` (or `python3 scripts/render_py.py --scene scene.py --contact-sheet qa_sheet.jpg --frames auto --freeze-check`). `--frames auto` scales `9`-`24` tiles by duration; treat tiles as a continuous timeline filmstrip, NOT poster slides.
-4. **Blind Visual Critic (`references/critic_rubric.md`):** Run an independent review of `qa_sheet.jpg`, fix the weakest details, and repeat until `SHIP`.
-5. **User Preview Gate:** Show the verified `qa_sheet.jpg` + `Receipt:` + `Recipe:` (+ VO draft / HTML preview) to the user for approval before burning TTS quota or full MP4 render (in direct-render mode, still attach `qa_sheet.jpg` with the final MP4).
-6. **Audio + Full Render:** Run `scripts/vo_assemble.py` (optional) -> `scripts/audio_synth.py --cues cues.json [--vo vo_master.wav] --out audio.wav` -> full render with `--audio audio.wav` and report the Evidence-Before-Claim block from `references/critic_rubric.md`.
+1. **Build deterministically** on your chosen backend (`references/engine_adapters.md`: Tier 1 HTML/SVG/Three.js `window.renderAt(t)` -> `scripts/render.mjs`, Python fallback `scripts/render_py.py`, OR native Tier 2-4 `Remotion`, `Motion Canvas`, `Manim`, `R3F`, `Blender`, `Godot`, `Unreal`).
+2. **Static preflight / Gate:** For HTML scenes (incl. standalone Three.js `scene.html`), stamp `data-styles`, `data-master`, `data-motion`, `data-light`, `data-tex`, `data-palette` on `<html>` (or `#stage`) and pass `python3 scripts/preflight_check.py scene.html --cues cues.json --duration 30 --strict --require-recipe`. For non-HTML backends (Remotion/Manim/Blender/Godot/Unreal), skip HTML preflight and enforce the **Anti-Slop Gate** in `references/engine_adapters.md` (+ record recipe tokens in your project header/config).
+3. **Adaptive Filmstrip (`qa_sheet.jpg`, `9-24` tiles):** On Tier 1/Python, run `node scripts/render.mjs --html scene.html --aspect 16:9 --duration 30 --contact-sheet qa_sheet.jpg --frames auto --read-check` (or `python3 scripts/render_py.py --scene scene.py --contact-sheet qa_sheet.jpg --frames auto --freeze-check`). On Tier 2-4, export stills or a draft MP4 and tile `9-24` frames with FFmpeg (command in `references/engine_adapters.md`). Treat tiles as a continuous timeline filmstrip, NOT poster slides.
+4. **Blind Visual Critic (`references/critic_rubric.md`):** Universal across all engines. Run an independent review of `qa_sheet.jpg`, fix the weakest details, and repeat until `SHIP`.
+5. **User Preview Gate:** Universal across all engines. Show verified `qa_sheet.jpg` + `Receipt:` + `Recipe:` (+ VO draft / preview) before burning TTS quota or full render (in direct-render mode, still attach `qa_sheet.jpg` with the final MP4).
+6. **Audio + Full Render:** Run `scripts/vo_assemble.py` (optional) -> `scripts/audio_synth.py --cues cues.json [--vo vo_master.wav] --out audio.wav` -> render natively (or via `--audio audio.wav` / FFmpeg mux / Remotion `<Audio />`) and report the Evidence-Before-Claim block from `references/critic_rubric.md`.
 
 ## Examples (Technical Harnesses Only)
 

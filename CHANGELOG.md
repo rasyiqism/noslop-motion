@@ -2,6 +2,12 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.29.1] - 2027-01-01
+
+Clarified universal vs backend-specific QA steps across all engines (`HTML/SVG/Three.js`, `Python/Pillow`, `Remotion/R3F`, `Manim`, `Blender`, `Godot`, `Unreal`):
+- Updated `SKILL.md` (`Execution & Mandatory QA Loop`) and `gemini-web/SKILL.md` (added **Mode C** for non-HTML frameworks, separating universal gates from HTML-only `preflight_check.py`).
+- Updated stale `3x3 contact sheet` line in `references/engine_adapters.md` to adaptive `9-24` frame filmstrip with a copy-paste FFmpeg command for non-HTML draft renders.
+
 ## [1.29.0] - 2027-01-01
 
 Expanded surface & texture finish swatches from `12` to **`24` (`TX01`-`TX24`)** with 12 new procedural Pillow/NumPy swatches (`640x420` JPEG q88, 2x downsampled):

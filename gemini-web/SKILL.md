@@ -43,8 +43,9 @@ Before writing code, output BOTH lines (a bare filename list without exact value
 | **12. Character Systems (56)** | `0` or `1` | `references/character_rigging.md` + `assets/boards/` (`characters_board_01` to `04`) | Only if story needs a character; lock 1 consistent rig |
 | **13. Backends, 2.5D & Bible** | `1` backend | `references/engine_adapters.md`, `references/depth_and_25d.md` + `assets/boards/depth_stack_25d.jpg`, `references/motion_bible.md` | Python Pillow/HTML/3D/DCC, 2.5D depth stacks, series tokens |
 
-## Execution & Mandatory QA Loop
+## Execution & Mandatory QA Loop (All Backends)
 
 - **Mode A (MP4 in Python Sandbox):** Write deterministic `scene.py` (`render_frame(t, duration, width, height, ctx) -> PIL.Image.Image`) and render with `scripts/render_py.py`.
-- **Mode B (Interactive HTML Preview):** Stamp `data-styles`, `data-master`, `data-motion`, `data-light`, `data-tex`, `data-palette` on `<html>` (`window.renderAt(t)`, see `examples/reference_engine.html`) and lint with `python3 scripts/preflight_check.py scene.html --strict --require-recipe`.
-- **QA & User Preview Gate:** Render adaptive filmstrip `qa_sheet.jpg` (`--contact-sheet qa_sheet.jpg --frames auto --freeze-check`, scales `9`-`24` tiles by duration with `LIVE`/`HOLD` motion delta; NOT poster slides) -> audit strictly against `references/critic_rubric.md` -> fix weakest details -> show `qa_sheet.jpg` + `Receipt:` + `Recipe:` to user before final MP4 render (`scripts/audio_synth.py --cues cues.json --out audio.wav` -> `scripts/render_py.py --audio audio.wav --out video.mp4`).
+- **Mode B (HTML / Standalone Three.js):** Stamp `data-styles`, `data-master`, `data-motion`, `data-light`, `data-tex`, `data-palette` on `<html>` (`window.renderAt(t)`, see `examples/reference_engine.html`) and lint with `python3 scripts/preflight_check.py scene.html --strict --require-recipe`.
+- **Mode C (Remotion / R3F / Manim / Blender / Godot / Unreal):** Skip HTML preflight; enforce the **Anti-Slop Gate** in `references/engine_adapters.md`, record recipe tokens in project config/header, and build `qa_sheet.jpg` (`9-24` tiles) from draft MP4/stills via FFmpeg (`references/engine_adapters.md`).
+- **QA & User Preview Gate (All Modes):** Render adaptive filmstrip `qa_sheet.jpg` (`9-24` tiles scaled by duration; NOT poster slides) -> audit strictly against `references/critic_rubric.md` -> fix weakest details -> show `qa_sheet.jpg` + `Receipt:` + `Recipe:` to user before final render (`scripts/audio_synth.py --cues cues.json --out audio.wav` -> mux natively or via FFmpeg).
