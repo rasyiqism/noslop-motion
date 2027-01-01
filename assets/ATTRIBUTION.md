@@ -113,7 +113,7 @@ The following 12 3-beat motion choreography storyboard references (`640x260`, JP
 
 ## Kinetic Composition Flow Diagrams (`assets/layouts/`)
 
-All 16 neutral monochrome kinetic flow diagrams (`L01`-`L16`, `640x360`, JPEG q88, v1.26.0) were authored and rendered locally at 2x Retina via HTML/SVG + headless Chrome using neutral graphite/slate planes + single cobalt `t0 -> t1` motion arrows under CC0 (zero cream/red palette, zero paragraph bars, zero `[X]` boxes):
+All 24 neutral monochrome kinetic flow diagrams (`L01`-`L24`, `640x360`, JPEG q88, v1.26.0 - v1.27.0) were authored and rendered locally at 2x Retina via HTML/SVG + headless Chrome using neutral graphite/slate planes + single cobalt `t0 -> t1` motion arrows under CC0 (zero cream/red palette, zero paragraph bars, zero `[X]` boxes):
 
 | Local Asset | Description | License | Source |
 |---|---|---|---|
@@ -133,6 +133,14 @@ All 16 neutral monochrome kinetic flow diagrams (`L01`-`L16`, `640x360`, JPEG q8
 | `assets/layouts/l14_comic_panels.jpg` | L14 Async Panel Split kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 | `assets/layouts/l15_rule_of_thirds.jpg` | L15 Thirds-Grid Orbit kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 | `assets/layouts/l16_corner_index.jpg` | L16 Corner Counter-Weight kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/layouts/l17_radial_orbit.jpg` | L17 Radial / Orbital Hub kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/layouts/l18_type_mask_portal.jpg` | L18 Type-as-Portal Mask kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/layouts/l19_perspective_tunnel.jpg` | L19 Perspective Tunnel kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/layouts/l20_circular_iris.jpg` | L20 Circular Iris Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/layouts/l21_kinetic_ribbon.jpg` | L21 Kinetic Marquee Ribbon kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/layouts/l22_horizon_world.jpg` | L22 Horizon World Split kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/layouts/l23_exploded_iso.jpg` | L23 Exploded Isometric kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/layouts/l24_golden_spiral.jpg` | L24 Golden Spiral Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 
 ## Bundled Offline Fonts (`assets/fonts/`)
 

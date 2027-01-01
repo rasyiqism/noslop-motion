@@ -8,7 +8,7 @@ When producing a **series of 10-50 videos** for one channel, product, or brand, 
 
 | Lock Across All Episodes (Identity Tokens) | Vary Fresh Per Episode (Anti-Monotony) |
 |---|---|
-| `palette` (ground, ink, 1 signature accent hex) | Scene-to-scene layout sequence (`L01 - L16`) |
+| `palette` (ground, ink, 1 signature accent hex) | Scene-to-scene kinetic flow sequence (`L01 - L24`) |
 | `typography` (2-3 font families + scale ratio) | Transition order within your 2-3 allowed `TNN` choices |
 | `motion_physics` (primary easing + optional `12fps` clock) | Explainer diagrams, charts, metaphors, and SVG motifs |
 | `signature_transitions` (2-3 approved `TNN` codes) | Shot scales (`ECU` -> `WS` -> `CU`) matching story beats |

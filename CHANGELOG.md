@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.27.0] - 2027-01-01
+
+Expanded neutral kinetic composition flow diagrams from `16` to **`24` (`L01`-`L24`)** to cover non-rectangular, radial, typographic-mask, and 2.5D/depth staging:
+- Added 8 new `640x360` neutral monochrome + cobalt `t0 -> t1` diagrams in `assets/layouts/`: `L17 Radial / Orbital Hub`, `L18 Type-as-Portal Mask`, `L19 Perspective Tunnel`, `L20 Circular Iris Sweep`, `L21 Kinetic Marquee Ribbon`, `L22 Horizon World Split`, `L23 Exploded Isometric`, `L24 Golden Spiral Sweep`.
+- Updated `scripts/preflight_check.py` regex (`L01-L24`), `.github/scripts/verify_repo.py` (`data-layout="L24"` test), `references/framing_and_formats.md`, `README.md`, `assets/ATTRIBUTION.md`, `references/critic_rubric.md`, `references/pacing_and_story.md`, `references/motion_bible.md`, and `references/asset_sourcing.md`.
+- Rebuilt `gemini-web/` (`72` files `< 100`, single `6x4` board `assets/boards/layouts_l01_l24.jpg`).
+
 ## [1.26.0] - 2027-01-01
 
 Redesigned all **16 `assets/layouts/` diagrams (`L01`-`L16`)** from PowerPoint-like cream/black/vermilion slide wireframes into **neutral monochrome kinetic composition & flow diagrams** (`640x360` JPEG q88, 2x Retina HTML/SVG via headless Chrome):

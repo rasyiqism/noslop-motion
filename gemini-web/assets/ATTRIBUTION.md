@@ -113,26 +113,34 @@ The following 12 3-beat motion choreography storyboard references (`640x260`, JP
 
 ## Kinetic Composition Flow Diagrams (`assets/boards/`)
 
-All 16 neutral monochrome kinetic flow diagrams (`L01`-`L16`, `640x360`, JPEG q88, v1.26.0) were authored and rendered locally at 2x Retina via HTML/SVG + headless Chrome using neutral graphite/slate planes + single cobalt `t0 -> t1` motion arrows under CC0 (zero cream/red palette, zero paragraph bars, zero `[X]` boxes):
+All 24 neutral monochrome kinetic flow diagrams (`L01`-`L24`, `640x360`, JPEG q88, v1.26.0 - v1.27.0) were authored and rendered locally at 2x Retina via HTML/SVG + headless Chrome using neutral graphite/slate planes + single cobalt `t0 -> t1` motion arrows under CC0 (zero cream/red palette, zero paragraph bars, zero `[X]` boxes):
 
 | Local Asset | Description | License | Source |
 |---|---|---|---|
-| `assets/boards/layouts_l01_l16.jpg` | L01 Grid-Track Reflow kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L02 Counter-Polarity Wipe kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L03 Parallax Push 70/30 kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L04 Extreme Scale Zoom kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L05 Negative Space Ma Drift kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L06 Diagonal Slice Whip kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L07 Camera Dive Portal kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L08 Edge-Bleed Rush kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L09 Continuous Path Morph kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L10 Counter-Scroll Bands kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L11 Living Axis Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L12 Depth-Plane Stack 2.5D kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L13 Anchor Rail + Morph kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L14 Async Panel Split kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L15 Thirds-Grid Orbit kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/layouts_l01_l16.jpg` | L16 Corner Counter-Weight kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L01 Grid-Track Reflow kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L02 Counter-Polarity Wipe kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L03 Parallax Push 70/30 kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L04 Extreme Scale Zoom kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L05 Negative Space Ma Drift kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L06 Diagonal Slice Whip kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L07 Camera Dive Portal kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L08 Edge-Bleed Rush kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L09 Continuous Path Morph kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L10 Counter-Scroll Bands kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L11 Living Axis Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L12 Depth-Plane Stack 2.5D kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L13 Anchor Rail + Morph kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L14 Async Panel Split kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L15 Thirds-Grid Orbit kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L16 Corner Counter-Weight kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L17 Radial / Orbital Hub kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L18 Type-as-Portal Mask kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L19 Perspective Tunnel kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L20 Circular Iris Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L21 Kinetic Marquee Ribbon kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L22 Horizon World Split kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L23 Exploded Isometric kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/layouts_l01_l24.jpg` | L24 Golden Spiral Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 
 ## Bundled Offline Fonts (`references/typography_pantry.md`)
 

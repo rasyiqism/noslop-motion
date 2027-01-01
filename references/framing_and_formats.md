@@ -4,11 +4,11 @@ Break the **Centered-Text Syndrome** (putting every headline dead-center inside 
 
 ---
 
-## 1. 16 Anti-Slop Layout Blueprints (`L01 - L16`)
+## 1. 24 Anti-Slop Kinetic Composition Flows (`L01 - L24`)
 
 Inspect only the chosen neutral monochrome kinetic flow diagrams in `assets/layouts/` (`640x360`, neutral graphite + cobalt `t0 -> t1` motion vectors: zero cream/red palette to copy, zero paragraph bars). Alternate blueprints across beats so no two cuts share the same structural silhouette.
 
-> **Kinetic Flow Rule (NOT Static Parking Lots):** Each `L01 - L16` diagram encodes **how mass moves and evolves (`t0 -> t1`)**, NOT a PowerPoint template of empty boxes to fill one-by-one (*appear -> pause -> appear -> pause -> wipe*). Inside a scene, recycle slots (`Swap`), push old elements out (`Kick`), divide one hero block into two (`Split`), morph geometry (`Morph`), or fly the camera through (`Dive`). See the **8 Beat-to-Beat Kinetic Verbs** in `references/motion_and_transitions.md`.
+> **Kinetic Flow Rule (NOT Static Parking Lots):** Each `L01 - L24` diagram encodes **how mass moves and evolves (`t0 -> t1`)**, NOT a PowerPoint template of empty boxes to fill one-by-one (*appear -> pause -> appear -> pause -> wipe*). Inside a scene, recycle slots (`Swap`), push old elements out (`Kick`), divide one hero block into two (`Split`), morph geometry (`Morph`), or fly the camera through (`Dive`). See the **8 Beat-to-Beat Kinetic Verbs** in `references/motion_and_transitions.md`.
 
 | Code | Kinetic Blueprint | Structure & Flow Motion (`t0 -> t1`) | 9:16 Vertical Adaptation | Asset |
 |---|---|---|---|---|
@@ -28,6 +28,14 @@ Inspect only the chosen neutral monochrome kinetic flow diagrams in `assets/layo
 | `L14` | **Async Panel Split** | Three asymmetric matte apertures opening and expanding sequentially across crisp ink gutters (`MG02`, `#40`) | Stack 3 unequal horizontal apertures (`34% / 26% / 40%`) opening asynchronously across `10px` gutters | `assets/layouts/l14_comic_panels.jpg` |
 | `L15` | **Thirds-Grid Orbit** | Implicit `3x3` thirds guide with hero mass orbiting across opposite power intersections balanced by a counter-weight | Orbit focal mass between upper-right (`y: 540px - 760px`) and lower-left (`y: 1100px - 1440px`) power intersections | `assets/layouts/l15_rule_of_thirds.jpg` |
 | `L16` | **Corner Counter-Weight** | Minimal giant silhouette anchor tucked top-left balanced by a rising/morphing kinetic mass lower-right (no chapter-slide paragraph) | Anchor silhouette top-left (`x: 64px`, `y: 230px`) counter-balanced by rising kinetic keyword bar lower-center (`y: 920px - 1480px`) | `assets/layouts/l16_corner_index.jpg` |
+| `L17` | **Radial / Orbital Hub** | Concentric dashed orbits rotating around 1 central gravitational mass (systems, ecosystems, audio-reactive visual music `MG01`) | Centered hub (`y: 44%`) with 2 elliptical orbit tracks clearing right `150px` and bottom `360px` | `assets/layouts/l17_radial_orbit.jpg` |
+| `L18` | **Type-as-Portal Mask** | Oversized display glyph or silhouette acting as live `clip-path` mask revealing moving world/texture inside the letterform | Tall stacked masked glyph (`font-size: 240px - 320px`, `y: 30% - 66%`) with drifting world behind the cutout | `assets/layouts/l18_type_mask_portal.jpg` |
+| `L19` | **Perspective Tunnel** | 1-point vanishing corridor of repeating receding frames pulling viewer forward along Z (`camera dolly-in`, `2.5D`/`3D`) | Vertical hallway vanishing point centered slightly high (`y: 42%`) pushing outer ribs cleanly past `1080x1920` edges | `assets/layouts/l19_perspective_tunnel.jpg` |
+| `L20` | **Circular Iris Sweep** | Hard circular aperture masking dark ground, tracking and snapping open/closed over key focal silhouettes (noir / Saul Bass cinema) | Circular spotlight tracking focal zones between `y: 300px` and `y: 1380px` before snapping wide or closed | `assets/layouts/l20_circular_iris.jpg` |
+| `L21` | **Kinetic Marquee Ribbon** | Curved sweeping tape/ribbon path carrying continuous looping type or icons across depth (`MG03`, `MG05`) | Diagonal S-ribbon weaving from upper-left (`y: 280px`) through mid-frame to lower-right (`y: 1360px`) | `assets/layouts/l21_kinetic_ribbon.jpg` |
+| `L22` | **Horizon World Split** | Grounded cinematic horizon line (`1/3` or `2/3`) giving real gravity, cast shadow, and towering scale (NOT graphic `L02`/`L03` split) | Low horizon (`y: 62% - 68%`) with sky negative space above and grounded perspective floor clearing bottom `360px` | `assets/layouts/l22_horizon_world.jpg` |
+| `L23` | **Exploded Isometric** | Three `30deg` stacked layers separating vertically along Z-axis to expose internal mechanics (`2.5D` tech/product cutaway) | Vertical exploded axis centered at `x: 45%` (`y: 300px - 1380px`, right `150px` clear for thin leader ticks) | `assets/layouts/l23_exploded_iso.jpg` |
+| `L24` | **Golden Spiral Sweep** | Logarithmic curve guiding wide outer energy tightly into 1 micro climax focal anchor (match-cut zooms, reveal hits) | Tall vertical spiral pulling eye from top wide sweep (`y: 260px`) down to locked focal eye (`y: 1080px - 1280px`) | `assets/layouts/l24_golden_spiral.jpg` |
 
 ---
 
