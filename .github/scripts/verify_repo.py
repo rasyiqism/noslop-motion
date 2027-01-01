@@ -277,7 +277,30 @@ def check_freeze_check_suite() -> None:
             f"Expected 2 segmented filmstrip sheets:\n{r5.stdout}\n{r5.stderr}"
         )
 
-    print("[PASS] Freeze-check & adaptive/segmented filmstrip unit suite.")
+        cheat = tmp_dir / "cheat_scene.py"
+        cheat.write_text(
+            "from PIL import Image, ImageDraw\n"
+            "def render_frame(t, duration, width, height, ctx):\n"
+            "    im = Image.new('RGB', (width, height), (24, 24, 28))\n"
+            "    d = ImageDraw.Draw(im)\n"
+            "    # Frozen PPT body in center\n"
+            "    d.rectangle((width // 4, height // 4, width * 3 // 4, height * 3 // 4), fill=(244, 240, 232))\n"
+            "    # Tiny blinking corner equalizer bar attempting to cheat freeze check\n"
+            "    bar_h = 8 + int((t * 10) % 10)\n"
+            "    d.rectangle((width - 20, height - bar_h, width - 6, height - 2), fill=(214, 52, 42))\n"
+            "    return im\n",
+            encoding="utf-8",
+        )
+        r_ch = subprocess.run(
+            [sys.executable, str(rp), "--scene", str(cheat), "--duration", "4.0", "--width", "320", "--height", "180", "--freeze-check", "--strict"],
+            capture_output=True,
+            text=True,
+        )
+        assert r_ch.returncode == 1 and "[FREEZECHECK] WARN" in r_ch.stderr, (
+            f"cheat_scene.py (frozen center + blinking corner bar) MUST fail --freeze-check --strict:\n{r_ch.stdout}\n{r_ch.stderr}"
+        )
+
+    print("[PASS] Freeze-check (incl. anti-cheat) & adaptive/segmented filmstrip unit suite.")
 
 
 def main() -> int:

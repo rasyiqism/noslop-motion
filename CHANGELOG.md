@@ -2,6 +2,14 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.33.0] - 2027-01-01
+
+Shifted terminology from page-centric `"layouts"` to camera-centric **`staging`** and hardened **`render_py.py` anti-cheat freeze detection**:
+- Renamed `assets/layouts/` -> **`assets/staging/`** (`24` Camera Staging & Framing JPGs, `L01`-`L24`; `gemini-web/` board renamed to `staging_l01_l24.jpg`).
+- Updated `SKILL.md`, `gemini-web/SKILL.md`, `README.md`, `references/framing_and_formats.md`, and `assets/ATTRIBUTION.md` to use `Staging / Framing` (choreographed camera space, NOT page templates). Added backward-compatible `data-staging` support alongside `data-layout` in `scripts/preflight_check.py`.
+- **`scripts/render_py.py` (anti-cheat freeze detection):** Replaced full-frame mean-luma delta (`0.35`) with center-crop (`8%..92%` X, `12%..86%` Y) + Gaussian blur (`1.2`) + changed-pixel percentage (`|d| >= 20`, `HOLD` if `< 2.0%` or `mean_diff < 1.2`). Stops blinking corner equalizers, progress bars, and fine grid/grain shimmer from faking `LIVE` over frozen slides.
+- **`.github/scripts/verify_repo.py`:** Added `cheat_scene.py` unit test (frozen PPT center + blinking corner bar must fail `--freeze-check --strict`).
+
 ## [1.32.0] - 2027-01-01
 
 Replaced the last **5 PPT-box-shaped layout diagrams** (`L01`, `L02`, `L03`, `L13`, `L14`) with **Camera-Stage compositions** (zero sidebars, zero footer rails, zero 2-column or bento boxes; filenames kept stable for backward compatibility):

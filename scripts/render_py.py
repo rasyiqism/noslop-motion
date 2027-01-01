@@ -41,7 +41,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageStat
 
 try:
     import numpy as np  # type: ignore
@@ -627,11 +627,22 @@ def resolve_frame_count(raw_frames: str, duration: float) -> int:
     return min(36, n)
 
 
-def _thumb_delta(a: Image.Image, b: Image.Image) -> float:
-    sa = a.convert("L").resize((160, 90), Image.Resampling.BILINEAR)
-    sb = b.convert("L").resize((160, 90), Image.Resampling.BILINEAR)
+def _content_motion_metrics(a: Image.Image, b: Image.Image) -> Tuple[float, float]:
+    """Measure real subject motion inside the center content zone (ignoring headers/footers/corner equalizers & fine grain)."""
+    def _prep(im: Image.Image) -> Image.Image:
+        w, h = im.size
+        box = (int(w * 0.08), int(h * 0.12), max(1, int(w * 0.92)), max(1, int(h * 0.86)))
+        crop = im.crop(box) if (box[2] > box[0] + 4 and box[3] > box[1] + 4) else im
+        return crop.convert("L").resize((160, 90), Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(1.2))
+
+    sa = _prep(a)
+    sb = _prep(b)
     diff = ImageChops.difference(sa, sb)
-    return float(ImageStat.Stat(diff).mean[0])
+    mean_diff = float(ImageStat.Stat(diff).mean[0])
+    hist = diff.histogram()
+    total_px = max(1, sum(hist))
+    changed_pct = 100.0 * sum(hist[20:]) / total_px
+    return mean_diff, changed_pct
 
 
 def resolve_segments(duration: float, raw_segment_sec: str) -> List[Tuple[float, float]]:
@@ -725,8 +736,8 @@ def render_contact_sheet(
         frame = invoke_render_frame(render_fn, t, duration, width, height, ctx)
         t_probe = min(duration, t + dt) if (t + dt <= duration + 1e-6) else max(0.0, t - dt)
         probe_frame = invoke_render_frame(render_fn, t_probe, duration, width, height, ctx)
-        delta = _thumb_delta(frame, probe_frame) if abs(t_probe - t) > 1e-4 else 0.0
-        is_hold = delta < 1.5
+        mean_diff, changed_pct = _content_motion_metrics(frame, probe_frame) if abs(t_probe - t) > 1e-4 else (0.0, 0.0)
+        is_hold = (changed_pct < 2.0) or (mean_diff < 1.2)
         if is_hold:
             hold_count += 1
 
@@ -741,7 +752,7 @@ def render_contact_sheet(
         txt_fg = (255, 198, 128) if is_hold else (206, 224, 206)
         state = "HOLD" if is_hold else "LIVE"
         draw.rectangle([x, y + tile_h, x + tile_w, y + tile_h + label_h], fill=strip_bg)
-        lbl = f"#{i + 1:02d} t={t:05.2f}s d={delta:4.1f} {state}"
+        lbl = f"#{i + 1:02d} t={t:05.2f}s d={changed_pct:4.1f}% {state}"
         draw.text((x + 6, y + tile_h + 7), lbl, font=f_lbl, fill=txt_fg)
 
     out_p = Path(out_path)
@@ -882,12 +893,12 @@ def run_freeze_check(
     ctx: Dict[str, Any],
     step: float = 0.5,
     max_freeze: float = 2.0,
-    diff_thresh: float = 0.35,
+    diff_thresh: float = 1.2,
+    min_changed_pct: float = 2.0,
 ) -> List[Tuple[float, float, float]]:
-    """Detect dead static streaks (Entrance-Then-Freeze / static panels) using Pillow only.
+    """Detect dead static streaks inside the center content zone (anti-cheat vs corner bars & fine grain).
 
-    Samples frames every `step` seconds at 160x90 grayscale and tracks consecutive pairs
-    whose mean absolute pixel delta falls below `diff_thresh`.
+    Tracks consecutive pairs where `changed_pct < min_changed_pct` OR `mean_diff < diff_thresh`.
     Returns a list of (start_s, end_s, length_s) streaks with length_s >= max_freeze.
     """
     sample_times: List[float] = []
@@ -901,18 +912,16 @@ def run_freeze_check(
         print(f"[FREEZECHECK] PASS: duration {duration:.2f}s too short for freeze streaks")
         return []
 
-    prev_gray: Optional[Image.Image] = None
+    prev_frame: Optional[Image.Image] = None
     prev_t = 0.0
     streak_start: Optional[float] = None
     streaks: List[Tuple[float, float, float]] = []
 
     for st in sample_times:
         frame = invoke_render_frame(render_fn, st, duration, width, height, ctx)
-        gray = frame.convert("L").resize((160, 90), Image.BILINEAR)
-        if prev_gray is not None:
-            diff = ImageChops.difference(prev_gray, gray)
-            mean_diff = float(ImageStat.Stat(diff).mean[0])
-            if mean_diff < diff_thresh:
+        if prev_frame is not None:
+            mean_diff, changed_pct = _content_motion_metrics(prev_frame, frame)
+            if (changed_pct < min_changed_pct) or (mean_diff < diff_thresh):
                 if streak_start is None:
                     streak_start = prev_t
             else:
@@ -921,7 +930,7 @@ def run_freeze_check(
                     if dur_s >= max_freeze - 1e-6:
                         streaks.append((streak_start, prev_t, dur_s))
                     streak_start = None
-        prev_gray = gray
+        prev_frame = frame
         prev_t = st
 
     if streak_start is not None:
@@ -930,7 +939,7 @@ def run_freeze_check(
             streaks.append((streak_start, prev_t, dur_s))
 
     if not streaks:
-        print(f"[FREEZECHECK] PASS: 0 dead freezes >= {max_freeze:.1f}s (step={step:.1f}s, thresh={diff_thresh:.2f})")
+        print(f"[FREEZECHECK] PASS: 0 dead freezes >= {max_freeze:.1f}s (step={step:.1f}s, min_changed={min_changed_pct:.1f}%)")
     else:
         print(
             f"[FREEZECHECK] WARN: {len(streaks)} dead freeze streak(s) >= {max_freeze:.1f}s detected "
