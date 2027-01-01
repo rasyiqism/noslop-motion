@@ -121,6 +121,20 @@ def check_preflight_suite() -> None:
         for code in ("SLOP_MIX_ONLY_SOLO", "RECIPE_INVALID_CODE", "RECIPE_TEX_COUNT"):
             assert code in r_bad.stdout, f"Missing {code} in bad_recipe output:\n{r_bad.stdout}"
 
+        multi_lbl = tmp_dir / "multi_lbl.html"
+        multi_lbl.write_text(
+            head
+            + '<section data-layout="L01" data-duration="4.0" data-transition="T03" data-beats="1">'
+            + '<div>Fast key metric one</div><div>Second card label here</div>'
+            + '<div>Third box text line</div><div>Fourth panel note now</div></section>'
+            + foot,
+            encoding="utf-8",
+        )
+        r_ml = subprocess.run([sys.executable, str(pf), str(multi_lbl), "--strict"], capture_output=True, text=True)
+        assert r_ml.returncode == 1 and "SLOP_FRAME_WORD_COUNT" in r_ml.stdout, (
+            f"Expected SLOP_FRAME_WORD_COUNT on 4 short labels (16 words):\n{r_ml.stdout}"
+        )
+
         good_recipe = tmp_dir / "good_recipe.html"
         good_recipe.write_text(
             '<!doctype html><html data-styles="39,44,38" data-master="M01" data-motion="MG24" data-light="LT02" data-tex="TX13,TX24" data-palette="P02">'

@@ -486,6 +486,32 @@ def check_html(html_path: Path, require_recipe: bool = False) -> tuple[list[dict
                 "Compress to 0-3 last-resort keywords or a visual metaphor and keep full sentences in subtitles/VO (see references/video_copywriting.md).",
             )
 
+    # Cumulative non-subtitle word count per <section> (catches 4 short labels = 16 words PPT screen)
+    _sub_el_re = re.compile(
+        r"<([a-z0-9]+)\b[^>]*(?:data-subtitle|data-caption|class\s*=\s*[\"'][^\"']*\b(?:subtitle|caption|srt|vtt)\b)[^>]*>.*?</\1>",
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    for sec in re.finditer(r"<section\b([^>]*)>(.*?)</section>", body_no_scripts, flags=re.IGNORECASE | re.DOTALL):
+        s_attrs, s_inner = sec.group(1), sec.group(2)
+        s_line = line_number_at(raw, body_offset + sec.start())
+        if "preflight-allow" in line_text_at(raw_lines, s_line):
+            continue
+        beats_m = re.search(r'\bdata-beats\s*=\s*["\']?(\d+)', s_attrs, flags=re.IGNORECASE)
+        beats = max(1, int(beats_m.group(1))) if beats_m else 1
+        stripped = _sub_el_re.sub(" ", s_inner)
+        stripped = re.sub(r"<[^>]+>", " ", stripped)
+        s_words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'%-]*", stripped)
+        w_count = len(s_words)
+        w_per_beat = w_count / beats
+        if w_count > 10 and (beats <= 2 or w_per_beat > 4.0):
+            snippet = " ".join(s_words[:7]) + "..."
+            add_warn(
+                s_line,
+                "SLOP_FRAME_WORD_COUNT",
+                f"Cumulative `<section>` text has {w_count} non-subtitle words across {beats} beat(s) ({w_per_beat:.1f} words/beat: `{snippet}`)",
+                "Keep <= 10 words total on static/2-beat screens or <= 4 canvas words per beat; move explanations into subtitles/VO (references/video_copywriting.md).",
+            )
+
     # Inline style blurred box-shadow check
     for m in re.finditer(r'style\s*=\s*(["\'])(.*?)\1', clean_html, flags=re.DOTALL | re.IGNORECASE):
         for offset, layer_s, is_glow, blur_tok in find_blurred_box_shadows(m.group(2)):

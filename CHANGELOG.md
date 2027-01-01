@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.31.1] - 2027-01-01
+
+Added cumulative per-`<section>` non-subtitle word-count check **`SLOP_FRAME_WORD_COUNT`** to close the multi-label PPT loophole:
+- **`scripts/preflight_check.py`:** Strips `data-subtitle`/`data-caption`/subtitle-class elements inside each `<section>`, counts remaining words, and warns (fails under `--strict`) if `> 10` words on `1-2` beat sections or `> 4.0` words/beat on multi-beat sections.
+- **`references/video_copywriting.md`:** Documented the cumulative section cap alongside single-tag `SLOP_TEXT_WALL`.
+- **`.github/scripts/verify_repo.py`:** Added unit test confirming 4 short `<div>` labels (`16` words total) trigger `SLOP_FRAME_WORD_COUNT`.
+
 ## [1.31.0] - 2027-01-01
 
 Bundled **`scripts/render.mjs`** directly inside `gemini-web/` to unlock headless Chrome + HTML/SVG/Canvas/Three.js rendering in Gemini Web Task mode:

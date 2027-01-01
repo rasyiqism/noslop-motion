@@ -27,6 +27,7 @@ Every piece of meaning belongs to **exactly one** channel. Never duplicate the s
   - **Canvas Keyword / Stamp:** `0 - 3 words` (or `1` number + unit: `80 ns`, `12 FPS`, `-16 LUFS`).
   - **Structural Label / Axis Tick:** `1 - 2 words` (`L1 CACHE`, `DRAM`, `MYTH`, `REALITY`).
   - **Zero Body Sentences / Zero Sub-Lines:** Never put `8 - 14 word` explanations or bullet lists on the canvas while subtitles are running.
+  - **Cumulative Section Cap (`SLOP_FRAME_WORD_COUNT`):** Keep total visible non-subtitle canvas text at **`<= 10` words** on static/2-beat sections, or **`<= 4` words per `data-beat`** on multi-beat continuous sections (prevents sneaking 4 short 4-word labels = 16 PPT words past single-tag checks).
 - **Silent / No-VO Mode Only (Text-Driven Reels / Bumper):**
   - **Kinetic Beat / Punchline:** `1 - 4 words` max (`STOP MAKING AI SLOP.`).
   - **Editorial Headline (no subtitles present):** `4 - 6 words` max, broken deliberately across 2 lines.
