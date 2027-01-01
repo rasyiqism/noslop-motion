@@ -300,7 +300,114 @@ def check_freeze_check_suite() -> None:
             f"cheat_scene.py (frozen center + blinking corner bar) MUST fail --freeze-check --strict:\n{r_ch.stdout}\n{r_ch.stderr}"
         )
 
-    print("[PASS] Freeze-check (incl. anti-cheat) & adaptive/segmented filmstrip unit suite.")
+        # Runtime --text-audit & --asset-audit regression checks
+        text_wall = tmp_dir / "text_wall_scene.py"
+        text_wall.write_text(
+            "from PIL import Image, ImageDraw\n"
+            "def render_frame(t, duration, width, height, ctx):\n"
+            "    im = Image.new('RGB', (width, height), (24, 24, 28))\n"
+            "    d = ImageDraw.Draw(im)\n"
+            "    f = ctx['fonts'].sans_bold(28)\n"
+            "    quote = 'Pendidikan kita terlalu sibuk melindungi perasaan orang dewasa sambil membiarkan nalar anak mati pelan pelan di ruang kelas nyaman'\n"
+            "    d.text((20, height // 3), quote, font=f, fill=(244, 240, 232))\n"
+            "    return im\n",
+            encoding="utf-8",
+        )
+        r_tw = subprocess.run(
+            [sys.executable, str(rp), "--scene", str(text_wall), "--duration", "4.0", "--width", "640", "--height", "360", "--text-audit", "--strict"],
+            capture_output=True,
+            text=True,
+        )
+        assert r_tw.returncode == 1 and "[TEXTCHECK] WARN" in r_tw.stderr, (
+            f"text_wall_scene.py MUST fail --text-audit --strict:\n{r_tw.stdout}\n{r_tw.stderr}"
+        )
+
+        text_ml = tmp_dir / "text_ml_scene.py"
+        text_ml.write_text(
+            "from PIL import Image, ImageDraw\n"
+            "def render_frame(t, duration, width, height, ctx):\n"
+            "    im = Image.new('RGB', (width, height), (24, 24, 28))\n"
+            "    d = ImageDraw.Draw(im)\n"
+            "    f = ctx['fonts'].sans_bold(24)\n"
+            "    d.multiline_text((20, 60), 'Satu dua tiga empat\\nlima enam tujuh delapan\\nsembilan sepuluh sebelas dua belas', font=f, fill=(244, 240, 232))\n"
+            "    return im\n",
+            encoding="utf-8",
+        )
+        r_ml = subprocess.run(
+            [sys.executable, str(rp), "--scene", str(text_ml), "--duration", "4.0", "--width", "640", "--height", "360", "--text-audit", "--strict"],
+            capture_output=True,
+            text=True,
+        )
+        assert r_ml.returncode == 1 and "[TEXTCHECK] WARN" in r_ml.stderr and "words=13" in r_ml.stderr, (
+            f"text_ml_scene.py MUST count multiline_text once (words=13) and fail:\n{r_ml.stdout}\n{r_ml.stderr}"
+        )
+
+        sub_only = tmp_dir / "subtitle_only_scene.py"
+        sub_only.write_text(
+            "from PIL import Image, ImageDraw\n"
+            "def render_frame(t, duration, width, height, ctx):\n"
+            "    im = Image.new('RGB', (width, height), (24, 24, 28))\n"
+            "    d = ImageDraw.Draw(im)\n"
+            "    f = ctx['fonts'].sans_bold(20)\n"
+            "    d.text((20, int(height * 0.90)), 'Ini kalimat subtitle panjang di bawah layar yang tidak boleh memicu peringatan teks', font=f, fill=(244, 240, 232))\n"
+            "    return im\n",
+            encoding="utf-8",
+        )
+        r_sub = subprocess.run(
+            [sys.executable, str(rp), "--scene", str(sub_only), "--duration", "4.0", "--width", "640", "--height", "360", "--text-audit", "--strict"],
+            capture_output=True,
+            text=True,
+        )
+        assert r_sub.returncode == 0 and "[TEXTCHECK] PASS" in r_sub.stdout, (
+            f"subtitle_only_scene.py (y > 86%) MUST pass --text-audit --strict:\n{r_sub.stdout}\n{r_sub.stderr}"
+        )
+
+        no_assets_long = tmp_dir / "no_assets_long_scene.py"
+        no_assets_long.write_text(
+            "from PIL import Image, ImageDraw\n"
+            "def render_frame(t, duration, width, height, ctx):\n"
+            "    im = Image.new('RGB', (width, height), (24, 24, 28))\n"
+            "    d = ImageDraw.Draw(im)\n"
+            "    d.rectangle((40, 40, width - 40, height - 40), outline=(214, 52, 42), width=3)\n"
+            "    return im\n",
+            encoding="utf-8",
+        )
+        r_na = subprocess.run(
+            [sys.executable, str(rp), "--scene", str(no_assets_long), "--duration", "65.0", "--width", "320", "--height", "180", "--asset-audit", "--strict"],
+            capture_output=True,
+            text=True,
+        )
+        assert r_na.returncode == 1 and "[ASSETCHECK] WARN" in r_na.stderr, (
+            f"no_assets_long_scene.py (65s, 0 raster assets) MUST fail --asset-audit --strict:\n{r_na.stdout}\n{r_na.stderr}"
+        )
+
+        sample_png = tmp_dir / "sample_plate.png"
+        sample_png_code = (
+            "from PIL import Image\n"
+            "Image.new('RGB', (64, 64), (180, 120, 60)).save(" + repr(str(sample_png)) + ")\n"
+        )
+        subprocess.run([sys.executable, "-c", sample_png_code], check=True)
+        with_asset = tmp_dir / "with_asset_long_scene.py"
+        with_asset.write_text(
+            "from PIL import Image\n"
+            "def setup(width, height, duration, fps, ctx):\n"
+            "    ctx['plate'] = Image.open(" + repr(str(sample_png)) + ").convert('RGB')\n"
+            "def render_frame(t, duration, width, height, ctx):\n"
+            "    im = Image.new('RGB', (width, height), (24, 24, 28))\n"
+            "    im.paste(ctx['plate'], (20, 20))\n"
+            "    return im\n",
+            encoding="utf-8",
+        )
+        r_wa = subprocess.run(
+            [sys.executable, str(rp), "--scene", str(with_asset), "--duration", "65.0", "--width", "320", "--height", "180", "--asset-audit", "--strict"],
+            capture_output=True,
+            text=True,
+        )
+        assert r_wa.returncode == 0 and "[ASSETCHECK] PASS: 1 external raster asset" in r_wa.stdout, (
+            f"with_asset_long_scene.py (65s, 1 Image.open asset) MUST pass --asset-audit --strict:\n{r_wa.stdout}\n{r_wa.stderr}"
+        )
+
+    print("[PASS] Freeze-check (incl. anti-cheat), text-audit, asset-audit & adaptive/segmented filmstrip unit suite.")
 
 
 def main() -> int:

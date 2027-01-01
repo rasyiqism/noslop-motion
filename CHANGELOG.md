@@ -2,6 +2,17 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.35.0] - 2027-01-01
+
+Added runtime **`--text-audit`**, **`--asset-audit`**, and mandatory **`Assets:`** declaration gate to block Python PPT text-walls and zero-asset long videos:
+- **`scripts/render_py.py`:**
+  - Added `--text-audit` (`--max-frame-words 10`, `--max-call-words 6`): intercepts `ImageDraw.text` / `multiline_text` per frame with re-entrancy guard (ignores tiny `< 14px` text and bottom subtitle band `y > 86%`), stamps `w=<N>` on every filmstrip tile (amber highlight on violations), and warns (exits `1` under `--strict`) on text-wall frames.
+  - Added `--asset-audit`: tracks unique non-font `Image.open` paths across `setup` and sampled frames; warns (exits `1` under `--strict`) when videos `> 60s` load `0` external raster assets.
+  - Updated filmstrip tile formatting so compact portrait/6-column tiles (`tile_w < 340`) stay readable with `w=<N>` and zero clipping.
+- **`SKILL.md` & `gemini-web/SKILL.md`:** Added mandatory **`Assets:`** line right below `Recipe:` (plus User Preview Gate), wired `--text-audit --asset-audit` into Execution / Mode B, and added compact 8th Hard Ban (*No 100% Rectangle+Text Long Videos (`>60s`)*).
+- **`references/critic_rubric.md`:** Documented `--text-audit`, `--asset-audit`, and the center-crop anti-cheat `--freeze-check` in Section 5.
+- **`.github/scripts/verify_repo.py`:** Added unit tests for `text_wall_scene.py`, `text_ml_scene.py` (multiline double-count guard, `words=12`), `subtitle_only_scene.py` (`y > 86%` pass), `no_assets_long_scene.py` (`65s`, fail), and `with_asset_long_scene.py` (`65s`, pass).
+
 ## [1.34.0] - 2027-01-01
 
 Expanded Camera Staging & Framing diagrams from `24` to **`36` (`L01`-`L36`)** with 12 new cinematography & optical depth compositions (`640x360` JPEG q88, 2x Retina HTML/SVG, zero PPT boxes):

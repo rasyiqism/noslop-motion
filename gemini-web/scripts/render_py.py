@@ -27,6 +27,7 @@ import sys
 sys.dont_write_bytecode = True
 
 import argparse
+import contextlib
 import hashlib
 import importlib.util
 import inspect
@@ -557,6 +558,134 @@ def load_scene_module(scene_path: str) -> Tuple[Optional[Callable], Callable, st
     return setup_fn, mod.render_frame, p.name
 
 
+# ---------------------------------------------------------------------------
+# Runtime Text-Wall & External Raster Asset Auditors
+# ---------------------------------------------------------------------------
+
+_WORD_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9'%-]*")
+_FONT_SUFFIXES = {".ttf", ".otf", ".ttc", ".woff", ".woff2"}
+
+
+class _AssetTracker:
+    """Tracks unique external raster image paths opened via PIL.Image.open."""
+
+    def __init__(self) -> None:
+        self.paths: set[str] = set()
+
+    def record(self, fp: Any) -> None:
+        if not isinstance(fp, (str, os.PathLike)):
+            return
+        try:
+            p = Path(fp).resolve()
+        except OSError:
+            return
+        if p.suffix.lower() in _FONT_SUFFIXES:
+            return
+        parts_lower = [part.lower() for part in p.parts]
+        for i in range(len(parts_lower) - 1):
+            if parts_lower[i] == "assets" and parts_lower[i + 1] == "fonts":
+                return
+        self.paths.add(str(p))
+
+
+class _FrameTextTracker:
+    """Counts non-tiny, non-subtitle words drawn onto a single canvas frame."""
+
+    def __init__(self, height: int) -> None:
+        self.height = height
+        self.canvas_words = 0
+        self.max_call_words = 0
+        self.samples: List[str] = []
+
+    def record(self, xy: Any, text: Any, font: Any = None) -> None:
+        if text is None:
+            return
+        raw = text.decode("utf-8", errors="ignore") if isinstance(text, (bytes, bytearray)) else str(text)
+        if not raw.strip():
+            return
+        font_sz = getattr(font, "size", 16) if font is not None else 16
+        try:
+            if float(font_sz) < 14.0:
+                return
+        except (TypeError, ValueError):
+            pass
+        try:
+            if float(xy[1]) > self.height * 0.86:
+                return
+        except (TypeError, ValueError, IndexError):
+            pass
+        words = _WORD_RE.findall(raw)
+        n = len(words)
+        if n <= 0:
+            return
+        self.canvas_words += n
+        if n > self.max_call_words:
+            self.max_call_words = n
+        if len(self.samples) < 3:
+            compact = " ".join(raw.split())
+            self.samples.append(compact[:48])
+
+
+@contextlib.contextmanager
+def _capture_assets(tracker: Optional[_AssetTracker]):
+    if tracker is None:
+        yield
+        return
+    orig_open = Image.open
+
+    def wrapped_open(fp: Any, *args: Any, **kwargs: Any):
+        tracker.record(fp)
+        return orig_open(fp, *args, **kwargs)
+
+    Image.open = wrapped_open  # type: ignore[assignment]
+    try:
+        yield
+    finally:
+        Image.open = orig_open  # type: ignore[assignment]
+
+
+@contextlib.contextmanager
+def _capture_frame_text(height: int):
+    tracker = _FrameTextTracker(height)
+    orig_text = ImageDraw.ImageDraw.text
+    orig_mtext = ImageDraw.ImageDraw.multiline_text
+    depth = 0
+
+    def wrapped_text(self: Any, xy: Any, text: Any, *args: Any, **kwargs: Any):
+        nonlocal depth
+        if depth == 0:
+            font = kwargs.get("font")
+            if font is None and len(args) >= 2:
+                font = args[1]
+            tracker.record(xy, text, font=font)
+        depth += 1
+        try:
+            return orig_text(self, xy, text, *args, **kwargs)
+        finally:
+            depth -= 1
+
+    def wrapped_mtext(self: Any, xy: Any, text: Any, *args: Any, **kwargs: Any):
+        nonlocal depth
+        if depth == 0:
+            font = kwargs.get("font")
+            if font is None and len(args) >= 2:
+                font = args[1]
+            tracker.record(xy, text, font=font)
+        depth += 1
+        try:
+            return orig_mtext(self, xy, text, *args, **kwargs)
+        finally:
+            depth -= 1
+
+    ImageDraw.ImageDraw.text = wrapped_text  # type: ignore[assignment]
+    ImageDraw.ImageDraw.multiline_text = wrapped_mtext  # type: ignore[assignment]
+    try:
+        yield tracker
+    finally:
+        ImageDraw.ImageDraw.text = orig_text  # type: ignore[assignment]
+        ImageDraw.ImageDraw.multiline_text = orig_mtext  # type: ignore[assignment]
+
+
 def invoke_render_frame(
     render_fn: Callable,
     t: float,
@@ -683,7 +812,10 @@ def render_contact_sheet(
     t_start: float = 0.0,
     t_end: Optional[float] = None,
     sheet_tag: str = "",
-) -> Tuple[float, int, int, int, int]:
+    asset_tracker: Optional[_AssetTracker] = None,
+    max_frame_words: int = 10,
+    max_call_words: int = 6,
+) -> Tuple[float, int, int, int, int, int]:
     t0 = time.perf_counter()
     seg_end = duration if t_end is None else min(duration, t_end)
     seg_start = max(0.0, min(seg_end, t_start))
@@ -730,16 +862,21 @@ def render_contact_sheet(
     draw.text((gap, 14), header_txt, font=f_hdr, fill=(238, 235, 228))
 
     hold_count = 0
+    text_warn_count = 0
     dt = min(0.5, max(0.1, duration * 0.2)) if duration > 0 else 0.0
     for i, f_idx in enumerate(indices):
         t = f_idx / float(fps)
-        frame = invoke_render_frame(render_fn, t, duration, width, height, ctx)
+        with _capture_assets(asset_tracker), _capture_frame_text(height) as txt_stat:
+            frame = invoke_render_frame(render_fn, t, duration, width, height, ctx)
         t_probe = min(duration, t + dt) if (t + dt <= duration + 1e-6) else max(0.0, t - dt)
         probe_frame = invoke_render_frame(render_fn, t_probe, duration, width, height, ctx)
         mean_diff, changed_pct = _content_motion_metrics(frame, probe_frame) if abs(t_probe - t) > 1e-4 else (0.0, 0.0)
         is_hold = (changed_pct < 2.0) or (mean_diff < 1.2)
+        is_text_warn = (txt_stat.canvas_words > max_frame_words) or (txt_stat.max_call_words > max_call_words)
         if is_hold:
             hold_count += 1
+        if is_text_warn:
+            text_warn_count += 1
 
         thumb = frame.resize((tile_w, tile_h), Image.Resampling.BILINEAR)
         r, c = divmod(i, cols)
@@ -747,18 +884,28 @@ def render_contact_sheet(
         y = header_h + gap + r * (tile_h + label_h + gap)
         sheet.paste(thumb, (x, y))
 
-        # Tile label strip with live/hold motion indicator
-        strip_bg = (68, 32, 24) if is_hold else (28, 32, 30)
-        txt_fg = (255, 198, 128) if is_hold else (206, 224, 206)
+        # Tile label strip with live/hold motion indicator + canvas word count
+        if is_hold:
+            strip_bg = (68, 32, 24)
+            txt_fg = (255, 198, 128)
+        elif is_text_warn:
+            strip_bg = (62, 42, 18)
+            txt_fg = (255, 206, 118)
+        else:
+            strip_bg = (28, 32, 30)
+            txt_fg = (206, 224, 206)
         state = "HOLD" if is_hold else "LIVE"
         draw.rectangle([x, y + tile_h, x + tile_w, y + tile_h + label_h], fill=strip_bg)
-        lbl = f"#{i + 1:02d} t={t:05.2f}s d={changed_pct:4.1f}% {state}"
+        if tile_w >= 340:
+            lbl = f"#{i + 1:02d} t={t:05.2f}s d={changed_pct:4.1f}% {state} w={txt_stat.canvas_words}"
+        else:
+            lbl = f"#{i + 1:02d} {t:04.1f}s {changed_pct:3.0f}% {state} w={txt_stat.canvas_words}"
         draw.text((x + 6, y + tile_h + 7), lbl, font=f_lbl, fill=txt_fg)
 
     out_p = Path(out_path)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(str(out_p), format="JPEG", quality=92, optimize=True)
-    return time.perf_counter() - t0, n_tiles, cols, rows, hold_count
+    return time.perf_counter() - t0, n_tiles, cols, rows, hold_count, text_warn_count
 
 
 # ---------------------------------------------------------------------------
@@ -951,6 +1098,75 @@ def run_freeze_check(
     return streaks
 
 
+def run_text_audit(
+    render_fn: Callable,
+    duration: float,
+    width: int,
+    height: int,
+    ctx: Dict[str, Any],
+    max_frame_words: int = 10,
+    max_call_words: int = 6,
+    asset_tracker: Optional[_AssetTracker] = None,
+) -> List[Tuple[float, int, int, str]]:
+    """Sample timeline frames and flag PPT text walls (>max_call_words in 1 draw call or >max_frame_words/frame)."""
+    if duration <= 0:
+        sample_times = [0.0]
+    else:
+        step = max(0.5, duration / 24.0)
+        sample_times = []
+        t = 0.0
+        while t < duration - 1e-6:
+            sample_times.append(round(t, 4))
+            t += step
+        if not sample_times or sample_times[-1] < duration - 0.05:
+            sample_times.append(round(duration, 4))
+
+    violations: List[Tuple[float, int, int, str]] = []
+    peak_frame_w = 0
+    peak_call_w = 0
+    for st in sample_times:
+        with _capture_assets(asset_tracker), _capture_frame_text(height) as stat:
+            invoke_render_frame(render_fn, st, duration, width, height, ctx)
+        peak_frame_w = max(peak_frame_w, stat.canvas_words)
+        peak_call_w = max(peak_call_w, stat.max_call_words)
+        if stat.canvas_words > max_frame_words or stat.max_call_words > max_call_words:
+            snippet = " | ".join(stat.samples) if stat.samples else ""
+            violations.append((st, stat.canvas_words, stat.max_call_words, snippet))
+
+    if not violations:
+        print(
+            f"[TEXTCHECK] PASS: 0 text-wall frames across {len(sample_times)} samples "
+            f"(peak={peak_frame_w}w/frame, max_call={peak_call_w}w; limits {max_frame_words}/{max_call_words})"
+        )
+    else:
+        print(
+            f"[TEXTCHECK] WARN: {len(violations)}/{len(sample_times)} sampled frame(s) exceed text limits "
+            f"(>{max_frame_words}w/frame or >{max_call_words}w/call; peak={peak_frame_w}w, max_call={peak_call_w}w):",
+            file=sys.stderr,
+        )
+        for st, cw, mcw, snip in violations[:8]:
+            print(f"  - t={st:.2f}s words={cw} max_call={mcw} :: {snip}", file=sys.stderr)
+    return violations
+
+
+def run_asset_audit(
+    duration: float,
+    asset_tracker: _AssetTracker,
+    min_duration: float = 60.0,
+) -> bool:
+    """Flag long videos (>60s) that load 0 external raster images via Image.open."""
+    count = len(asset_tracker.paths)
+    if duration > min_duration and count == 0:
+        print(
+            f"[ASSETCHECK] WARN: duration={duration:.1f}s > {min_duration:.0f}s loaded 0 external raster assets "
+            f"(risk of 100% rectangle+text PPT video; source screenshots/photos/plates or justify in Assets:).",
+            file=sys.stderr,
+        )
+        return True
+    print(f"[ASSETCHECK] PASS: {count} external raster asset(s) loaded (duration={duration:.1f}s, threshold>{min_duration:.0f}s)")
+    return False
+
+
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Pure-Python Pillow + FFmpeg renderer for noslop-motion (Chrome-less fallback)."
@@ -972,7 +1188,11 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument("--allow-black", action="store_true", help="Suppress post-render blackdetect warning for intentional black segments")
     parser.add_argument("--freeze-check", action="store_true", help="Sample timeline and warn on dead static streaks (Entrance-Then-Freeze)")
     parser.add_argument("--max-freeze", type=float, default=2.0, help="Dead freeze threshold in seconds for --freeze-check (default: 2.0)")
-    parser.add_argument("--strict", action="store_true", help="Exit 1 when --freeze-check detects dead freezes")
+    parser.add_argument("--text-audit", action="store_true", help="Audit drawn canvas word counts (ignores <14px labels and y>86% subtitle band)")
+    parser.add_argument("--max-frame-words", type=int, default=10, help="Max non-subtitle words per frame for --text-audit (default: 10)")
+    parser.add_argument("--max-call-words", type=int, default=6, help="Max words in a single draw.text call for --text-audit (default: 6)")
+    parser.add_argument("--asset-audit", action="store_true", help="Warn when videos >60s load 0 external raster assets via Image.open")
+    parser.add_argument("--strict", action="store_true", help="Exit 1 when enabled checks (--freeze-check, --text-audit, --asset-audit) fail")
     return parser.parse_args(argv)
 
 
@@ -982,11 +1202,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not args.demo and not args.scene:
         print("Error: specify either --scene <scene.py> or --demo", file=sys.stderr)
         return 2
-    if not args.out and not args.contact_sheet and not args.freeze_check:
-        print("Error: specify at least one of --out <out.mp4>, --contact-sheet <sheet.jpg>, or --freeze-check", file=sys.stderr)
+    if not args.out and not args.contact_sheet and not args.freeze_check and not args.text_audit and not args.asset_audit:
+        print("Error: specify at least one of --out, --contact-sheet, --freeze-check, --text-audit, or --asset-audit", file=sys.stderr)
         return 2
     if not math.isfinite(args.max_freeze) or args.max_freeze <= 0:
         print(f"Error: --max-freeze must be > 0 (got {args.max_freeze})", file=sys.stderr)
+        return 2
+    if args.max_frame_words < 1 or args.max_call_words < 1:
+        print("Error: --max-frame-words and --max-call-words must be >= 1", file=sys.stderr)
         return 2
     if not math.isfinite(args.post_grain) or args.post_grain < 0 or args.post_grain > 25:
         print(f"Error: --post-grain must be in 0..25 (got {args.post_grain})", file=sys.stderr)
@@ -1017,15 +1240,32 @@ def main(argv: Optional[List[str]] = None) -> int:
     else:
         setup_fn, render_fn, scene_label = load_scene_module(args.scene)
 
+    asset_tracker = _AssetTracker()
     if setup_fn is not None:
-        setup_fn(width, height, args.duration, args.fps, ctx)
+        with _capture_assets(asset_tracker):
+            setup_fn(width, height, args.duration, args.fps, ctx)
 
     freeze_streaks: List[Tuple[float, float, float]] = []
     if args.freeze_check:
-        freeze_streaks = run_freeze_check(
-            render_fn, args.duration, width, height, ctx, max_freeze=args.max_freeze
+        with _capture_assets(asset_tracker):
+            freeze_streaks = run_freeze_check(
+                render_fn, args.duration, width, height, ctx, max_freeze=args.max_freeze
+            )
+
+    text_violations: List[Tuple[float, int, int, str]] = []
+    if args.text_audit:
+        text_violations = run_text_audit(
+            render_fn,
+            args.duration,
+            width,
+            height,
+            ctx,
+            max_frame_words=args.max_frame_words,
+            max_call_words=args.max_call_words,
+            asset_tracker=asset_tracker,
         )
 
+    sheet_text_warns = 0
     if args.contact_sheet:
         try:
             segs = resolve_segments(args.duration, args.segment_sec)
@@ -1034,18 +1274,48 @@ def main(argv: Optional[List[str]] = None) -> int:
                 frame_count = resolve_frame_count(args.frames, seg_dur)
                 part_path = sheet_path_for_part(args.contact_sheet, s_idx, len(segs))
                 sheet_tag = f"PART {s_idx + 1}/{len(segs)}" if len(segs) > 1 else ""
-                elapsed, n_tiles, cols, rows, hold_count = render_contact_sheet(
+                elapsed, n_tiles, cols, rows, hold_count, tw = render_contact_sheet(
                     render_fn, part_path, args.duration, args.fps, width, height, ctx, scene_label,
                     frame_count=frame_count, t_start=t0_s, t_end=t1_s, sheet_tag=sheet_tag,
+                    asset_tracker=asset_tracker,
+                    max_frame_words=args.max_frame_words,
+                    max_call_words=args.max_call_words,
                 )
-                print(f"[contact-sheet] {part_path} ({n_tiles} frames, {cols}x{rows}, {t0_s:.1f}-{t1_s:.1f}s, hold={hold_count}) in {elapsed:.2f}s")
+                sheet_text_warns += tw
+                print(
+                    f"[contact-sheet] {part_path} ({n_tiles} frames, {cols}x{rows}, "
+                    f"{t0_s:.1f}-{t1_s:.1f}s, hold={hold_count}, text_warn={tw}) in {elapsed:.2f}s"
+                )
             if len(segs) > 1:
                 print(f"[contact-sheet] Generated {len(segs)} sheets covering 0.0-{args.duration:.1f}s.")
         except ValueError as exc:
             print(f"Error: {exc}", file=sys.stderr)
             return 2
 
-    if args.strict and freeze_streaks:
+    if args.asset_audit and not (args.freeze_check or args.text_audit or args.contact_sheet):
+        probe_times = [0.0] if args.duration <= 0 else [args.duration * f for f in (0.0, 0.25, 0.5, 0.75)]
+        with _capture_assets(asset_tracker):
+            for pt in probe_times:
+                invoke_render_frame(render_fn, pt, args.duration, width, height, ctx)
+
+    asset_failed = False
+    if args.asset_audit:
+        asset_failed = run_asset_audit(args.duration, asset_tracker)
+    elif args.contact_sheet and args.duration > 60.0 and len(asset_tracker.paths) == 0:
+        print(
+            f"[ASSETCHECK] NOTE: duration={args.duration:.1f}s > 60s loaded 0 external raster assets "
+            f"(pass --asset-audit to enforce).",
+            file=sys.stderr,
+        )
+
+    if args.contact_sheet and not args.text_audit and sheet_text_warns > 0:
+        print(
+            f"[TEXTCHECK] NOTE: {sheet_text_warns} filmstrip tile(s) exceeded text limits "
+            f"(>{args.max_frame_words}w/frame or >{args.max_call_words}w/call; pass --text-audit to enforce).",
+            file=sys.stderr,
+        )
+
+    if args.strict and (freeze_streaks or (args.text_audit and text_violations) or (args.asset_audit and asset_failed)):
         return 1
 
     if args.out:
