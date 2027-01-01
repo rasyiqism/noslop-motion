@@ -139,7 +139,7 @@ def check_preflight_suite() -> None:
         good_recipe.write_text(
             '<!doctype html><html data-styles="39,44,38" data-master="M01" data-motion="MG24" data-light="LT02" data-tex="TX13,TX24" data-palette="P02">'
             '<head><style>@font-face{font-family:X;src:local(Arial);}body{background:#f4f0e8;color:#141416;}</style></head>'
-            '<body><div id="stage"><section data-layout="L24" data-duration="3.0" data-transition="T16" data-beats="2">A</section></div>'
+            '<body><div id="stage"><section data-staging="L36" data-duration="3.0" data-transition="T16" data-beats="2">A</section></div>'
             '<script>window.renderAt=function(t){return t;};</script></body></html>',
             encoding="utf-8",
         )

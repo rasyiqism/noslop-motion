@@ -44,7 +44,7 @@ AI slop is **not** just neon dark-glow; **PPT-as-Video, bare wireframes, cliché
 
 ### B. PPT-as-Video Slop
 - **Slide-Deck Syndrome:** 2+ consecutive panels sharing identical centered card grids, identical background values, or uniform reset cadence with zero visual anchor continuity.
-- **PPT Appear-Stack / Zero-Reaction Beat:** Treating `L01 - L24` as empty parking lots filled one-by-one (*appear -> pause -> appear -> wipe*) with zero *Kick, Swap, Morph, Split, Absorb, Dive,* or *Strike/Peel* reactions.
+- **PPT Appear-Stack / Zero-Reaction Beat:** Treating `L01 - L36` as empty parking lots filled one-by-one (*appear -> pause -> appear -> wipe*) with zero *Kick, Swap, Morph, Split, Absorb, Dive,* or *Strike/Peel* reactions.
 - **Entrance-Then-Freeze / Missing Secondary Action:** Elements animate only during the first `< 1.0s`, then freeze dead `>= 2.0s` (`[FREEZECHECK]` WARN/FAIL) with zero secondary action (sway, drift, boil, parallax, camera push-in).
 - **Static Paragraph / Wobble-Only Hold:** A long narration segment sitting on 1 visual state with only subtle floating/wobble instead of keyword-triggered `B01 - B12` beats.
 - **Sticker-Box / PPT Shape Layout:** Repeating floating rectangular image/illustration/screenshot boxes centered inside solid color backgrounds instead of *Full-Bleed Worlds*, *Cutout Silhouettes*, *2.5D Text-Subject Overlap*, or *Irregular/Torn/Iris Masks*.

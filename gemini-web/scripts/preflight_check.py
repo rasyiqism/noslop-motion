@@ -616,8 +616,8 @@ def check_html(html_path: Path, require_recipe: bool = False) -> tuple[list[dict
     single_code_specs = [
         ("data-master", r"M(0[1-9]|[1-4]\d|50)", "M01-M50", "references/50_master_artists.md"),
         ("data-motion", r"MG(0[1-9]|1\d|2[0-4])", "MG01-MG24", "references/motion_and_transitions.md"),
-        ("data-layout", r"L(0[1-9]|1\d|2[0-4])", "L01-L24", "references/framing_and_formats.md"),
-        ("data-staging", r"L(0[1-9]|1\d|2[0-4])", "L01-L24", "references/framing_and_formats.md"),
+        ("data-layout", r"L(0[1-9]|[12]\d|3[0-6])", "L01-L36", "references/framing_and_formats.md"),
+        ("data-staging", r"L(0[1-9]|[12]\d|3[0-6])", "L01-L36", "references/framing_and_formats.md"),
         ("data-transition", r"T(0[1-9]|1[0-6])", "T01-T16", "references/motion_and_transitions.md"),
         ("data-light", r"LT(0[1-9]|1[0-2])", "LT01-LT12", "references/lighting_and_atmosphere.md"),
     ]

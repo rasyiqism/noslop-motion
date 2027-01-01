@@ -125,7 +125,7 @@ The following 12 3-beat motion choreography storyboard references (`640x260`, JP
 
 ## Camera Staging & Framing Diagrams (`assets/staging/`)
 
-All 24 neutral monochrome kinetic flow diagrams (`L01`-`L24`, `640x360`, JPEG q88, v1.26.0 - v1.27.0) were authored and rendered locally at 2x Retina via HTML/SVG + headless Chrome using neutral graphite/slate planes + single cobalt `t0 -> t1` motion arrows under CC0 (zero cream/red palette, zero paragraph bars, zero `[X]` boxes):
+All 36 neutral monochrome camera staging & framing diagrams (`L01`-`L36`, `640x360`, JPEG q88, v1.26.0 - v1.34.0) were authored and rendered locally at 2x Retina via HTML/SVG + headless Chrome using neutral graphite/slate planes + single cobalt `t0 -> t1` motion arrows under CC0 (zero cream/red palette, zero paragraph bars, zero `[X]` boxes):
 
 | Local Asset | Description | License | Source |
 |---|---|---|---|
@@ -153,6 +153,18 @@ All 24 neutral monochrome kinetic flow diagrams (`L01`-`L24`, `640x360`, JPEG q8
 | `assets/staging/l22_horizon_world.jpg` | L22 Horizon World Split kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 | `assets/staging/l23_exploded_iso.jpg` | L23 Exploded Isometric kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 | `assets/staging/l24_golden_spiral.jpg` | L24 Golden Spiral Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/staging/l25_over_shoulder.jpg` | L25 Over-the-Shoulder (OTS) Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/staging/l26_dutch_angle.jpg` | L26 Dutch Angle Tilt Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/staging/l27_worms_eye.jpg` | L27 Worm's-Eye Monumental Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/staging/l28_overhead_flatlay.jpg` | L28 Top-Down Flatlay Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/staging/l29_rack_focus.jpg` | L29 Rack-Focus DOF Pull Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/staging/l30_shadow_play.jpg` | L30 Cast-Shadow Hero Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/staging/l31_leading_lines.jpg` | L31 Leading-Line Convergence Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/staging/l32_edge_peep.jpg` | L32 Frame-Edge Peep Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/staging/l33_mirror_reflection.jpg` | L33 Mirror Reflection Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/staging/l34_z_whip_rack.jpg` | L34 Z-Whip Depth Flip Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/staging/l35_kinetic_cluster.jpg` | L35 Kinetic Cluster Swarm Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/staging/l36_pullback_reveal.jpg` | L36 Pull-Back Reveal Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 
 ## Bundled Offline Fonts (`assets/fonts/`)
 

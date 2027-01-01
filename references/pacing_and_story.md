@@ -100,7 +100,7 @@ The first narrative structure an LLM proposes is almost always a cliche explaine
 
 1. **Draft 3 Candidate Story Structures (2 lines each), Then Pick 1:**
    - Sketch three distinct narrative spines, such as *Single Journey* (follow one packet, coin, or document from origin to consequence), *Counter-Intuitive Reversal* (state the common belief, break it with hard proof at 35%, rebuild the real mechanism), *Forensic Timeline* (reconstruct an event beat-by-beat from exact timestamps), or *Scale Zoom* (open at `ECU` micro detail and pull back to system-wide scale).
-   - Reject the two weaker candidates and commit to the sharpest structure before assigning `L01 - L24` kinetic flows.
+   - Reject the two weaker candidates and commit to the sharpest structure before assigning `L01 - L36` staging flows.
 2. **Pick 1 Benchmark Work (Grammar to Learn vs What NOT to Copy):**
    - Name one concrete film title sequence, documentary segment, or studio motion piece: write `1 line` on *what grammar to learn* (cut cadence, camera restraint, value contrast) and `1 line` on *what NOT to copy* (logos, copyrighted characters, literal text, or proprietary UI chrome).
 3. **Plan 1 Medium-Native Peak Move at the Emotional Climax:**

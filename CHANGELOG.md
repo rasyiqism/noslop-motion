@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.34.0] - 2027-01-01
+
+Expanded Camera Staging & Framing diagrams from `24` to **`36` (`L01`-`L36`)** with 12 new cinematography & optical depth compositions (`640x360` JPEG q88, 2x Retina HTML/SVG, zero PPT boxes):
+- Added `L25 Over-the-Shoulder (OTS)`, `L26 Dutch Angle Tilt`, `L27 Worm's-Eye Monumental`, `L28 Top-Down Flatlay`, `L29 Rack-Focus DOF Pull`, `L30 Cast-Shadow Hero`, `L31 Leading-Line Convergence`, `L32 Frame-Edge Peep`, `L33 Mirror Reflection`, `L34 Z-Whip Depth Flip`, `L35 Kinetic Cluster Swarm`, `L36 Pull-Back Reveal`.
+- Updated `scripts/preflight_check.py` regex (`L01-L36` on both `data-layout` and `data-staging`), `.github/scripts/verify_repo.py` (`data-staging="L36"` test), `SKILL.md`, `README.md`, `references/framing_and_formats.md`, `references/critic_rubric.md`, `references/pacing_and_story.md`, `references/motion_bible.md`, `references/asset_sourcing.md`, and `assets/ATTRIBUTION.md`.
+- Split Gemini Web staging references into 2 crisp `6x3` boards (`staging_l01_l18.jpg` + `staging_l19_l36.jpg`; `323` visual plates across `37` boards, `76` files `< 100`).
+
 ## [1.33.0] - 2027-01-01
 
 Shifted terminology from page-centric `"layouts"` to camera-centric **`staging`** and hardened **`render_py.py` anti-cheat freeze detection**:

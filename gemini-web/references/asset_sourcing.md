@@ -59,5 +59,5 @@ For any video longer than **`90 seconds`**:
   - Studies, quotes, news claims -> crop real **primary-source screenshots** (`Channel 4`) with `B02` highlighter sweep + `#camera` push-in.
   - Abstract concepts without archival photography -> generate **consistent editorial spot illustrations** (`Channel 2`) or bold multi-plane 2.5D layered compositions (`references/depth_and_25d.md`).
 - **Ban Flowchart Boxes & Bare 1px Wireframes:** Replace `[Word A] <-> [Word B]` box diagrams and stick-thin scales with **solid geometric mass, expressive scale contrast, real data curves/axes, and kinetic type acting out meaning (`MG02`, `MG05`)**.
-- **Break Identical Chrome Across Acts:** Do not stamp the exact same tiny header bar + outlined center box + dark subtitle strip across every chapter for 6 minutes. Vary framing (`L01 - L24`), visual density, and outro punch.
+- **Break Identical Chrome Across Acts:** Do not stamp the exact same tiny header bar + outlined center box + dark subtitle strip across every chapter for 6 minutes. Vary staging (`L01 - L36`), visual density, and outro punch.
 - **No Anti-Climactic Empty Outro:** Never end a multi-minute video with a tiny icon and URL floating in a `90%` blank void. Land on a bold graphic lockup or callback visual anchor.

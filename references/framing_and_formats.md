@@ -4,11 +4,11 @@ Break the **Centered-Text Syndrome** (putting every headline dead-center inside 
 
 ---
 
-## 1. 24 Camera Staging & Framing Flows (`L01 - L24`, Not Page Layouts)
+## 1. 36 Camera Staging & Framing Flows (`L01 - L36`, Not Page Layouts)
 
 Inspect only the chosen neutral monochrome kinetic flow diagrams in `assets/staging/` (`640x360`, neutral graphite + cobalt `t0 -> t1` motion vectors: zero cream/red palette to copy, zero paragraph bars). Alternate blueprints across beats so no two cuts share the same structural silhouette.
 
-> **Choreographed Space Rule (NOT Random, NOT Page Templates):** Each `L01 - L24` diagram encodes **how mass moves and evolves (`t0 -> t1`)**, NOT a PowerPoint template of empty boxes to fill one-by-one (*appear -> pause -> appear -> pause -> wipe*). Inside a scene, recycle slots (`Swap`), push old elements out (`Kick`), divide one hero block into two (`Split`), morph geometry (`Morph`), or fly the camera through (`Dive`). See the **8 Beat-to-Beat Kinetic Verbs** in `references/motion_and_transitions.md`.
+> **Choreographed Space Rule (NOT Random, NOT Page Templates):** Each `L01 - L36` diagram encodes **how mass moves and evolves (`t0 -> t1`)**, NOT a PowerPoint template of empty boxes to fill one-by-one (*appear -> pause -> appear -> pause -> wipe*). Inside a scene, recycle slots (`Swap`), push old elements out (`Kick`), divide one hero block into two (`Split`), morph geometry (`Morph`), or fly the camera through (`Dive`). See the **8 Beat-to-Beat Kinetic Verbs** in `references/motion_and_transitions.md`.
 
 | Code | Kinetic Blueprint | Structure & Flow Motion (`t0 -> t1`) | 9:16 Vertical Adaptation | Asset |
 |---|---|---|---|---|
@@ -36,6 +36,18 @@ Inspect only the chosen neutral monochrome kinetic flow diagrams in `assets/stag
 | `L22` | **Horizon World Split** | Grounded cinematic horizon line (`1/3` or `2/3`) giving real gravity, cast shadow, and towering scale (NOT graphic `L02`/`L03` split) | Low horizon (`y: 62% - 68%`) with sky negative space above and grounded perspective floor clearing bottom `360px` | `assets/staging/l22_horizon_world.jpg` |
 | `L23` | **Exploded Isometric** | Three `30deg` stacked layers separating vertically along Z-axis to expose internal mechanics (`2.5D` tech/product cutaway) | Vertical exploded axis centered at `x: 45%` (`y: 300px - 1380px`, right `150px` clear for thin leader ticks) | `assets/staging/l23_exploded_iso.jpg` |
 | `L24` | **Golden Spiral Sweep** | Logarithmic curve guiding wide outer energy tightly into 1 micro climax focal anchor (match-cut zooms, reveal hits) | Tall vertical spiral pulling eye from top wide sweep (`y: 260px`) down to locked focal eye (`y: 1080px - 1280px`) | `assets/staging/l24_golden_spiral.jpg` |
+| `L25` | **Over-the-Shoulder (OTS)** | Giant blurred foreground shoulder/prop framing one edge while camera locks cleanly onto the midground hero | Foreground silhouette anchored lower-left/right clearing center view to sharp hero (`y: 380px - 880px`) | `assets/staging/l25_over_shoulder.jpg` |
+| `L26` | **Dutch Angle Tilt** | Entire world horizon canted `12deg - 22deg` diagonally for tension, crisis, conflict, or velocity | Steep diagonal tilt (`15deg - 22deg`) pushing opposing elements between top-left and lower-right safe zones | `assets/staging/l26_dutch_angle.jpg` |
+| `L27` | **Worm's-Eye Monumental** | Extreme low-angle bottom-up perspective exaggerating towering power, scale, or authority | Sky-heavy vertical frame (`y: 220px - 1100px`) with towering silhouettes rising from bottom safe edge | `assets/staging/l27_worms_eye.jpg` |
+| `L28` | **Top-Down Flatlay** | `90deg` overhead orthographic tabletop view with crisp slanted cast shadows and sweeping arm/tool motion | Overhead vertical canvas arranging `2-3` grounded props with parallel angled shadows | `assets/staging/l28_overhead_flatlay.jpg` |
+| `L29` | **Rack-Focus DOF Pull** | Shifts plane sharpness dynamically from foreground sharp/bg blurred -> foreground blurred/bg sharp | Vertical near/far shift moving focus ring between lower hero (`y: 1050px`) and upper world (`y: 460px`) | `assets/staging/l29_rack_focus.jpg` |
+| `L30` | **Cast-Shadow Hero** | Off-screen subject tells the story via a giant elongated shadow sweeping across open textured wall/floor | Long diagonal shadow entering from top-left edge across uncluttered vertical ground | `assets/staging/l30_shadow_play.jpg` |
+| `L31` | **Leading-Line Convergence** | Asymmetric rails, roads, or light beams converging off-center onto 1 magnetic focal anchor | Sweeping upward perspective lines converging near upper third (`y: 480px - 640px`, right `150px` clear) | `assets/staging/l31_leading_lines.jpg` |
+| `L32` | **Frame-Edge Peep** | Subject peeks `25% - 30%` from the viewport edge, pulling curiosity inward before emerging | Cropped silhouette peeking from left/top border above bottom `360px` dead zone | `assets/staging/l32_edge_peep.jpg` |
+| `L33` | **Mirror Reflection** | Crisp horizontal water/glass/floor axis reflecting real world above vs inverted echo/truth below | Mid-height mirror seam (`y: 50%`) flipping bright subject above vs rippled echo below | `assets/staging/l33_mirror_reflection.jpg` |
+| `L34` | **Z-Whip Depth Flip** | Sudden match-cut exchange swapping macro foreground object with distant background anchor | Vertical exchange arc flipping lower foreground anchor with upper far focal silhouette | `assets/staging/l34_z_whip_rack.jpg` |
+| `L35` | **Kinetic Cluster Swarm** | Organic asymmetric constellation of varied-scale elements coalescing tightly around 1 magnet point (no grid) | Vertical cluster gathering around center-upper core (`y: 640px - 900px`) clearing right `150px` | `assets/staging/l35_kinetic_cluster.jpg` |
+| `L36` | **Pull-Back Reveal** | Opens claustrophobic tight on 1 cryptic detail, then pulls smoothly back exposing the massive real world | Tight center detail expanding outward into tall full-bleed vertical horizon | `assets/staging/l36_pullback_reveal.jpg` |
 
 ---
 

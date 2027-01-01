@@ -125,34 +125,46 @@ The following 12 3-beat motion choreography storyboard references (`640x260`, JP
 
 ## Camera Staging & Framing Diagrams (`assets/boards/`)
 
-All 24 neutral monochrome kinetic flow diagrams (`L01`-`L24`, `640x360`, JPEG q88, v1.26.0 - v1.27.0) were authored and rendered locally at 2x Retina via HTML/SVG + headless Chrome using neutral graphite/slate planes + single cobalt `t0 -> t1` motion arrows under CC0 (zero cream/red palette, zero paragraph bars, zero `[X]` boxes):
+All 36 neutral monochrome camera staging & framing diagrams (`L01`-`L36`, `640x360`, JPEG q88, v1.26.0 - v1.34.0) were authored and rendered locally at 2x Retina via HTML/SVG + headless Chrome using neutral graphite/slate planes + single cobalt `t0 -> t1` motion arrows under CC0 (zero cream/red palette, zero paragraph bars, zero `[X]` boxes):
 
 | Local Asset | Description | License | Source |
 |---|---|---|---|
-| `assets/boards/staging_l01_l24.jpg` | L01 Foreground Occluder Pass Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L02 Depth Scale Clash Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L03 Off-Axis Parallax World Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L04 Extreme Scale Zoom kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L05 Negative Space Ma Drift kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L06 Diagonal Slice Whip kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L07 Camera Dive Portal kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L08 Edge-Bleed Rush kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L09 Continuous Path Morph kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L10 Counter-Scroll Bands kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L11 Living Axis Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L12 Depth-Plane Stack 2.5D kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L13 Text-Behind-Cutout 2.5D Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L14 Diagonal Sliver Cuts Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L15 Thirds-Grid Orbit kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L16 Corner Counter-Weight kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L17 Radial / Orbital Hub kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L18 Type-as-Portal Mask kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L19 Perspective Tunnel kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L20 Circular Iris Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L21 Kinetic Marquee Ribbon kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L22 Horizon World Split kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L23 Exploded Isometric kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
-| `assets/boards/staging_l01_l24.jpg` | L24 Golden Spiral Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L01 Foreground Occluder Pass Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L02 Depth Scale Clash Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L03 Off-Axis Parallax World Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L04 Extreme Scale Zoom kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L05 Negative Space Ma Drift kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L06 Diagonal Slice Whip kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L07 Camera Dive Portal kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L08 Edge-Bleed Rush kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L09 Continuous Path Morph kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L10 Counter-Scroll Bands kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L11 Living Axis Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L12 Depth-Plane Stack 2.5D kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L13 Text-Behind-Cutout 2.5D Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L14 Diagonal Sliver Cuts Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L15 Thirds-Grid Orbit kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L16 Corner Counter-Weight kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L17 Radial / Orbital Hub kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l01_l18.jpg` | L18 Type-as-Portal Mask kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L19 Perspective Tunnel kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L20 Circular Iris Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L21 Kinetic Marquee Ribbon kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L22 Horizon World Split kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L23 Exploded Isometric kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L24 Golden Spiral Sweep kinetic diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L25 Over-the-Shoulder (OTS) Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L26 Dutch Angle Tilt Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L27 Worm's-Eye Monumental Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L28 Top-Down Flatlay Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L29 Rack-Focus DOF Pull Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L30 Cast-Shadow Hero Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L31 Leading-Line Convergence Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L32 Frame-Edge Peep Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L33 Mirror Reflection Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L34 Z-Whip Depth Flip Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L35 Kinetic Cluster Swarm Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
+| `assets/boards/staging_l19_l36.jpg` | L36 Pull-Back Reveal Camera-Stage diagram (640x360) | CC0 | Local HTML/SVG + Chrome 2x Retina render |
 
 ## Bundled Offline Fonts (`references/typography_pantry.md`)
 
