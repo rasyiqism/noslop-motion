@@ -810,6 +810,17 @@ def check_cues(cues_path: Path, cli_duration: float | None) -> tuple[list[dict],
                     "Trim on-screen copy or extend cue duration so viewers can read comfortably (<= 3.5 words/sec).",
                 )
 
+    # Round-number PPT timer detector (>= 5 cues and >= 80% landing on exact 0.5s multiples)
+    if len(timestamps) >= 5:
+        round_hits = sum(1 for _, t, _ in timestamps if abs((t * 2.0) - round(t * 2.0)) < 1e-3)
+        ratio = round_hits / float(len(timestamps))
+        if ratio >= 0.80:
+            add_warn(
+                "SLOP_ROUND_TIMERS",
+                f"{round_hits}/{len(timestamps)} cue timestamps ({ratio * 100:.0f}%) fall on exact 0.5s multiples (robotic PPT timer cadence)",
+                "Anchor hits and beats to actual VO syllable onsets or organic beat phrasing instead of uniform 0.5s/1.0s timers.",
+            )
+
     return errors, warnings
 
 

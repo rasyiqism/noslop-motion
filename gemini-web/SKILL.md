@@ -17,7 +17,7 @@ Do **not** guess codes, limits, or rules from memory. Before declaring a Recipe 
    - `references/motion_and_transitions.md` (+ `assets/boards/motion_mg01_mg12.jpg` / `motion_mg13_mg24.jpg`)
    - `references/framing_and_formats.md` (+ `assets/boards/staging_l01_l18.jpg` / `staging_l19_l36.jpg`)
    - `references/color_palettes.md`, `references/typography_pantry.md`, `references/lighting_and_atmosphere.md`, `references/surface_and_textures.md`
-   - `references/pacing_and_story.md`, `references/visual_storytelling.md`, `references/video_copywriting.md`, `references/asset_sourcing.md`
+   - `references/pacing_and_story.md`, `references/visual_storytelling.md`, `references/cinematography_and_editing.md`, `references/video_copywriting.md`, `references/asset_sourcing.md`
    - `references/critic_rubric.md` (read before reviewing `qa_sheet.jpg`)
 2. **IF/THEN mandatory specs:** Read `character_rigging.md` IF characters are used; read `depth_and_25d.md`, `cinematography_and_editing.md`, `explainer_primitives.md`, `svg_motif_bank.md`, `code_primitives.md`, `vo_directing.md`, `sound_architecture.md`, `captions_and_thumbnails.md`, `engine_adapters.md`, or `motion_bible.md` IF your task uses them.
 
@@ -47,7 +47,7 @@ Before writing code, output ALL THREE lines (a bare filename list without exact 
 ## Execution & Mandatory QA Loop (All Backends)
 
 - **Mode A (HTML / Canvas / Standalone Three.js with Headless Chrome):** In Gemini Web Task mode (or local Node + Chrome), stamp `data-styles`, `data-master`, `data-motion`, `data-light`, `data-tex`, `data-palette` on `<html>` (`window.renderAt(t)`, see `examples/reference_engine.html`), lint with `python3 scripts/preflight_check.py scene.html --strict --require-recipe`, copy the bundled `.txt` carrier (`cp scripts/render_mjs.txt /tmp/render.mjs`, since Gemini Web blocks `.mjs` upload), and render via `node /tmp/render.mjs --html scene.html --contact-sheet qa_sheet.jpg --frames auto --segment-sec auto --read-check`.
-- **Mode B (Chrome-less Python Sandbox Fallback):** Write deterministic `scene.py` (`render_frame(t, duration, width, height, ctx) -> PIL.Image.Image`) and render with `python3 scripts/render_py.py --scene scene.py --contact-sheet qa_sheet.jpg --frames auto --segment-sec auto --freeze-check --text-audit --asset-audit`.
+- **Mode B (Chrome-less Python Sandbox Fallback):** Write deterministic `scene.py` (`render_frame(t, duration, width, height, ctx) -> PIL.Image.Image`) and render with `python3 scripts/render_py.py --scene scene.py --contact-sheet qa_sheet.jpg --frames auto --segment-sec auto --freeze-check --text-audit --asset-audit --chrome-check`.
 - **Mode C (Remotion / R3F / Manim / Blender / Godot / Unreal):** Skip HTML preflight; enforce the **Anti-Slop Gate** in `references/engine_adapters.md`, record recipe tokens in project config/header, and build `qa_sheet.jpg` (`9-24` tiles) from draft MP4/stills via FFmpeg (`references/engine_adapters.md`).
 - **QA & User Preview Gate (All Modes):** Render adaptive filmstrip `qa_sheet.jpg` (videos `>180s` auto-split via `--segment-sec auto` into `qa_sheet_p1.jpg .. pK.jpg` with `w=<N>` word counts per tile; NOT poster slides) -> audit ALL sheets strictly against `references/critic_rubric.md` -> fix weakest details -> show all sheets + `Receipt:` + `Recipe:` + `Assets:` to user before final render (`scripts/audio_synth.py --cues cues.json --out audio.wav` -> mux natively or via FFmpeg).
 
@@ -55,8 +55,8 @@ Before writing code, output ALL THREE lines (a bare filename list without exact 
 
 - [ ] **No Neon / Glass Slop:** Never default to `#0F172A`, purple/cyan glow, or frosted SaaS cards; never use `#56`/`#57` solo.
 - [ ] **No PPT Text Wall:** Zero paragraphs, bullets, or `8+` word sub-lines duplicating subtitles (`0-3` keywords; `<=10` words / `<=4` per beat).
-- [ ] **No Entrance-Then-Freeze / Slow Motion-In:** Enter in `0.08-0.30s` via mask/slam/punch (never `>=0.45s` soft fade-slide); sustain secondary action (`--freeze-check`).
-- [ ] **No Sticker-Box / SmartArt:** Never stack floating centered rectangles, 3 identical cards, or `[01]->[02]` flow boxes; break the rectangle (`L01-L36`).
+- [ ] **No Entrance-Then-Freeze / Slow Motion-In:** Enter `0.08-0.30s` / exit `0.06-0.16s` (`easeInExpo`), `40-120ms` overlap, contact reaction; sustain secondary action (`--freeze-check`).
+- [ ] **No Sticker-Box / Ribbon-Stack / Slide-Master Chrome:** No 3 identical cards, SmartArt, stacked slanted badge bullets, or persistent header/grid/progress bars (`--chrome-check`); jump shot scales (`L01-L36`).
 - [ ] **No Uniform Slide Cadence:** Never equal durations (`5s/5s/5s`), repeated consecutive `LNN`/`TNN`, or 1 paragraph parked on 1 static screen.
 - [ ] **No Single-Sheet Long QA:** Videos `>180s` must audit all `qa_sheet_p1..pK.jpg` (`--segment-sec auto`) + `--freeze-check`.
 - [ ] **No 100% Rectangle+Text Long Videos (`>60s`):** Source real screenshots, photos, archival clippings, or generated plates (`asset_sourcing.md`); declare in `Assets:` and pass `--text-audit --asset-audit`.

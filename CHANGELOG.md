@@ -2,6 +2,18 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.37.0] - 2027-01-01
+
+Closed the remaining Anti-PPT creative and mechanical gaps across physics, chrome detection, shot scales, and cues:
+- **`references/motion_and_transitions.md`:** Added **Exit Choreography (`0.06-0.16s` `easeInExpo`)**, **Overlapping Action / Follow-Through (`40-120ms` offset)**, **Contact, Weight & Smear** rules, **Stacked Ribbon/Badge Bullet** ban, and JS helpers (`snapExit`, `impactShake`, `squashStretch`).
+- **`scripts/render_py.py`:**
+  - Added pure-Python physics helpers: `whip_out`, `follow_through`, `impact_shake`, `squash_stretch`, and `apply_smear_x`.
+  - Added **`--chrome-check`** (`duration > 30s`, ignores blank solid edges `stddev < 6.0`): flags persistent Slide-Master top/bottom `10%` chrome (`>= 75%` static transitions) and monotone outer-edge background polarity streaks (`>= 5` consecutive samples / `>= 20s`); exits `1` under `--strict`.
+- **`scripts/preflight_check.py`:** Added **`SLOP_ROUND_TIMERS`** warning in `check_cues` (`>= 5` cues and `>= 80%` falling on exact `0.5s` multiples).
+- **`references/critic_rubric.md`:** Added 3 Negative Triggers (*Stacked Ribbon/Badge Bullets*, *Slide-Master Chrome & Same-Scale Trap*, *Flat Group-Tween / Zero Exit or Contact*), updated DO/DON'T rows, and documented `--chrome-check`.
+- **`SKILL.md` & `gemini-web/SKILL.md`:** Promoted `cinematography_and_editing.md` into Always-Required bullet 1 (shot-scale jumps + eye-trace continuity), wired `--chrome-check` into Execution / Mode B, and updated Hard Bans 3 & 4 (still `69` / `63` lines).
+- **`.github/scripts/verify_repo.py`:** Added regression tests for `round_cues.json`, `slide_master_scene.py` (fail), and `clean_world_scene.py` (pass).
+
 ## [1.36.0] - 2027-01-01
 
 Added **Anti-"PPT Motion-In" Snappy Entrance Physics** to eliminate slow `0.5s-1.0s` fade/slide-in element entrances:

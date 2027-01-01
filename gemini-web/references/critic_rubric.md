@@ -30,6 +30,9 @@ Inspect EVERY panel (1..N) and return:
    - Wireframe Minimalism / Empty-Box Syndrome: video cheats with thin `1px` outline boxes, flowchart arrows (`[A] <-> [B]`), flat un-textured fills, identical top-bar/frame chrome across every act, or a `90%` empty outro card instead of rich visual mass, textures, and real/editorial assets?
    - PPT Appear-Stack / Zero-Reaction Beat: consecutive panels merely drop new boxes/stamps into empty slots without kicking, swapping, morphing, splitting, or re-framing existing elements (no cause-and-effect motion)?
    - Slow PPT Motion-In: headlines, ribbons, or cards drift/fade in sluggishly (`>= 0.45s` soft `opacity` fade or identical slow left-to-right bullet slide) instead of snappy `0.08-0.30s` mask wipes, slams, or scale punches?
+   - Stacked Ribbon/Badge Bullets: 2-4 slanted pills, tags, or label bars stacked vertically on one side like disguised PPT bullets instead of 1 recycled slot or diegetic text on props?
+   - Slide-Master Chrome & Same-Scale Trap: identical corner header/grid/progress-bar locked across acts, monotone background polarity (`>= 5` consecutive tiles), OR zero shot-scale jumps (`WS/EWS` <-> `CU/ECU`) / broken eye-trace (`> 20%` jump)?
+   - Flat Group-Tween / Zero Exit or Contact: sub-parts start/stop on the exact same frame without `40-120ms` follow-through, exit via slow fade instead of fast `0.06-0.16s` `easeInExpo`, or land with zero shadow/shake/squash contact?
 3. Name the TWO weakest visual elements across the entire sheet and the exact pixel-level fix required.
 4. Overall verdict: SHIP or REVISE.
 ```
@@ -68,9 +71,9 @@ AI slop is **not** just neon dark-glow; **PPT-as-Video, bare wireframes, cliché
 | Area | DON'T (Immediate FAIL) | DO (Required for SHIP) |
 |---|---|---|
 | **Surface** | `#0F172A`, neon/purple glow, glass blur, plastic PBR | Matte/print grounds, hard zero-blur shadows, `60-30-10` palette |
-| **Motion** | Entrance `< 1s` then dead freeze `>= 2.0s`; slow `>= 0.45s` fade/slide-in; linear A->B | `0.08-0.30s` snappy mask/slam/punch entries, varied vectors, secondary action, `0` dead freezes (`--freeze-check`) |
-| **Beats** | Appear-only stacking (*A muncul, B muncul, wipe*) | `>= 75%` reactive verbs (*Kick, Swap, Morph, Split, Absorb, Dive, Peel*) |
-| **Layout** | Floating square sticker boxes; identical `LNN` or header chrome | Full-bleed worlds, cutout silhouettes, 2.5D overlap, torn/diagonal/iris masks |
+| **Motion** | Entrance `< 1s` then dead freeze `>= 2.0s`; slow `>= 0.45s` fade/slide-in; group-tween; no exit | `0.08-0.30s` entry + `0.06-0.16s` `easeInExpo` exit, `40-120ms` overlap, contact shake/squash, `0` dead freezes (`--freeze-check`) |
+| **Beats** | Appear-only stacking (*A muncul, B muncul, wipe*) or 2-4 stacked ribbon bullets | `>= 75%` reactive verbs (*Kick, Swap, Morph, Split, Absorb, Dive, Peel*); 1 active slot or diegetic prop text |
+| **Layout** | Floating square sticker boxes; persistent Slide-Master header/progress chrome; monotone BG or locked `MS` shot | Full-bleed worlds, 2.5D parallax, polarity shifts, `WS <-> CU/ECU` scale jumps, eye-trace `<= 20%` (`--chrome-check`) |
 | **Assets (`> 90s`)** | 100% bare `1px` wireframes or fake retyped news/paper cards | Mix `2-3` channels: coded + archival photos + real cropped screenshots |
 | **Metaphor** | Lightbulb, rocket, padlock, glowing brain, magnifying glass | Medium-native visual metaphor + Mute Test PASS + zero orphan props |
 | **Text** | `8+` word PPT sentences on canvas while subtitles run | 3-Channel Separation: Visual `80-90%`, Canvas `0-3` keywords, Subtitles carry sentence |
@@ -121,6 +124,7 @@ Run automated DOM, grain, and dropout verification alongside the Blind Visual Cr
 - **Dead-Freeze / Entrance-Then-Freeze Check (`--freeze-check` in `scripts/render_py.py`):** Samples frames every `0.5s` inside the center content crop (`8%..92%` X, `12%..86%` Y) with Gaussian blur (`1.2`), reporting `[FREEZECHECK] WARN` on any consecutive static streak `>= 2.0s` (override via `--max-freeze <sec>`; exit `1` with `--strict`).
 - **Runtime Canvas Text-Wall Audit (`--text-audit` in `scripts/render_py.py`):** Hooks `ImageDraw.text` / `multiline_text` per frame (ignoring tiny `< 14px` text and bottom subtitle band `y > 86%`), stamps `w=<N>` on every filmstrip tile (amber highlight on violations), and emits `[TEXTCHECK] WARN` when a single call exceeds `6` words or total canvas words exceed `10` per frame (override via `--max-call-words` / `--max-frame-words`; exit `1` with `--strict`).
 - **External Raster Asset Audit (`--asset-audit` in `scripts/render_py.py`):** Tracks unique non-font `Image.open` calls across `setup` and sampled frames; emits `[ASSETCHECK] WARN` if videos `> 60s` load `0` external raster assets (exit `1` with `--strict` unless justified in `Assets:`).
+- **Slide-Master Chrome & Polarity Check (`--chrome-check` in `scripts/render_py.py`):** Samples `12` frames (`duration > 30s`), ignoring blank solid-color edges (`stddev < 6.0`); emits `[CHROMECHECK] WARN` if non-blank top/bottom `10%` chrome persists across `>= 75%` of transitions, and `[BGCHECK] WARN` if outer-edge background polarity stays within `+-8` luma for `>= 5` consecutive samples (`>= 20s`). Exit `1` with `--strict`.
   ```bash
   python3 scripts/render_py.py --scene scene.py --duration 30 --contact-sheet qa_sheet.jpg --freeze-check --strict
   ```

@@ -105,6 +105,46 @@ def snap_slam(t: float, t0: float, dur: float = 0.16, overshoot: float = 1.9, s0
     return p, s0 + (1.0 - s0) * e
 
 
+def whip_out(t: float, t0: float, dur: float = 0.12) -> float:
+    """Fast accelerating exit (1.0 -> 0.0 via ease_in_expo); exits leave faster than entries."""
+    return 1.0 - ease_in_expo((t - t0) / max(dur, 1e-4))
+
+
+def follow_through(t: float, t0: float, lag: float = 0.06, dur: float = 0.18) -> float:
+    """Overlapping secondary-part motion lagged 40-120ms behind the hero mass."""
+    return whip_in(t, t0 + lag, dur)
+
+
+def impact_shake(t: float, t_hit: float, dur: float = 0.14, amp: float = 4.0) -> Tuple[float, float]:
+    """Deterministic damped 2-frame camera recoil (dx, dy) after a slam impact."""
+    p = clamp((t - t_hit) / max(dur, 1e-4))
+    if p <= 0.0 or p >= 1.0:
+        return 0.0, 0.0
+    decay = (1.0 - p) * (1.0 - p)
+    return math.sin(p * 42.0) * amp * decay, math.cos(p * 31.0) * amp * 0.6 * decay
+
+
+def squash_stretch(p: float, amt: float = 0.10) -> Tuple[float, float]:
+    """Area-preserving squash-stretch scale pair (sx, sy) for contact frames."""
+    sx = 1.0 + math.sin(clamp(p) * math.pi) * amt
+    return sx, 1.0 / max(sx, 1e-4)
+
+
+def apply_smear_x(img: Image.Image, dx_px: float, samples: int = 3) -> Image.Image:
+    """Lightweight horizontal directional smear for fast whip frames (skips |dx| < 4px)."""
+    if abs(dx_px) < 4.0 or samples < 2:
+        return img
+    acc = img.convert("RGB")
+    for i in range(1, samples):
+        frac = i / float(samples)
+        shift = int(round(dx_px * frac))
+        if shift == 0:
+            continue
+        shifted = ImageChops.offset(img.convert("RGB"), shift, 0)
+        acc = Image.blend(acc, shifted, 1.0 / float(i + 2))
+    return acc
+
+
 def stepped_t(t: float, fps: float = 12.0) -> float:
     """Quantize continuous time `t` to a stepped cadence (e.g. 12fps on-twos)."""
     if fps <= 0:
@@ -1191,6 +1231,108 @@ def run_asset_audit(
     return False
 
 
+def _strip_stats(im: Image.Image, y0_frac: float, y1_frac: float) -> Image.Image:
+    w, h = im.size
+    y0 = max(0, min(h - 2, int(round(h * y0_frac))))
+    y1 = max(y0 + 2, min(h, int(round(h * y1_frac))))
+    return im.crop((0, y0, w, y1)).convert("L").resize((120, 18), Image.Resampling.BILINEAR)
+
+
+def _edge_bg_luma(im: Image.Image) -> float:
+    w, h = im.size
+    g = im.convert("L")
+    bw = max(2, int(round(w * 0.04)))
+    bh = max(2, int(round(h * 0.04)))
+    means = [
+        ImageStat.Stat(g.crop((0, 0, w, bh))).mean[0],
+        ImageStat.Stat(g.crop((0, h - bh, w, h))).mean[0],
+        ImageStat.Stat(g.crop((0, 0, bw, h))).mean[0],
+        ImageStat.Stat(g.crop((w - bw, 0, w, h))).mean[0],
+    ]
+    return sum(means) / 4.0
+
+
+def run_chrome_check(
+    render_fn: Callable,
+    duration: float,
+    width: int,
+    height: int,
+    ctx: Dict[str, Any],
+    min_duration: float = 30.0,
+    samples: int = 12,
+    asset_tracker: Optional[_AssetTracker] = None,
+) -> Tuple[bool, bool]:
+    """Detect Slide-Master persistent header/footer chrome and monotone same-background streaks."""
+    if duration <= min_duration:
+        print(f"[CHROMECHECK] PASS: duration {duration:.1f}s <= {min_duration:.0f}s (skipped)")
+        return False, False
+
+    n = max(6, int(samples))
+    times = [round(i * duration / (n - 1), 4) for i in range(n)]
+    top_strips: List[Image.Image] = []
+    bot_strips: List[Image.Image] = []
+    bg_lumas: List[float] = []
+    for st in times:
+        with _capture_assets(asset_tracker):
+            fr = invoke_render_frame(render_fn, st, duration, width, height, ctx)
+        top_strips.append(_strip_stats(fr, 0.0, 0.10))
+        bot_strips.append(_strip_stats(fr, 0.90, 1.0))
+        bg_lumas.append(_edge_bg_luma(fr))
+
+    # Ignore blank solid-color edges (stddev < 6.0) so clean grounds never false-positive
+    def _static_ratio(strips: List[Image.Image]) -> float:
+        non_blank = 0
+        static_pairs = 0
+        for a, b in zip(strips, strips[1:]):
+            sd_a = float(ImageStat.Stat(a).stddev[0])
+            sd_b = float(ImageStat.Stat(b).stddev[0])
+            if max(sd_a, sd_b) < 6.0:
+                continue
+            non_blank += 1
+            md = float(ImageStat.Stat(ImageChops.difference(a, b)).mean[0])
+            if md < 1.5:
+                static_pairs += 1
+        return (static_pairs / float(len(strips) - 1)) if non_blank >= max(2, (len(strips) - 1) // 2) else 0.0
+
+    top_ratio = _static_ratio(top_strips)
+    bot_ratio = _static_ratio(bot_strips)
+    chrome_warn = (top_ratio >= 0.75) or (bot_ratio >= 0.75)
+
+    # Longest streak of identical outer-edge background polarity/luma (+-8 out of 255)
+    longest_bg = 1
+    cur_bg = 1
+    for a, b in zip(bg_lumas, bg_lumas[1:]):
+        if abs(a - b) <= 8.0:
+            cur_bg += 1
+            longest_bg = max(longest_bg, cur_bg)
+        else:
+            cur_bg = 1
+    bg_span_s = ((longest_bg - 1) * duration / max(1, n - 1))
+    bg_warn = (longest_bg >= 5) and (bg_span_s >= 20.0)
+
+    if chrome_warn:
+        which = "top" if top_ratio >= bot_ratio else "bottom"
+        print(
+            f"[CHROMECHECK] WARN: persistent Slide-Master {which} chrome across "
+            f"top={top_ratio * 100:.0f}% / bottom={bot_ratio * 100:.0f}% of transitions "
+            f"(drop or morph header/footer/progress bars across acts).",
+            file=sys.stderr,
+        )
+    else:
+        print(f"[CHROMECHECK] PASS: no persistent Slide-Master chrome (top={top_ratio * 100:.0f}%, bottom={bot_ratio * 100:.0f}%)")
+
+    if bg_warn:
+        print(
+            f"[BGCHECK] WARN: monotone background polarity for {longest_bg}/{n} consecutive samples (~{bg_span_s:.1f}s); "
+            f"shift light/dark ground across acts to break PPT slide-deck feel.",
+            file=sys.stderr,
+        )
+    else:
+        print(f"[BGCHECK] PASS: background polarity shifts properly (max streak={longest_bg}/{n}, ~{bg_span_s:.1f}s)")
+
+    return chrome_warn, bg_warn
+
+
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Pure-Python Pillow + FFmpeg renderer for noslop-motion (Chrome-less fallback)."
@@ -1216,7 +1358,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument("--max-frame-words", type=int, default=10, help="Max non-subtitle words per frame for --text-audit (default: 10)")
     parser.add_argument("--max-call-words", type=int, default=6, help="Max words in a single draw.text call for --text-audit (default: 6)")
     parser.add_argument("--asset-audit", action="store_true", help="Warn when videos >60s load 0 external raster assets via Image.open")
-    parser.add_argument("--strict", action="store_true", help="Exit 1 when enabled checks (--freeze-check, --text-audit, --asset-audit) fail")
+    parser.add_argument("--chrome-check", action="store_true", help="Detect persistent Slide-Master top/bottom chrome and monotone same-background streaks (>30s)")
+    parser.add_argument("--strict", action="store_true", help="Exit 1 when enabled checks (--freeze-check, --text-audit, --asset-audit, --chrome-check) fail")
     return parser.parse_args(argv)
 
 
@@ -1226,8 +1369,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not args.demo and not args.scene:
         print("Error: specify either --scene <scene.py> or --demo", file=sys.stderr)
         return 2
-    if not args.out and not args.contact_sheet and not args.freeze_check and not args.text_audit and not args.asset_audit:
-        print("Error: specify at least one of --out, --contact-sheet, --freeze-check, --text-audit, or --asset-audit", file=sys.stderr)
+    if not args.out and not args.contact_sheet and not args.freeze_check and not args.text_audit and not args.asset_audit and not args.chrome_check:
+        print("Error: specify at least one of --out, --contact-sheet, --freeze-check, --text-audit, --asset-audit, or --chrome-check", file=sys.stderr)
         return 2
     if not math.isfinite(args.max_freeze) or args.max_freeze <= 0:
         print(f"Error: --max-freeze must be > 0 (got {args.max_freeze})", file=sys.stderr)
@@ -1316,7 +1459,14 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"Error: {exc}", file=sys.stderr)
             return 2
 
-    if args.asset_audit and not (args.freeze_check or args.text_audit or args.contact_sheet):
+    chrome_failed = False
+    bg_failed = False
+    if args.chrome_check:
+        chrome_failed, bg_failed = run_chrome_check(
+            render_fn, args.duration, width, height, ctx, asset_tracker=asset_tracker
+        )
+
+    if args.asset_audit and not (args.freeze_check or args.text_audit or args.contact_sheet or args.chrome_check):
         probe_times = [0.0] if args.duration <= 0 else [args.duration * f for f in (0.0, 0.25, 0.5, 0.75)]
         with _capture_assets(asset_tracker):
             for pt in probe_times:
@@ -1339,7 +1489,12 @@ def main(argv: Optional[List[str]] = None) -> int:
             file=sys.stderr,
         )
 
-    if args.strict and (freeze_streaks or (args.text_audit and text_violations) or (args.asset_audit and asset_failed)):
+    if args.strict and (
+        freeze_streaks
+        or (args.text_audit and text_violations)
+        or (args.asset_audit and asset_failed)
+        or (args.chrome_check and (chrome_failed or bg_failed))
+    ):
         return 1
 
     if args.out:

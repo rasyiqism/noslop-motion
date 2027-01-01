@@ -39,9 +39,20 @@ const stepTime = (t, fps = 12) => Math.floor(t * fps) / fps;
 // 6. Snappy Whip Launch (exponential kick-in, crisp stop) & Impact Punch
 const easeInExpo = (x) => (x === 0 ? 0 : Math.pow(2, 10 * x - 10));
 const snapEntry = (t, t0, dur = 0.16) => easeOutExpo(prog(t, t0, t0 + dur));
+const snapExit = (t, t0, dur = 0.11) => 1 - easeInExpo(prog(t, t0, t0 + dur));
 const impactPunch = (t, t0, dur = 0.18, s0 = 1.32) => {
   const p = prog(t, t0, t0 + dur);
   return lerp(s0, 1.0, easeOutBack(p, 1.9));
+};
+const impactShake = (t, tHit, dur = 0.14, amp = 4) => {
+  const p = prog(t, tHit, tHit + dur);
+  if (p <= 0 || p >= 1) return [0, 0];
+  const d = (1 - p) * (1 - p);
+  return [Math.sin(p * 42) * amp * d, Math.cos(p * 31) * amp * 0.6 * d];
+};
+const squashStretch = (p, amt = 0.10) => {
+  const sx = 1 + Math.sin(clamp(p) * Math.PI) * amt;
+  return [sx, 1 / sx];
 };
 ```
 
@@ -57,7 +68,10 @@ Even rich illustrations look like PowerPoint if labels, ribbons, or cards drift 
 | **`>= 0.45s` (`11f+`)** | Single element entering screen (`opacity` fade-in or gentle slide) | **FAIL (Slow PPT Motion-In)** |
 
 - **3-Phase Physical Entry (never one sluggish `0 -> 1` drift):** Anticipation (`1-2f` tiny recoil opposite direction) -> Whip Launch (`3-4f` fast peak velocity via `easeOutExpo`) -> Impact Settle (`2-3f` overshoot `1.04 -> 1.0` or hard zero-bounce stop).
-- **Ban Soft Opacity Fade-In & Uniform Ribbon Stacks:** Keep entering headlines, badges, and slanted ribbons at **`opacity: 1`** behind a **clip-path/mask wipe, scale-punch (`1.32 -> 1.0`), off-screen directional slam, or 1-frame shear snap**. When stacking 2-3 callout bars, use **tight `0.04s - 0.09s` staggers** and **varied entry vectors** (left slam, scale stamp, vertical mask wipe), never identical slow left-to-right slides `0.5s` apart.
+- **Ban Soft Opacity Fade-In & Stacked Ribbon Bullets:** Keep entering headlines, badges, and slanted ribbons at **`opacity: 1`** behind a **clip-path/mask wipe, scale-punch (`1.32 -> 1.0`), off-screen directional slam, or 1-frame shear snap**. Do **not** stack 2-4 slanted pills/ribbons vertically on one side like disguised PPT bullets; recycle **1 active slot** (kick/swap at the same coordinate) OR bind text diegetically onto props (stamp, clipping, plate). When staggering related parts, keep offsets at **`0.04s - 0.09s`** with **varied entry vectors**.
+- **Exit Choreography (`0.06s - 0.16s` `easeInExpo`):** Elements exit **faster than they enter** (`snapExit`) via kick-out, gravity drop, absorption, or mask chop. Never reverse-fade gently or leave old ribbons parked until a wipe erases everything.
+- **Overlapping Action / Follow-Through (`40 - 120ms`):** Never start and stop a group's body, shadow, accent rule, and label on the exact same frame (*PPT group tween*). Land the core mass first; trail secondary parts `1 - 3f` (`40 - 120ms`) behind with independent settle.
+- **Contact, Weight & Smear:** Couple slamming elements with grounded shadow scale/opacity, `2-frame` **`squashStretch`** (`1.08 x 0.92` area-preserving), **`impactShake`** (`2 - 5px` micro-recoil), or a 1-frame directional smear streak on rapid whips (`apply_smear_x` in Python).
 - **Keep `>= 0.50s` strictly for continuous motion** (slow `#camera` push-in, multi-plane parallax drift, or live data sweeps), **never** for element entrances.
 
 | Profile | Best Paired With | Feel |

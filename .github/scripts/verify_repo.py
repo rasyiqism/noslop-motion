@@ -165,6 +165,19 @@ def check_preflight_suite() -> None:
             f"Expected 2 SLOP_SLOW_ENTRANCE warnings on slow_entrance.html:\n{r_slow.stdout}\n{r_slow.stderr}"
         )
 
+        round_cues = tmp_dir / "round_cues.json"
+        round_cues.write_text(
+            '{"duration": 6, "groove": "editorial", "hits": ['
+            '{"t": 0.5, "fx": "slam"}, {"t": 1.0, "fx": "click"}, '
+            '{"t": 1.5, "fx": "click"}, {"t": 2.0, "fx": "slam"}, '
+            '{"t": 3.0, "fx": "swish"}, {"t": 4.0, "fx": "chime"}]}',
+            encoding="utf-8",
+        )
+        r_rc = subprocess.run([sys.executable, str(pf), str(good_recipe), "--cues", str(round_cues), "--strict"], capture_output=True, text=True)
+        assert r_rc.returncode == 1 and "SLOP_ROUND_TIMERS" in r_rc.stdout, (
+            f"Expected SLOP_ROUND_TIMERS on all-0.5s cues:\n{r_rc.stdout}\n{r_rc.stderr}"
+        )
+
     print("[PASS] Preflight unit & regression suite.")
 
 
@@ -426,7 +439,55 @@ def check_freeze_check_suite() -> None:
             f"with_asset_long_scene.py (65s, 1 Image.open asset) MUST pass --asset-audit --strict:\n{r_wa.stdout}\n{r_wa.stderr}"
         )
 
-    print("[PASS] Freeze-check (incl. anti-cheat), text-audit, asset-audit & adaptive/segmented filmstrip unit suite.")
+        # Slide-Master persistent chrome & monotone BG checks
+        slide_master = tmp_dir / "slide_master_scene.py"
+        slide_master.write_text(
+            "from PIL import Image, ImageDraw\n"
+            "def render_frame(t, duration, width, height, ctx):\n"
+            "    im = Image.new('RGB', (width, height), (24, 24, 28))\n"
+            "    d = ImageDraw.Draw(im)\n"
+            "    # Persistent Slide-Master header bar + ticks + bottom progress strip\n"
+            "    d.rectangle((0, 0, width, int(height * 0.08)), fill=(214, 52, 42))\n"
+            "    for gx in range(20, width - 20, 40):\n"
+            "        d.rectangle((gx, 6, gx + 14, int(height * 0.06)), fill=(244, 240, 232))\n"
+            "    # Moving center element\n"
+            "    x = int((t / max(duration, 1.0)) * (width - 60))\n"
+            "    d.rectangle((x, height // 3, x + 50, height * 2 // 3), fill=(244, 240, 232))\n"
+            "    return im\n",
+            encoding="utf-8",
+        )
+        r_sm = subprocess.run(
+            [sys.executable, str(rp), "--scene", str(slide_master), "--duration", "40.0", "--width", "320", "--height", "180", "--chrome-check", "--strict"],
+            capture_output=True,
+            text=True,
+        )
+        assert r_sm.returncode == 1 and "[CHROMECHECK] WARN" in r_sm.stderr and "[BGCHECK] WARN" in r_sm.stderr, (
+            f"slide_master_scene.py MUST fail --chrome-check --strict with both warnings:\n{r_sm.stdout}\n{r_sm.stderr}"
+        )
+
+        clean_world = tmp_dir / "clean_world_scene.py"
+        clean_world.write_text(
+            "from PIL import Image, ImageDraw\n"
+            "def render_frame(t, duration, width, height, ctx):\n"
+            "    pal = [(244, 240, 232), (24, 24, 28), (190, 56, 36), (34, 96, 130)]\n"
+            "    bg = pal[int(t // 5.0) % len(pal)]\n"
+            "    im = Image.new('RGB', (width, height), bg)\n"
+            "    d = ImageDraw.Draw(im)\n"
+            "    x = int((t / max(duration, 1.0)) * (width - 60))\n"
+            "    d.rectangle((x, height // 3, x + 50, height * 2 // 3), fill=(250, 220, 120))\n"
+            "    return im\n",
+            encoding="utf-8",
+        )
+        r_cw = subprocess.run(
+            [sys.executable, str(rp), "--scene", str(clean_world), "--duration", "40.0", "--width", "320", "--height", "180", "--chrome-check", "--strict"],
+            capture_output=True,
+            text=True,
+        )
+        assert r_cw.returncode == 0 and "[CHROMECHECK] PASS" in r_cw.stdout and "[BGCHECK] PASS" in r_cw.stdout, (
+            f"clean_world_scene.py MUST pass --chrome-check --strict:\n{r_cw.stdout}\n{r_cw.stderr}"
+        )
+
+    print("[PASS] Freeze-check (incl. anti-cheat), text-audit, asset-audit, chrome-check & adaptive/segmented filmstrip unit suite.")
 
 
 def main() -> int:
