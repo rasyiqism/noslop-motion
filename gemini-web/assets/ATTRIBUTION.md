@@ -110,6 +110,18 @@ The following 12 3-beat motion choreography storyboard references (`640x260`, JP
 | `assets/boards/motion_mg01_mg12.jpg` | MG10 UI / Product Choreography 3-beat storyboard (Cursor Approach -> Spring Click -> Card Expansion) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
 | `assets/boards/motion_mg01_mg12.jpg` | MG11 FUI & Telemetry Motion 3-beat storyboard (Boot Cascade -> Radial HUD Lock -> Wireframe Live) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
 | `assets/boards/motion_mg01_mg12.jpg` | MG12 Anti-Design / Acid & Brutalist Motion 3-beat storyboard (Acid Slab -> 2F Invert Flash -> Edge Collision) | CC0 | Local HTML/SVG/Canvas 3-beat storyboard render |
+| `assets/boards/motion_mg13_mg24.jpg` | MG13 Stop-Motion & Claymation 3-beat storyboard (Pose A -> Squash/Boil -> Stretch Pop) | CC0 | Local HTML/SVG 2x Retina 3-beat render |
+| `assets/boards/motion_mg13_mg24.jpg` | MG14 Origami / Paper-Fold & Shadow-Box 3-beat storyboard (Flat Sheet -> Hinge 55deg -> Depth Pop) | CC0 | Local HTML/SVG 2x Retina 3-beat render |
+| `assets/boards/motion_mg13_mg24.jpg` | MG15 Calligraphic / Ink-Stroke Reveal 3-beat storyboard (Brush Touch -> Sweep Flow -> Ma Settle) | CC0 | Local HTML/SVG 2x Retina 3-beat render |
+| `assets/boards/motion_mg13_mg24.jpg` | MG16 Liquid / Gooey Metamorphosis 3-beat storyboard (Two Drops -> Neck Bridge -> Snap Merge) | CC0 | Local HTML/SVG 2x Retina 3-beat render |
+| `assets/boards/motion_mg13_mg24.jpg` | MG17 Scrollytelling / Data Journalism 3-beat storyboard (Wide Axis -> Zoom Outlier -> Compare Lock) | CC0 | Local HTML/SVG 2x Retina 3-beat render |
+| `assets/boards/motion_mg13_mg24.jpg` | MG18 Sports / High-Impact Broadcast 3-beat storyboard (Fast Entry -> 15% Ramp Hit -> Freeze Lock) | CC0 | Local HTML/SVG 2x Retina 3-beat render |
+| `assets/boards/motion_mg13_mg24.jpg` | MG19 Anime / Sakuga Timing 3-beat storyboard (Calm Hold -> 2F B&W Impact -> Speed Burst) | CC0 | Local HTML/SVG 2x Retina 3-beat render |
+| `assets/boards/motion_mg13_mg24.jpg` | MG20 Analog Tape / VHS & Found-Footage 3-beat storyboard (Soft Play -> Tracking Tear -> Timecode Jump) | CC0 | Local HTML/SVG 2x Retina 3-beat render |
+| `assets/boards/motion_mg13_mg24.jpg` | MG21 Procedural / Generative Swarm 3-beat storyboard (Vector Field -> Flock Swirl -> Grid Lock) | CC0 | Local HTML/SVG 2x Retina 3-beat render |
+| `assets/boards/motion_mg13_mg24.jpg` | MG22 Map-Zoom & Geo-Cartography 3-beat storyboard (Globe Dive -> Route Draw -> Pin-Drop) | CC0 | Local HTML/SVG 2x Retina 3-beat render |
+| `assets/boards/motion_mg13_mg24.jpg` | MG23 Architectural / Isometric Assembly 3-beat storyboard (Base Slab -> Parts Drop -> Snap Lock) | CC0 | Local HTML/SVG 2x Retina 3-beat render |
+| `assets/boards/motion_mg13_mg24.jpg` | MG24 Silent-Film / Rubberhose Slapstick 3-beat storyboard (Iris Open -> Rubberhose Arc -> Intertitle Card) | CC0 | Local HTML/SVG 2x Retina 3-beat render |
 
 ## Kinetic Composition Flow Diagrams (`assets/boards/`)
 

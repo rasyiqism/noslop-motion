@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.28.0] - 2027-01-01
+
+Expanded motion choreography schools from `12` to **`24` (`MG01`-`MG24`)** with 12 new `640x260` 3-beat (`F1 -> F2 -> F3`) storyboards (2x Retina HTML/SVG):
+- Added `MG13 Stop-Motion & Claymation`, `MG14 Origami / Paper-Fold`, `MG15 Calligraphic Ink`, `MG16 Liquid / Gooey Morph`, `MG17 Scrollytelling Data`, `MG18 Sports Broadcast`, `MG19 Anime / Sakuga`, `MG20 Analog VHS / Archive`, `MG21 Generative Swarm`, `MG22 Map-Zoom / Cartography`, `MG23 Isometric Assembly`, `MG24 Silent-Film / Rubberhose Slapstick`.
+- Updated `scripts/preflight_check.py` regex (`MG01-MG24`), `.github/scripts/verify_repo.py` (`data-motion="MG24"` test), `references/motion_and_transitions.md`, `references/engine_adapters.md`, `README.md`, and `assets/ATTRIBUTION.md`.
+- Split Gemini Web motion references into 2 crisp `4x3` boards (`motion_mg01_mg12.jpg` + `motion_mg13_mg24.jpg`; `73` files `< 100`).
+
 ## [1.27.0] - 2027-01-01
 
 Expanded neutral kinetic composition flow diagrams from `16` to **`24` (`L01`-`L24`)** to cover non-rectangular, radial, typographic-mask, and 2.5D/depth staging:

@@ -1,6 +1,6 @@
 # Multi-Engine Backend Adapters & Anti-Slop 3D/DCC Rules
 
-All **13 Creative Shelves** (160 Art Styles, 50 Masters, 56 Character Systems, 12 Motion Schools, Framing, Pacing, Explainer Primitives, Typography, Palettes, Copywriting, SVG Motifs, Code Primitives, Audio Sync) are **100% engine-agnostic**. Choose the execution backend that matches the user's tools, PC specs, and fidelity target (or pair with `code-media-bundle` for automated spec detection and scaffolding).
+All **13 Creative Shelves** (160 Art Styles, 50 Masters, 56 Character Systems, 24 Motion Schools, Framing, Pacing, Explainer Primitives, Typography, Palettes, Copywriting, SVG Motifs, Code Primitives, Audio Sync) are **100% engine-agnostic**. Choose the execution backend that matches the user's tools, PC specs, and fidelity target (or pair with `code-media-bundle` for automated spec detection and scaffolding).
 
 ---
 
