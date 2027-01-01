@@ -29,6 +29,7 @@ Inspect EVERY panel (1..N) and return:
    - PPT Text Wall / Double-Reading: canvas carries full sentences, bullet lists, or `8+` word sub-lines duplicating the bottom subtitle instead of `0 - 3` last-resort keywords?
    - Wireframe Minimalism / Empty-Box Syndrome: video cheats with thin `1px` outline boxes, flowchart arrows (`[A] <-> [B]`), flat un-textured fills, identical top-bar/frame chrome across every act, or a `90%` empty outro card instead of rich visual mass, textures, and real/editorial assets?
    - PPT Appear-Stack / Zero-Reaction Beat: consecutive panels merely drop new boxes/stamps into empty slots without kicking, swapping, morphing, splitting, or re-framing existing elements (no cause-and-effect motion)?
+   - Slow PPT Motion-In: headlines, ribbons, or cards drift/fade in sluggishly (`>= 0.45s` soft `opacity` fade or identical slow left-to-right bullet slide) instead of snappy `0.08-0.30s` mask wipes, slams, or scale punches?
 3. Name the TWO weakest visual elements across the entire sheet and the exact pixel-level fix required.
 4. Overall verdict: SHIP or REVISE.
 ```
@@ -67,7 +68,7 @@ AI slop is **not** just neon dark-glow; **PPT-as-Video, bare wireframes, cliché
 | Area | DON'T (Immediate FAIL) | DO (Required for SHIP) |
 |---|---|---|
 | **Surface** | `#0F172A`, neon/purple glow, glass blur, plastic PBR | Matte/print grounds, hard zero-blur shadows, `60-30-10` palette |
-| **Motion** | Entrance `< 1s` then dead freeze `>= 2.0s`; linear A->B | `0` dead freezes (`--freeze-check`); momentum, easing, secondary action |
+| **Motion** | Entrance `< 1s` then dead freeze `>= 2.0s`; slow `>= 0.45s` fade/slide-in; linear A->B | `0.08-0.30s` snappy mask/slam/punch entries, varied vectors, secondary action, `0` dead freezes (`--freeze-check`) |
 | **Beats** | Appear-only stacking (*A muncul, B muncul, wipe*) | `>= 75%` reactive verbs (*Kick, Swap, Morph, Split, Absorb, Dive, Peel*) |
 | **Layout** | Floating square sticker boxes; identical `LNN` or header chrome | Full-bleed worlds, cutout silhouettes, 2.5D overlap, torn/diagonal/iris masks |
 | **Assets (`> 90s`)** | 100% bare `1px` wireframes or fake retyped news/paper cards | Mix `2-3` channels: coded + archival photos + real cropped screenshots |

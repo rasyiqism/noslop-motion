@@ -2,6 +2,16 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.36.0] - 2027-01-01
+
+Added **Anti-"PPT Motion-In" Snappy Entrance Physics** to eliminate slow `0.5s-1.0s` fade/slide-in element entrances:
+- **`references/motion_and_transitions.md`:** Added **Snappy Entrance Physics & Anti-"PPT Motion-In" Law** table (`0.00-0.08s` snap, `0.10-0.22s` default beat/ribbon entry, `0.22-0.35s` heavy hero max, `>= 0.45s` = FAIL), 3-phase physical entry (*Anticipation -> Whip -> Settle*), ban on soft `opacity` fade-in and uniform ribbon stacks (`0.04-0.09s` tight stagger with varied vectors), plus JS helpers (`easeInExpo`, `snapEntry`, `impactPunch`).
+- **`scripts/preflight_check.py`:** Added **`SLOP_SLOW_ENTRANCE`** warning (fails under `--strict`) catching `0.50s-1.50s` `easeOutExpo`/`easeOutBack` entrance calls in `<script>` blocks (leaving `>1.50s` camera drifts untouched).
+- **`scripts/render_py.py`:** Added `ease_in_expo`, `hard_snap`, `whip_in`, and `snap_slam` helpers and tightened built-in `--demo` entrances from `0.45-0.75s` down to snappy `0.18-0.24s` (`0.06-0.08s` tight stagger).
+- **`examples/reference_engine.html`:** Tightened `0.50-0.70s` entrance windows to `0.25-0.30s` (same start beats) so the reference harness models crisp motion-graphic snap.
+- **`SKILL.md`, `gemini-web/SKILL.md`, `references/critic_rubric.md`:** Added Slow PPT Motion-In trigger and updated Hard Ban item 3 (still `69` / `63` lines).
+- **`.github/scripts/verify_repo.py`:** Added `slow_entrance.html` regression test asserting both `prog(...)` and `(t - t0) / dur` trigger `SLOP_SLOW_ENTRANCE`.
+
 ## [1.35.3] - 2027-01-01
 
 Fixed Gemini Web Skills upload rejection (`Couldn't upload "render.mjs". Try a different file type.`):

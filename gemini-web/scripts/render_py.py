@@ -82,6 +82,29 @@ def ease_out_back(p: float, overshoot: float = 1.70158) -> float:
     return 1.0 + c3 * (pm1 ** 3) + overshoot * (pm1 ** 2)
 
 
+def ease_in_expo(p: float) -> float:
+    """Fast whip acceleration curve, clamped to [0, 1]."""
+    p = clamp(p)
+    return 0.0 if p <= 0.0 else math.pow(2.0, 10.0 * p - 10.0)
+
+
+def hard_snap(p: float, threshold: float = 0.01) -> float:
+    """Binary 1-frame hard cut/snap (zero soft fade)."""
+    return 1.0 if p >= threshold else 0.0
+
+
+def whip_in(t: float, t0: float, dur: float = 0.18) -> float:
+    """Snappy exponential entrance helper (default 0.18s; avoids sluggish PPT 0.6s slides)."""
+    return ease_out_expo((t - t0) / max(dur, 1e-4))
+
+
+def snap_slam(t: float, t0: float, dur: float = 0.16, overshoot: float = 1.9, s0: float = 1.32) -> Tuple[float, float]:
+    """Return (progress, scale) for a punchy stamp/ribbon slam with overshoot settle."""
+    p = clamp((t - t0) / max(dur, 1e-4))
+    e = ease_out_back(p, overshoot=overshoot)
+    return p, s0 + (1.0 - s0) * e
+
+
 def stepped_t(t: float, fps: float = 12.0) -> float:
     """Quantize continuous time `t` to a stepped cadence (e.g. 12fps on-twos)."""
     if fps <= 0:
@@ -394,12 +417,13 @@ def make_demo_scene() -> Tuple[Callable, Callable]:
         progress = clamp(t / max(duration, 1e-6))
         t_step = stepped_t(t, fps=12.0)
 
-        # Normalized phase curves
-        p_grid = ease_out_expo(t / 0.45)
-        p_title = ease_out_expo((t - 0.12) / 0.65)
-        p_serif = ease_out_expo((t - 0.35) / 0.65)
-        p_badge = ease_out_back((t - 0.55) / 0.55)
-        p_footer = ease_out_expo((t - 0.75) / 0.50)
+        # Normalized phase curves (snappy 0.16s-0.28s entrances, tight 0.05s-0.08s stagger)
+        p_grid = whip_in(t, 0.00, 0.24)
+        p_title = whip_in(t, 0.06, 0.22)
+        p_serif = whip_in(t, 0.14, 0.24)
+        _, s_badge = snap_slam(t, 0.22, 0.18, overshoot=1.9, s0=1.35)
+        p_badge = ease_out_back((t - 0.22) / 0.20)
+        p_footer = whip_in(t, 0.28, 0.20)
 
         # Top & bottom Swiss hairline grid rules animating across width
         rule_w = int((width - 2 * pad) * p_grid)
@@ -487,7 +511,7 @@ def make_demo_scene() -> Tuple[Callable, Callable]:
             ]
             row_h = int((bot_y - top_y) * 0.17)
             for idx, (label, val) in enumerate(specs):
-                p_row = ease_out_expo((t - (0.20 + idx * 0.12)) / 0.45)
+                p_row = whip_in(t, 0.10 + idx * 0.06, 0.20)
                 if p_row <= 0.01:
                     continue
                 y_pos = ry + idx * row_h + int((1.0 - p_row) * 18)

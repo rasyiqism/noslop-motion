@@ -6,7 +6,7 @@ Motion is 50% of a video's personality. Treat the entire screen as **one continu
 
 | Visual Pillar | True Motion Graphics (Target) | PPT-as-Video (FAIL) |
 |---|---|---|
-| **1. Physics & Momentum** | Weight, acceleration, deliberate overshoot/follow-through (`easeOutExpo`, `easeOutBack`, `12fps`) | Robotic linear A->B presets with no velocity shaping |
+| **1. Physics & Momentum** | Weight, acceleration, deliberate overshoot/follow-through (`0.08s - 0.30s` snappy entries; `easeOutExpo`, `easeOutBack`, `12fps`) | Robotic linear A->B presets or slow `0.5s - 1.0s` PPT fade/slide-in |
 | **2. Seamless Continuity** | Morphing, masking, camera dives through icons/letters (zero page flips) | Slide exits completely before next page fades or slides in |
 | **3. Kinetic Hierarchy** | `0 - 3` kinetic keywords fused with visual metaphor | Static document layout (title top, bullets below, image box side) |
 | **4. Screen State (Secondary Action)** | Always alive (micro-sway, blink, floating dust, `12fps` ink boil, subtle push-in) | **Entrance-Then-Freeze**: dead still after `< 1.0s` entrance finishes |
@@ -35,7 +35,30 @@ const hardSnap = (x, threshold = 0.01) => (x >= threshold ? 1 : 0);
 
 // 5. Stepped Framerate ("On-Twos" 12fps or "On-Threes" 8fps for analog/paper-cut feel)
 const stepTime = (t, fps = 12) => Math.floor(t * fps) / fps;
+
+// 6. Snappy Whip Launch (exponential kick-in, crisp stop) & Impact Punch
+const easeInExpo = (x) => (x === 0 ? 0 : Math.pow(2, 10 * x - 10));
+const snapEntry = (t, t0, dur = 0.16) => easeOutExpo(prog(t, t0, t0 + dur));
+const impactPunch = (t, t0, dur = 0.18, s0 = 1.32) => {
+  const p = prog(t, t0, t0 + dur);
+  return lerp(s0, 1.0, easeOutBack(p, 1.9));
+};
 ```
+
+### Snappy Entrance Physics & Anti-"PPT Motion-In" Law
+
+Even rich illustrations look like PowerPoint if labels, ribbons, or cards drift in slowly one by one:
+
+| Entry Duration (`@24fps`) | Role | Verdict |
+|---|---|---|
+| `0.00s - 0.08s` (`0 - 2f`) | Hard snap, stamp slam, 2-frame pop (`hardSnap`, `T16`) | Target (high energy / impact) |
+| `0.10s - 0.22s` (`3 - 5f`) | Default beat/text/ribbon entry (`snapEntry`, `impactPunch`) | Target (**default**) |
+| `0.22s - 0.35s` (`5 - 8f`) | Heavy hero plate or camera-driven mask wipe | Allowed (needs recoil/overshoot) |
+| **`>= 0.45s` (`11f+`)** | Single element entering screen (`opacity` fade-in or gentle slide) | **FAIL (Slow PPT Motion-In)** |
+
+- **3-Phase Physical Entry (never one sluggish `0 -> 1` drift):** Anticipation (`1-2f` tiny recoil opposite direction) -> Whip Launch (`3-4f` fast peak velocity via `easeOutExpo`) -> Impact Settle (`2-3f` overshoot `1.04 -> 1.0` or hard zero-bounce stop).
+- **Ban Soft Opacity Fade-In & Uniform Ribbon Stacks:** Keep entering headlines, badges, and slanted ribbons at **`opacity: 1`** behind a **clip-path/mask wipe, scale-punch (`1.32 -> 1.0`), off-screen directional slam, or 1-frame shear snap**. When stacking 2-3 callout bars, use **tight `0.04s - 0.09s` staggers** and **varied entry vectors** (left slam, scale stamp, vertical mask wipe), never identical slow left-to-right slides `0.5s` apart.
+- **Keep `>= 0.50s` strictly for continuous motion** (slow `#camera` push-in, multi-plane parallax drift, or live data sweeps), **never** for element entrances.
 
 | Profile | Best Paired With | Feel |
 |---|---|---|

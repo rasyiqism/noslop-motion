@@ -146,6 +146,25 @@ def check_preflight_suite() -> None:
         r_good = subprocess.run([sys.executable, str(pf), str(good_recipe), "--strict", "--require-recipe"], capture_output=True, text=True)
         assert r_good.returncode == 0, f"good_recipe.html should pass --strict --require-recipe:\n{r_good.stdout}\n{r_good.stderr}"
 
+        slow_ent = tmp_dir / "slow_entrance.html"
+        slow_ent.write_text(
+            head
+            + '<section data-staging="L01" data-duration="3.0" data-transition="T16" data-beats="2">A</section>'
+            + '</div><script>'
+            + 'const easeOutExpo=(x)=>x;'
+            + 'const prog=(t,a,b)=>(t-a)/(b-a);'
+            + 'window.renderAt=function(t){'
+            + '  const p1=easeOutExpo(prog(t, 0.1, 0.75));'
+            + '  const p2=easeOutExpo((t - 0.2) / 0.65);'
+            + '  return p1+p2;'
+            + '};</script></body></html>',
+            encoding="utf-8",
+        )
+        r_slow = subprocess.run([sys.executable, str(pf), str(slow_ent), "--strict"], capture_output=True, text=True)
+        assert r_slow.returncode == 1 and r_slow.stdout.count("SLOP_SLOW_ENTRANCE") == 2, (
+            f"Expected 2 SLOP_SLOW_ENTRANCE warnings on slow_entrance.html:\n{r_slow.stdout}\n{r_slow.stderr}"
+        )
+
     print("[PASS] Preflight unit & regression suite.")
 
 

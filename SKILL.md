@@ -57,7 +57,7 @@ Before writing code, output ALL THREE lines (a bare filename list without exact 
 
 - [ ] **No Neon / Glass Slop:** Never default to `#0F172A`, purple/cyan glow, or frosted SaaS cards; never use `#56`/`#57` solo.
 - [ ] **No PPT Text Wall:** Zero paragraphs, bullets, or `8+` word sub-lines duplicating subtitles (`0-3` keywords; `<=10` words / `<=4` per beat).
-- [ ] **No Entrance-Then-Freeze:** Never stop moving after `<1.0s`; sustain secondary action (verify with `--freeze-check` / `LIVE` delta).
+- [ ] **No Entrance-Then-Freeze / Slow Motion-In:** Enter in `0.08-0.30s` via mask/slam/punch (never `>=0.45s` soft fade-slide); sustain secondary action (`--freeze-check`).
 - [ ] **No Sticker-Box / SmartArt:** Never stack floating centered rectangles, 3 identical cards, or `[01]->[02]` flow boxes; break the rectangle (`L01-L36`).
 - [ ] **No Uniform Slide Cadence:** Never equal durations (`5s/5s/5s`), repeated consecutive `LNN`/`TNN`, or 1 paragraph parked on 1 static screen.
 - [ ] **No Single-Sheet Long QA:** Videos `>180s` must audit all `qa_sheet_p1..pK.jpg` (`--segment-sec auto`) + `--freeze-check`.

@@ -786,14 +786,14 @@
 
       // --- Scene 1A (0.0 - 4.5s) ---
       if (t < 4.5) {
-        const pBar1 = easeOutExpo(prog(t, 0.0, 0.55));
-        const pBar2 = easeOutExpo(prog(t, 0.12, 0.65));
+        const pBar1 = easeOutExpo(prog(t, 0.0, 0.28));
+        const pBar2 = easeOutExpo(prog(t, 0.12, 0.40));
         s1aBar1.style.transform = `translateX(${lerp(-1800, 0, pBar1)}px) rotate(-26deg)`;
         s1aBar2.style.transform = `translateX(${lerp(1800, 0, pBar2)}px) rotate(19deg)`;
 
-        const pT1 = easeOutExpo(prog(t, 0.35, 0.95));
-        const pT2 = easeOutExpo(prog(t, 0.60, 1.20));
-        const pSub = easeOutExpo(prog(t, 1.15, 1.75));
+        const pT1 = easeOutExpo(prog(t, 0.35, 0.60));
+        const pT2 = easeOutExpo(prog(t, 0.60, 0.85));
+        const pSub = easeOutExpo(prog(t, 1.15, 1.40));
         s1aT1.style.transform = `translateY(${lerp(115, 0, pT1)}%)`;
         s1aT2.style.transform = `translateY(${lerp(115, 0, pT2)}%)`;
         s1aSub.style.transform = `translateY(${lerp(120, 0, pSub)}%)`;
@@ -820,11 +820,11 @@
 
         // Sequential Swiss grid line draw-in
         s1bVlines.forEach((el, i) => {
-          const p = easeOutExpo(prog(lt, 0.1 + i * 0.06, 0.65 + i * 0.06));
+          const p = easeOutExpo(prog(lt, 0.1 + i * 0.06, 0.36 + i * 0.06));
           el.style.transform = `scaleY(${p})`;
         });
         s1bHlines.forEach((el, i) => {
-          const p = easeOutExpo(prog(lt, 0.2 + i * 0.08, 0.75 + i * 0.08));
+          const p = easeOutExpo(prog(lt, 0.2 + i * 0.08, 0.46 + i * 0.08));
           el.style.transform = `scaleX(${p})`;
         });
 
@@ -834,12 +834,12 @@
         s1bColhl.style.left = `${colX}px`;
         s1bColhl.style.opacity = lt > 0.3 ? '1' : '0';
 
-        s1bNum.style.transform = `translateY(${lerp(110, 0, easeOutExpo(prog(lt, 0.3, 0.95)))}%)`;
-        s1bH1.style.transform = `translateY(${lerp(115, 0, easeOutExpo(prog(lt, 0.55, 1.1)))}%)`;
-        s1bH2.style.transform = `translateY(${lerp(115, 0, easeOutExpo(prog(lt, 0.72, 1.25)))}%)`;
-        s1bH3.style.transform = `translateY(${lerp(115, 0, easeOutExpo(prog(lt, 0.88, 1.4)))}%)`;
-        s1bRedbar.style.width = `${lerp(0, 960, easeOutExpo(prog(lt, 1.35, 2.05)))}px`;
-        s1bBody.style.transform = `translateY(${lerp(120, 0, easeOutExpo(prog(lt, 1.7, 2.4)))}%)`;
+        s1bNum.style.transform = `translateY(${lerp(110, 0, easeOutExpo(prog(lt, 0.3, 0.56)))}%)`;
+        s1bH1.style.transform = `translateY(${lerp(115, 0, easeOutExpo(prog(lt, 0.55, 0.80)))}%)`;
+        s1bH2.style.transform = `translateY(${lerp(115, 0, easeOutExpo(prog(lt, 0.72, 0.97)))}%)`;
+        s1bH3.style.transform = `translateY(${lerp(115, 0, easeOutExpo(prog(lt, 0.88, 1.13)))}%)`;
+        s1bRedbar.style.width = `${lerp(0, 960, easeOutExpo(prog(lt, 1.35, 1.65)))}px`;
+        s1bBody.style.transform = `translateY(${lerp(120, 0, easeOutExpo(prog(lt, 1.7, 1.98)))}%)`;
         s1bMeta.style.opacity = lt > 1.9 ? '1' : '0';
       }
 
@@ -1066,7 +1066,7 @@
         s3bW2.style.transform = `translateY(${lerp(-115, 0, pIn2)}%)`;
 
         // Corner blocks slide in aggressively
-        const pBlk = easeOutExpo(prog(bt, 0.0, 0.5));
+        const pBlk = easeOutExpo(prog(bt, 0.0, 0.28));
         s3bBlkTR.style.transform = `translateX(${lerp(560, 0, pBlk)}px)`;
         s3bBlkBL.style.transform = `translateX(${lerp(-640, 0, pBlk)}px)`;
 
@@ -1093,7 +1093,7 @@
           s3cFinal.style.display = 'flex';
           const ft = lt - 3.7;
           if (ft < 0.08) invFlash.style.opacity = '1';
-          s3cFtitle.style.transform = `translateY(${lerp(115, 0, easeOutExpo(prog(ft, 0.05, 0.65)))}%)`;
+          s3cFtitle.style.transform = `translateY(${lerp(115, 0, easeOutExpo(prog(ft, 0.05, 0.30)))}%)`;
         }
       }
     }

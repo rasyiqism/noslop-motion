@@ -337,6 +337,41 @@ def check_html(html_path: Path, require_recipe: bool = False) -> tuple[list[dict
             "Replace em dashes with periods, colons, line breaks, or slashes (`//`).",
         )
 
+    # Slow PPT Motion-In entrance detector inside <script> blocks (0.50s-1.50s easeOutExpo/easeOutBack)
+    _slow_prog_re = re.compile(
+        r"\beaseOut(?:Expo|Back)\s*\(\s*prog\s*\(\s*[a-zA-Z_]\w*\s*,\s*(\d+(?:\.\d+)?)(?:\s*\+\s*[^,]+)?\s*,\s*(\d+(?:\.\d+)?)(?:\s*\+\s*[^),]+)?\s*\)",
+    )
+    _slow_div_re = re.compile(
+        r"\beaseOut(?:Expo|Back)\s*\(\s*(?:\([^)]*\)|[a-zA-Z_]\w*)\s*/\s*(\d+(?:\.\d+)?)\s*\)",
+    )
+    for sm in script_blocks:
+        js_clean = strip_js_comments(sm.group(1))
+        js_off = sm.start(1)
+        for hm in _slow_prog_re.finditer(js_clean):
+            dur_s = float(hm.group(2)) - float(hm.group(1))
+            if 0.50 <= dur_s <= 1.50:
+                lineno = line_number_at(raw, js_off + hm.start())
+                if "preflight-allow" in line_text_at(raw_lines, lineno):
+                    continue
+                add_warn(
+                    lineno,
+                    "SLOP_SLOW_ENTRANCE",
+                    f"Slow PPT-style entrance duration ({dur_s:.2f}s >= 0.50s) in `{hm.group(0)[:56]}`",
+                    "Keep element entrances snappy at 0.08s-0.30s (`snapEntry` / `impactPunch` / mask wipe); reserve >= 0.50s for continuous camera drift only (references/motion_and_transitions.md).",
+                )
+        for hm in _slow_div_re.finditer(js_clean):
+            dur_s = float(hm.group(1))
+            if 0.50 <= dur_s <= 1.50:
+                lineno = line_number_at(raw, js_off + hm.start())
+                if "preflight-allow" in line_text_at(raw_lines, lineno):
+                    continue
+                add_warn(
+                    lineno,
+                    "SLOP_SLOW_ENTRANCE",
+                    f"Slow PPT-style entrance duration ({dur_s:.2f}s >= 0.50s) in `{hm.group(0)[:56]}`",
+                    "Keep element entrances snappy at 0.08s-0.30s (`snapEntry` / `impactPunch` / mask wipe); reserve >= 0.50s for continuous camera drift only (references/motion_and_transitions.md).",
+                )
+
     # Forbidden AI copywriting buzzwords in visible markup/strings
     buzz_pat = re.compile(
         r"\b(?:revolutionary|game[- ]chang(?:er|ing)|next[- ]generation|cutting[- ]edge|unlock the power|seamless(?:ly)?)\b"
