@@ -15,7 +15,7 @@ Do **not** guess codes, limits, or rules from memory. Before declaring a Recipe 
    - `references/160_art_styles.md` (+ inspect ONLY the 2-3 chosen JPGs in `assets/art_styles/`)
    - `references/50_master_artists.md` (compare up to 2 JPGs in `assets/art_styles/m*.jpg`, lock 1 anchor)
    - `references/motion_and_transitions.md` (+ chosen `mgNN` JPG in `assets/motion_styles/`)
-   - `references/framing_and_formats.md` (+ chosen `lNN` staging JPGs in `assets/staging/`)
+   - `references/framing_and_formats.md` (+ rotated `lNN` camera diagrams in `references/staging/`)
    - `references/color_palettes.md`, `references/typography_pantry.md`, `references/lighting_and_atmosphere.md`, `references/surface_and_textures.md`
    - `references/pacing_and_story.md`, `references/visual_storytelling.md`, `references/video_copywriting.md`, `references/asset_sourcing.md`
    - `references/critic_rubric.md` (read before reviewing `qa_sheet.jpg`)
@@ -33,7 +33,7 @@ Before writing code, output ALL THREE lines (a bare filename list without exact 
 | **1. Art Styles (160)** | `2-3` mix | `references/160_art_styles.md` + `assets/art_styles/` | 1 Base + 1 Flavor + optional Spice (`#56`/`#57` mix-only) |
 | **2. Motion & Transitions** | `1` MG + `2-4` T | `references/motion_and_transitions.md` + `assets/motion_styles/` | Lock 1 school, rotate 2-4 transitions, beat verbs, easing |
 | **3. Pacing & Storytelling** | Required | `references/pacing_and_story.md`, `references/visual_storytelling.md`, `references/cinematography_and_editing.md` + `references/diagrams/` | Structure, script-driven density, metaphors, shot scales |
-| **4. Staging & Captions** | Rotate `LNN` | `references/framing_and_formats.md` + `assets/staging/` + `references/captions_and_thumbnails.md` | Camera-stage framing (NOT page templates), no repeats; safe zones, covers |
+| **4. Staging & Captions** | Rotate `LNN` | `references/framing_and_formats.md` + `references/staging/` + `references/captions_and_thumbnails.md` | Rotated camera-stage grammar (NOT recipe asset / page template), no repeats; safe zones, covers |
 | **5. Explainers & Asset Sourcing** | As needed | `references/explainer_primitives.md`, `references/asset_sourcing.md` | Charts/diagrams; mixing coded, archival, screenshot, AI, B-roll |
 | **6. Audio & VO Sync** | As needed | `references/vo_directing.md`, `references/sound_architecture.md`, `scripts/vo_assemble.py`, `scripts/audio_synth.py`, `examples/*` | VO, TTS/BGM mastering, ducking, SFX cues, SRT/VTT |
 | **7. Typography** | `1` pair (`2`, max `3`) | `references/typography_pantry.md` + `assets/fonts/fonts.css` | 1 Display + 1 Body/Tech OFL pairing, type ratios |

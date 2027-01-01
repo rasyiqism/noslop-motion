@@ -36,7 +36,7 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 
 ## What's Inside
 
-13 creative pantry shelves (**24 reference docs** in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and **279 verified visual reference JPGs**.
+13 creative pantry shelves (**24 reference docs** in `references/` plus bundled fonts, audio cues, and visual references), 5 deterministic pipeline scripts, and **323 verified visual reference JPGs** (`6` recipe-ingredient folders in `assets/` plus rotated camera grammar in `references/staging/` and `references/diagrams/`).
 
 ### Pantry Shelves & Verified Assets
 
@@ -46,13 +46,13 @@ Recipe: Base [#XX] + Flavor [#YY] + Spice [#ZZ] | Master: [MNN] | Motion: [MGNN]
 | **50 Master Artists** | `references/50_master_artists.md` + `assets/art_styles/` (`m*.jpg`) | 31 verified JPGs (`M01`-`M30`, `M47`) + 19 text recipes covering film title, print, and motion masters |
 | **56 Character Systems** | `references/character_rigging.md` + `assets/characters/` | 22 code-native 2D rigs (`C01`-`C22`), 10 3D/DCC archetypes (`C23`-`C32`), 8 master styles (`C33`-`C40`), 16 game/streaming/hybrid pipelines (`C41`-`C56`); 34 verified JPGs + 22 text recipes |
 | **24 Motion Schools, 16 Transitions & 12 Beats** | `references/motion_and_transitions.md` + `assets/motion_styles/` | `MG01`-`MG24` choreography schools with 24 verified 3-beat storyboard JPGs, physics profiles, 16 transitions (`T01`-`T16`, Heavy vs Light split), 12 intra-scene keyword beats (`B01`-`B12`), and 2D `#camera` grammar |
-| **Pacing, Visual Storytelling & Staging** | `references/pacing_and_story.md`, `visual_storytelling.md`, `cinematography_and_editing.md`, `framing_and_formats.md` + `assets/staging/` + `references/diagrams/` | `Fast-Fast-Hold` rhythm, **3-Tier Motion Hierarchy** (Not Film, Not PPT), Density Budgets, Narrative-to-Visual Metaphor Matrix, Keyword-to-Beat decomposition, Mute Test, 36 Camera Staging & Framing Flows (`L01`-`L36`), safe zones, captions & `160px` thumbnail anatomy |
+| **Pacing, Visual Storytelling & Staging** | `references/pacing_and_story.md`, `visual_storytelling.md`, `cinematography_and_editing.md`, `framing_and_formats.md` + `references/staging/` + `references/diagrams/` | `Fast-Fast-Hold` rhythm, **3-Tier Motion Hierarchy** (Not Film, Not PPT), Density Budgets, Narrative-to-Visual Metaphor Matrix, Keyword-to-Beat decomposition, Mute Test, 36 Camera Staging & Framing Flows (`L01`-`L36`), safe zones, captions & `160px` thumbnail anatomy |
 | **Explainer, Asset Sourcing, SVG & Code** | `references/explainer_primitives.md`, `asset_sourcing.md`, `svg_motif_bank.md`, `code_primitives.md` | Stepped charts, timelines, node-flow diagrams, **5-Channel Asset Sourcing Matrix** (Coded / AI / Archival / Screenshots / B-Roll), sharp SVG motifs, 10 deterministic Canvas/JS algorithms |
 | **Typography & Offline Fonts** | `references/typography_pantry.md` + `assets/fonts/` | 3 bundled SIL OFL 1.1 offline font families (`Space Grotesk`, `Instrument Serif`, `Space Mono`) via `assets/fonts/fonts.css`, plus leading/tracking ratios |
 | **Palettes, Lighting & Surface Finishes** | `references/color_palettes.md`, `lighting_and_atmosphere.md`, `surface_and_textures.md` | 14 WCAG AA hex palettes (`P01`-`P14`, 60-30-10), 12 Lighting Setups (`LT01`-`LT12`) + Anti-Slop Lighting Gate, 24 Surface/Texture Recipes (`TX01`-`TX24`) |
 | **Audio, VO, 2.5D, Adapters & Motion Bible** | `references/vo_directing.md`, `sound_architecture.md`, `depth_and_25d.md`, `engine_adapters.md`, `motion_bible.md`, `scripts/`, `examples/` | Anti-slop VO directing & assembler, BPM/energy arc sound design, **5-Plane 2.5D Depth Stack** + isometric & 6 recipes (`depth_stack_25d.jpg`), 4-tier engine playbooks, multi-episode `motion_bible_example.json`, 9 procedural SFX + 5 grooves + `--vo` auto-ducking |
 
-Total verified visual assets: **279 JPGs** (`158` styles + `31` masters + `34` characters + `12` motion storyboards + `16` layout wireframes + `12` lighting setups + `12` texture swatches + `1` camera shot-scale diagram + `3` narrative/density/2.5D diagrams) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
+Total verified visual assets: **323 JPGs** (`158` art styles + `31` masters + `34` characters + `24` motion storyboards + `36` camera staging diagrams + `12` lighting setups + `24` texture swatches + `1` camera shot-scale diagram + `3` narrative/density/2.5D diagrams) plus **3 bundled SIL OFL 1.1 font families** (5 `.ttf` files).
 
 ### Bundled Pipeline Scripts
 
@@ -106,7 +106,7 @@ For Cursor or Codex, copy the same directory into your configured workspace skil
 
 Gemini Web Skills has strict upload rules: `SKILL.md` must sit directly in the root folder (not nested inside a wrapper directory), `name` must be lowercase kebab-case (`noslop-motion`), total files must stay under `100`, and `.mp4`, `.ttf`, `.mjs`, and dotfiles are disallowed.
 
-Use the dedicated **`gemini-web/`** edition (`71` files, `3.56 MiB`, all `279` visual plates consolidated into `34` labeled boards in `gemini-web/assets/boards/`):
+Use the dedicated **`gemini-web/`** edition (`76` files, `4.02 MiB`, all `323` visual plates consolidated into `37` labeled boards in `gemini-web/assets/boards/`):
 
 - **Option A (1-Click ZIP Upload):** Download [**`noslop-motion-gemini-web.zip`**](https://github.com/rasyiqism/noslop-motion/releases/latest/download/noslop-motion-gemini-web.zip) from the latest GitHub Release, then open `gemini.google.com -> Customize -> Skills -> Create -> Upload` and select the `.zip` file.
 - **Option B (Direct Folder Upload):** Clone this repo, open `gemini.google.com -> Customize -> Skills -> Create -> Upload`, and select the **`gemini-web/`** folder directly (do **not** select the outer repo root).

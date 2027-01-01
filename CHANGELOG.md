@@ -2,6 +2,14 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.35.1] - 2027-01-01
+
+Moved `assets/staging/` (`L01`-`L36`) to **`references/staging/`** to separate **recipe ingredients** from **rotated camera grammar**:
+- **`assets/`** now contains strictly the **6 recipe-ingredient folders** (`art_styles/`, `motion_styles/`, `fonts/`, `lighting/`, `textures/`, `characters/`).
+- **`references/staging/`** joins `references/diagrams/` as rotated cinematography/composition grammar (NOT locked as 1 ingredient or page template).
+- Updated all paths in `SKILL.md`, `references/framing_and_formats.md`, `assets/ATTRIBUTION.md`, `README.md`, and the Gemini Web builder (`323` visual plates across `37` boards, `76` files `< 100`).
+- Synced stale `279` / `71` / `34` counts in `README.md` to `323` / `76` / `37`.
+
 ## [1.35.0] - 2027-01-01
 
 Added runtime **`--text-audit`**, **`--asset-audit`**, and mandatory **`Assets:`** declaration gate to block Python PPT text-walls and zero-asset long videos:
