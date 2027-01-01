@@ -10,7 +10,7 @@ Usage:
   python3 scripts/render_py.py --demo --duration 2 --out demo.mp4
   python3 scripts/render_py.py --scene my_scene.py --out out.mp4 \
       [--duration 10] [--fps 24] [--aspect 16:9|9:16|1:1] \
-      [--audio audio.wav] [--contact-sheet sheet.jpg] [--frames auto|N]
+      [--audio audio.wav] [--contact-sheet sheet.jpg] [--frames auto|N] [--segment-sec auto|0|S]
 
 Custom scene module interface:
   Optional:
@@ -634,6 +634,31 @@ def _thumb_delta(a: Image.Image, b: Image.Image) -> float:
     return float(ImageStat.Stat(diff).mean[0])
 
 
+def resolve_segments(duration: float, raw_segment_sec: str) -> List[Tuple[float, float]]:
+    val = str(raw_segment_sec).strip().lower()
+    if val == "auto":
+        seg_sec = 120.0 if duration > 180.0 else 0.0
+    else:
+        try:
+            seg_sec = float(val)
+        except ValueError as exc:
+            raise ValueError(f"Invalid --segment-sec value '{raw_segment_sec}' (use 'auto', 0, or seconds > 0)") from exc
+        if not math.isfinite(seg_sec) or seg_sec < 0:
+            raise ValueError(f"Invalid --segment-sec value '{raw_segment_sec}' (must be >= 0)")
+    if seg_sec <= 0 or duration <= seg_sec + 1e-6:
+        return [(0.0, duration)]
+    parts = max(2, int(math.ceil(duration / seg_sec)))
+    return [((i * duration) / parts, ((i + 1) * duration) / parts) for i in range(parts)]
+
+
+def sheet_path_for_part(out_path: str, part_idx: int, total_parts: int) -> str:
+    if total_parts <= 1:
+        return out_path
+    p = Path(out_path)
+    suffix = p.suffix if p.suffix else ".jpg"
+    return str(p.with_name(f"{p.stem}_p{part_idx + 1}{suffix}"))
+
+
 def render_contact_sheet(
     render_fn: Callable,
     out_path: str,
@@ -644,20 +669,28 @@ def render_contact_sheet(
     ctx: Dict[str, Any],
     scene_label: str,
     frame_count: Optional[int] = None,
+    t_start: float = 0.0,
+    t_end: Optional[float] = None,
+    sheet_tag: str = "",
 ) -> Tuple[float, int, int, int, int]:
     t0 = time.perf_counter()
+    seg_end = duration if t_end is None else min(duration, t_end)
+    seg_start = max(0.0, min(seg_end, t_start))
+    seg_dur = max(0.0, seg_end - seg_start)
     total_frames = max(1, int(round(duration * fps)))
-    n_tiles = frame_count if frame_count is not None else auto_frames_for_duration(duration)
+    start_idx = min(total_frames - 1, max(0, int(round(seg_start * fps))))
+    end_idx = min(total_frames - 1, max(start_idx, int(round(seg_end * fps))))
+    n_tiles = frame_count if frame_count is not None else auto_frames_for_duration(seg_dur)
     n_tiles = max(1, int(n_tiles))
     cols, rows = choose_grid(n_tiles)
 
-    # Evenly spaced timeline samples across [0, total_frames - 1]
-    if total_frames == 1 or n_tiles == 1:
-        indices = [0] * n_tiles
+    # Evenly spaced timeline samples across [start_idx, end_idx]
+    if end_idx == start_idx or n_tiles == 1:
+        indices = [start_idx] * n_tiles
     else:
-        indices = [int(round(i * (total_frames - 1) / (n_tiles - 1))) for i in range(n_tiles)]
+        indices = [int(round(start_idx + i * (end_idx - start_idx) / (n_tiles - 1))) for i in range(n_tiles)]
 
-    step_s = (duration / (n_tiles - 1)) if n_tiles > 1 else duration
+    step_s = (seg_dur / (n_tiles - 1)) if n_tiles > 1 else seg_dur
 
     # Tile dimensions keep multi-row filmstrips crisp and readable
     if width >= height:
@@ -678,9 +711,10 @@ def render_contact_sheet(
     f_hdr = fonts.mono_bold(14)
     f_lbl = fonts.mono(12)
 
+    tag_part = f"  |  {sheet_tag}" if sheet_tag else ""
     header_txt = (
-        f"QA FILMSTRIP (NOT SLIDES)  |  {scene_label}  |  {width}x{height} @ {fps}fps  |  "
-        f"{duration:.2f}s  |  {n_tiles}f ({cols}x{rows}, ~{step_s:.1f}s step)"
+        f"QA FILMSTRIP (NOT SLIDES){tag_part}  |  {scene_label}  |  {width}x{height} @ {fps}fps  |  "
+        f"{seg_start:.1f}-{seg_end:.1f}s / {duration:.1f}s  |  {n_tiles}f ({cols}x{rows}, ~{step_s:.1f}s step)"
     )
     draw.text((gap, 14), header_txt, font=f_hdr, fill=(238, 235, 228))
 
@@ -922,7 +956,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument("--height", type=int, default=None, help="Override output height (even integer)")
     parser.add_argument("--audio", type=str, default=None, help="Optional audio file (.wav/.mp3/.m4a) muxed as AAC stereo")
     parser.add_argument("--contact-sheet", type=str, default=None, help="Render an adaptive timeline filmstrip QA contact sheet (.jpg) with d0.5s motion delta")
-    parser.add_argument("--frames", type=str, default="auto", help="Contact sheet tile count: 'auto' (scales 9..24 by duration) or integer 1..36")
+    parser.add_argument("--frames", type=str, default="auto", help="Contact sheet tile count per sheet: 'auto' (scales 9..24 by span) or integer 1..36")
+    parser.add_argument("--segment-sec", type=str, default="auto", help="Split long videos into multiple filmstrip sheets: 'auto' (splits >180s into ~120s sheets), 0 (single sheet), or seconds > 0")
     parser.add_argument("--fonts-dir", type=str, default=None, help="Override offline fonts directory")
     parser.add_argument("--post-grain", type=float, default=0.0, help="FFmpeg post-encode temporal film grain strength 0..25 (default: 0)")
     parser.add_argument("--allow-black", action="store_true", help="Suppress post-render blackdetect warning for intentional black segments")
@@ -984,15 +1019,22 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if args.contact_sheet:
         try:
-            frame_count = resolve_frame_count(args.frames, args.duration)
+            segs = resolve_segments(args.duration, args.segment_sec)
+            for s_idx, (t0_s, t1_s) in enumerate(segs):
+                seg_dur = max(0.0, t1_s - t0_s)
+                frame_count = resolve_frame_count(args.frames, seg_dur)
+                part_path = sheet_path_for_part(args.contact_sheet, s_idx, len(segs))
+                sheet_tag = f"PART {s_idx + 1}/{len(segs)}" if len(segs) > 1 else ""
+                elapsed, n_tiles, cols, rows, hold_count = render_contact_sheet(
+                    render_fn, part_path, args.duration, args.fps, width, height, ctx, scene_label,
+                    frame_count=frame_count, t_start=t0_s, t_end=t1_s, sheet_tag=sheet_tag,
+                )
+                print(f"[contact-sheet] {part_path} ({n_tiles} frames, {cols}x{rows}, {t0_s:.1f}-{t1_s:.1f}s, hold={hold_count}) in {elapsed:.2f}s")
+            if len(segs) > 1:
+                print(f"[contact-sheet] Generated {len(segs)} sheets covering 0.0-{args.duration:.1f}s.")
         except ValueError as exc:
             print(f"Error: {exc}", file=sys.stderr)
             return 2
-        elapsed, n_tiles, cols, rows, hold_count = render_contact_sheet(
-            render_fn, args.contact_sheet, args.duration, args.fps, width, height, ctx, scene_label, frame_count=frame_count
-        )
-        hold_note = f", hold={hold_count}" if hold_count > 0 else ", hold=0"
-        print(f"[contact-sheet] {args.contact_sheet} ({n_tiles} frames, {cols}x{rows}{hold_note}) in {elapsed:.2f}s")
 
     if args.strict and freeze_streaks:
         return 1

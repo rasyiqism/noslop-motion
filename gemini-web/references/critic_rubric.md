@@ -6,7 +6,7 @@ LLMs suffer from **self-evaluation bias**: the same agent that just wrote a scen
 
 ## 1. Blind Visual Critic Prompt (Run in a Fresh Subagent / Session)
 
-Pass **ONLY** `qa_sheet.jpg` (plus format `16:9` / `9:16` / `1:1`) to a separate reviewer agent. Do **NOT** pass your creative rationale, self-praise, or source code.
+Pass **ONLY** `qa_sheet.jpg` (or **all** segmented sheets `qa_sheet_p1.jpg .. qa_sheet_pK.jpg` for videos `> 180s`!) plus format `16:9` / `9:16` / `1:1` to a separate reviewer agent. Do **NOT** pass your creative rationale, self-praise, or source code. Never rely on 1 sparse sheet for videos longer than 3 minutes.
 
 ```text
 You are a ruthless, independent motion-design critic reviewing an adaptive timeline filmstrip (`qa_sheet.jpg`, 9-24 frames scaled by duration, format: <16:9|9:16|1:1>).

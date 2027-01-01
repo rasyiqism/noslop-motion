@@ -9,7 +9,7 @@
  *   node render.mjs --html scene.html --out out.mp4 [--audio audio.wav] \
  *     [--aspect 16:9|9:16|1:1] [--duration 30] [--fps 24] [--workers 4] \
  *     [--post-grain 0..25] [--allow-black]
- *   node render.mjs --html scene.html --duration 30 --contact-sheet sheet.jpg [--frames auto|N]
+ *   node render.mjs --html scene.html --duration 30 --contact-sheet sheet.jpg [--frames auto|N] [--segment-sec auto|0|S]
  *   node render.mjs --html scene.html --duration 30 --read-check [--strict] [--aspect 16:9|9:16]
  */
 import { spawn, execSync } from 'node:child_process';
@@ -34,6 +34,7 @@ function parseArgs(argv) {
     workers: 4,
     quality: 94,
     frames: 'auto',
+    'segment-sec': 'auto',
     'post-grain': 0,
   };
   for (let i = 2; i < argv.length; i++) {
@@ -282,9 +283,45 @@ function resolveFrameCount(rawFrames, duration) {
   return Math.max(1, Math.min(36, Math.round(parsed)));
 }
 
-async function renderContactSheet(chromeBin, htmlUrl, cfg, outPath, frameCount) {
+function resolveSegments(duration, rawSegmentSec) {
+  const s = String(rawSegmentSec ?? 'auto').trim().toLowerCase();
+  let segSec = 0;
+  if (s === 'auto') {
+    segSec = duration > 180 ? 120 : 0;
+  } else {
+    const parsed = Number(s);
+    if (!Number.isFinite(parsed) || parsed < 0) {
+      throw new Error(`Invalid --segment-sec value: ${rawSegmentSec} (use "auto", 0, or seconds > 0)`);
+    }
+    segSec = parsed;
+  }
+  if (segSec <= 0 || duration <= segSec + 1e-6) {
+    return [[0, duration]];
+  }
+  const parts = Math.max(2, Math.ceil(duration / segSec));
+  const out = [];
+  for (let i = 0; i < parts; i++) {
+    const t0 = (i * duration) / parts;
+    const t1 = ((i + 1) * duration) / parts;
+    out.push([t0, t1]);
+  }
+  return out;
+}
+
+function sheetPathForPart(outPath, partIdx, totalParts) {
+  if (totalParts <= 1) return outPath;
+  const dot = outPath.lastIndexOf('.');
+  const slash = Math.max(outPath.lastIndexOf('/'), outPath.lastIndexOf('\\'));
+  if (dot > slash) {
+    return `${outPath.slice(0, dot)}_p${partIdx + 1}${outPath.slice(dot)}`;
+  }
+  return `${outPath}_p${partIdx + 1}.jpg`;
+}
+
+async function renderContactSheet(chromeBin, htmlUrl, cfg, outPath, frameCount, tStart = 0, tEnd = cfg.duration) {
   const n = Math.max(1, Math.floor(frameCount));
   const [cols, rows] = chooseGrid(n);
+  const span = Math.max(0, tEnd - tStart);
   const basePort = 9300 + ((process.pid % 400) * 10);
   const port = basePort;
   const profileDir = mkdtempSync(join(tmpdir(), 'noslop-cs-prof-'));
@@ -353,7 +390,7 @@ async function renderContactSheet(chromeBin, htmlUrl, cfg, outPath, frameCount) 
     });
 
     for (let i = 0; i < n; i++) {
-      const t = n === 1 ? 0 : (i * cfg.duration) / (n - 1);
+      const t = n === 1 ? tStart : tStart + (i * span) / (n - 1);
       const tLabel = `t=${t.toFixed(2)}s`;
       const evalRes = await cdp.send('Runtime.evaluate', {
         expression: `window.renderAt(${t.toFixed(4)}); document.getElementById('__noslop_cs_stamp__').textContent = ${JSON.stringify(tLabel)};`,
@@ -806,7 +843,9 @@ async function main() {
     height: raw.height ? Number(raw.height) : presetDim.height,
     workers: Math.max(1, Number(raw.workers)),
     quality: Number(raw.quality),
+    framesRaw: raw.frames,
     frames: resolveFrameCount(raw.frames, Number(raw.duration)),
+    segmentSecRaw: raw['segment-sec'],
     postGrain: Math.round(rawGrain),
     readCheck,
     strict: Boolean(raw.strict),
@@ -837,11 +876,22 @@ async function main() {
   }
 
   if (contactSheet) {
-    const [cols, rows] = chooseGrid(cfg.frames);
-    const step = cfg.frames > 1 ? (cfg.duration / (cfg.frames - 1)) : cfg.duration;
-    console.log(`Rendering ${cfg.frames}-frame filmstrip contact sheet (${cols}x${rows}, ~${step.toFixed(1)}s step, ${cfg.width}x${cfg.height}, 0..${cfg.duration}s)...`);
-    await renderContactSheet(chromeBin, htmlUrl, cfg, contactSheet, cfg.frames);
-    console.log(`DONE CONTACT SHEET: ${contactSheet} (${cfg.frames} frames, ${cols}x${rows}, ~${step.toFixed(1)}s step, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+    const segs = resolveSegments(cfg.duration, cfg.segmentSecRaw);
+    for (let s = 0; s < segs.length; s++) {
+      const [t0Seg, t1Seg] = segs[s];
+      const segDur = Math.max(0, t1Seg - t0Seg);
+      const nFrames = resolveFrameCount(cfg.framesRaw, segDur);
+      const [cols, rows] = chooseGrid(nFrames);
+      const step = nFrames > 1 ? (segDur / (nFrames - 1)) : segDur;
+      const partPath = sheetPathForPart(contactSheet, s, segs.length);
+      const partNote = segs.length > 1 ? ` [part ${s + 1}/${segs.length}]` : '';
+      console.log(`Rendering ${nFrames}-frame filmstrip${partNote} (${cols}x${rows}, ~${step.toFixed(1)}s step, ${cfg.width}x${cfg.height}, ${t0Seg.toFixed(1)}..${t1Seg.toFixed(1)}s)...`);
+      await renderContactSheet(chromeBin, htmlUrl, cfg, partPath, nFrames, t0Seg, t1Seg);
+      console.log(`DONE CONTACT SHEET: ${partPath} (${nFrames} frames, ${cols}x${rows}, ~${step.toFixed(1)}s step, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+    }
+    if (segs.length > 1) {
+      console.log(`[contact-sheet] Generated ${segs.length} sheets covering 0..${cfg.duration.toFixed(1)}s.`);
+    }
     if (!cfg.out) return;
   }
 

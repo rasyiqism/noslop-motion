@@ -252,7 +252,18 @@ def check_freeze_check_suite() -> None:
             f"Expected 6 frames (3x2) override filmstrip:\n{r4.stdout}\n{r4.stderr}"
         )
 
-    print("[PASS] Freeze-check & adaptive filmstrip unit suite.")
+        cs_seg = tmp_dir / "cs_seg.jpg"
+        r5 = subprocess.run(
+            [sys.executable, str(rp), "--scene", str(alive), "--duration", "10.0", "--width", "320", "--height", "180", "--segment-sec", "5", "--contact-sheet", str(cs_seg)],
+            capture_output=True,
+            text=True,
+        )
+        p1, p2 = tmp_dir / "cs_seg_p1.jpg", tmp_dir / "cs_seg_p2.jpg"
+        assert r5.returncode == 0 and p1.exists() and p2.exists() and "Generated 2 sheets" in r5.stdout, (
+            f"Expected 2 segmented filmstrip sheets:\n{r5.stdout}\n{r5.stderr}"
+        )
+
+    print("[PASS] Freeze-check & adaptive/segmented filmstrip unit suite.")
 
 
 def main() -> int:

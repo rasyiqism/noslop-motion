@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.30.0] - 2027-01-01
+
+Added **automatic multi-sheet segmented QA filmstrips** so long videos (`> 3 min`) never rely on 1 sparse contact sheet:
+- **`scripts/render.mjs` & `scripts/render_py.py`:** Added `--segment-sec auto|0|S` (`auto` splits videos `> 180s` into `~120s` segments named `qa_sheet_p1.jpg .. qa_sheet_pK.jpg`, with per-segment adaptive tile density and `PART i/K` header stamps; `0` forces a single sheet).
+- **`references/critic_rubric.md`, `SKILL.md`, `gemini-web/SKILL.md`:** Mandated passing **all** segmented sheets to the Blind Visual Critic and User Preview Gate on videos `> 180s`.
+- **`.github/scripts/verify_repo.py`:** Added unit test asserting `--segment-sec 5` on `10s` generates `cs_seg_p1.jpg` and `cs_seg_p2.jpg` (`Generated 2 sheets`).
+
 ## [1.29.1] - 2027-01-01
 
 Clarified universal vs backend-specific QA steps across all engines (`HTML/SVG/Three.js`, `Python/Pillow`, `Remotion/R3F`, `Manim`, `Blender`, `Godot`, `Unreal`):
