@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.29.0] - 2027-01-01
+
+Expanded surface & texture finish swatches from `12` to **`24` (`TX01`-`TX24`)** with 12 new procedural Pillow/NumPy swatches (`640x420` JPEG q88, 2x downsampled):
+- Added `TX13 35mm Film Grain + Dust`, `TX14 Watercolor Bloom`, `TX15 Woven Linen Canvas`, `TX16 Engraving Crosshatch`, `TX17 Charcoal / Crayon Tooth`, `TX18 Matte Foil Stamp`, `TX19 Torn Deckle Paper`, `TX20 Brushed Metal`, `TX21 Tracing Vellum / Acetate`, `TX22 Newsprint Dot Screen`, `TX23 Chalkboard Slate Dust`, `TX24 16mm Optical Halation`.
+- Updated `scripts/preflight_check.py` regex (`TX01-TX24`), `.github/scripts/verify_repo.py` (`data-tex="TX13,TX24"` test), `references/surface_and_textures.md`, `README.md`, and `assets/ATTRIBUTION.md`.
+- Added second Gemini Web board `textures_tx13_tx24.jpg` (`74` files `< 100`).
+
 ## [1.28.0] - 2027-01-01
 
 Expanded motion choreography schools from `12` to **`24` (`MG01`-`MG24`)** with 12 new `640x260` 3-beat (`F1 -> F2 -> F3`) storyboards (2x Retina HTML/SVG):

@@ -172,6 +172,7 @@ Original procedural ray-cast lighting studies, surface/print-finish swatches, an
 
 - `assets/boards/lighting_lt01_lt12.jpg` through `assets/boards/lighting_lt01_lt12.jpg` (12 lighting setups `LT01 - LT12`, `640x420`)
 - `assets/boards/textures_tx01_tx12.jpg` through `assets/boards/textures_tx01_tx12.jpg` (12 surface/print-finish swatches `TX01 - TX12`, `640x420`)
+- `assets/boards/textures_tx13_tx24.jpg` through `assets/boards/textures_tx13_tx24.jpg` (12 procedural Pillow/NumPy swatches `TX13 - TX24`, `640x420`, v1.29.0, CC0)
 - `assets/boards/camera_shot_scales.jpg` (1 shot-scale diagram `ECU - EWS`, `1280x420`)
 
 ## Procedural Style Expansion Plates #141-#160 (CC0)

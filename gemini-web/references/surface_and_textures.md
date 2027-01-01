@@ -1,10 +1,10 @@
-# Surface, Texture & Print-Finish Recipes (`TX01 - TX12`)
+# Surface, Texture & Print-Finish Recipes (`TX01 - TX24`)
 
 Digital vectors look sterile without restrained surface craft. Use these exact, numeric recipes so every finish stays fast, deterministic, and authentic across 2D Canvas/CSS and 3D shaders.
 
 ---
 
-## 1. Twelve Copy-Ready Finish Recipes (`TX01 - TX12`)
+## 1. Twenty-Four Copy-Ready Finish Recipes (`TX01 - TX24`)
 
 | Code | Finish | Tile / Numeric Parameters | Opacity & Blend Mode | Implementation Note | Asset |
 |---|---|---|---|---|---|
@@ -20,11 +20,23 @@ Digital vectors look sterile without restrained surface craft. Use these exact, 
 | `TX10` | **Letterpress Deboss** | Top inner shadow `0 1px 0 rgba(255,255,255,0.75)` + bottom bite `0 -1px 0 rgba(20,20,19,0.22)` | `1.0`, `normal` | Razor-crisp `1px` zero-blur CSS `text-shadow` on thick cotton stock `#F3EFE6` (`#108`) | `assets/boards/textures_tx01_tx12.jpg` |
 | `TX11` | **Cyanotype UV Wash** | Deep `#123B72` ground + seeded cloudy wash (`+/- 14` blue variance, `256x256`) | `0.15 - 0.25`, `overlay` | Pair with `#F5F7FA` crisp white negative linework (`#107 Cyanotype`) | `assets/boards/textures_tx01_tx12.jpg` |
 | `TX12` | **Bayer 4x4 Ordered Dither** | Classic 4x4 threshold matrix quantized to `2` or `4` colors on low-res Canvas (`320x180`) | `1.0`, `image-rendering: pixelated` | Authentic `#49 1-Bit OS`, `#88 PS1 3D`, `#96 Game Boy 4-Shade`, `C48` | `assets/boards/textures_tx01_tx12.jpg` |
+| `TX13` | **35mm Temporal Film Grain & Dust** | Per-frame seeded grain tile (`+/- 14` luma) + rare `1-3px` gate scratches/dust | `0.10 - 0.20`, `overlay` / `soft-light` | Re-seed index by `floor(t * 24) % 8` so grain breathes temporally (`MG20`, `#141`) | `assets/boards/textures_tx13_tx24.jpg` |
+| `TX14` | **Cold-Press Watercolor Bloom** | Multi-octave fBM paper tooth + darkened `0.94r` wet-edge pigment ring | `0.65 - 0.90`, `multiply` | Pre-bake pigment puddles onto cold-press cotton ground (`M06`, `#148`) | `assets/boards/textures_tx13_tx24.jpg` |
+| `TX15` | **Woven Linen / Canvas Weave** | Alternating X/Y sine threads (`12px` pitch) + low-freq slub variance | `0.08 - 0.16`, `multiply` | Grounds oil, gouache, batik, and `#105 Wabi-Sabi Linen` scenes | `assets/boards/textures_tx13_tx24.jpg` |
+| `TX16` | **Engraving / Etching Crosshatch** | Layered horizontal + `45deg` / `-45deg` diagonal line passes gated by luminance | `0.85 - 1.0`, `multiply` | Zero soft gradients; authentic banknotes, botanical plates, `#100 Noir` | `assets/boards/textures_tx13_tx24.jpg` |
+| `TX17` | **Charcoal / Wax Crayon Tooth** | Pigment masked by thresholded paper-ridge height (`m * tooth > 0.34`) | `0.80 - 0.95`, `normal` / `multiply` | Lets white valleys poke through heavy strokes (`#147 Crayon`, `#148 Sketch`) | `assets/boards/textures_tx13_tx24.jpg` |
+| `TX18` | **Matte Foil Stamp Sheen** | Directional gold/silver sinusoidal band (`152..248` RGB) masked to display glyphs | `0.90 - 1.0`, `normal` | Shift sheen angle subtly with key light or camera parallax; never glossy neon | `assets/boards/textures_tx13_tx24.jpg` |
+| `TX19` | **Torn Deckle Paper Edge** | Seeded random-walk polygon rim + `6-10px` bright white fiber lip + soft shadow | `1.0`, `normal` | Use on cut-out archival clippings & collage cards (`MG06`, `MG07`, `L12`) | `assets/boards/textures_tx13_tx24.jpg` |
+| `TX20` | **Brushed Anodized Metal** | Anisotropic horizontal micro-scratches + smooth `sin` sheen curve | `0.25 - 0.45`, `overlay` / `normal` | Product teardowns, hardware close-ups, `#129 Skeuomorphism`, `MG09`, `MG23` | `assets/boards/textures_tx13_tx24.jpg` |
+| `TX21` | **Tracing Vellum / Frosted Acetate** | Moderate blur (`6-10px`) blended `42%` over `58%` warm fibrous paper mask | `0.70 - 0.92`, `normal` | Physical multi-plane animation stand fog (`M06`), NOT SaaS glassmorphism | `assets/boards/textures_tx13_tx24.jpg` |
+| `TX22` | **CMYK Newsprint Dot Screen** | Coarse `65 LPI` dot grid on warm aged stock (`#E4DCC6`) with slight ink offset | `0.35 - 0.65`, `multiply` | Archival press clippings, investigative explainers (`MG06`, `#30 Dadaism`) | `assets/boards/textures_tx13_tx24.jpg` |
+| `TX23` | **Chalkboard / Slate Dust** | Dark slate `#161B19` + horizontal eraser streaks + grainy ridge-masked chalk | `0.85 - 0.95`, `screen` / `normal` | Live-draw educational scenes, formula derivations, `C18` | `assets/boards/textures_tx13_tx24.jpg` |
+| `TX24` | **16mm Optical Halation Fringe** | Tight/wide Gaussian bright-edge bloom tinted warm red-amber (`205,42,20`) | `0.35 - 0.65`, `screen` / `add` | Apply strictly around high-luminance highlights only; zero full-frame neon glow | `assets/boards/textures_tx13_tx24.jpg` |
 
 ---
 
 ## 2. Texture Restraint Rule
 
-- **Mandatory `1-2` Finishes Per Video:** Pick **at least `1` primary surface finish** (`TX01 - TX12`, e.g., `TX01 Cotton Paper Grain`) so digital vectors never stay sterile, and at most `1` subtle secondary accent (e.g., `TX03 Halftone` inside shadows). Never exceed 2 finishes or stack grain + scanlines + VHS + xerox together.
+- **Mandatory `1-2` Finishes Per Video:** Pick **at least `1` primary surface finish** (`TX01 - TX24`, e.g., `TX01 Cotton Paper Grain`) so digital vectors never stay sterile, and at most `1` subtle secondary accent (e.g., `TX03 Halftone` inside shadows). Never exceed 2 finishes or stack grain + scanlines + VHS + xerox together.
 - **Pre-Bake Once at Init:** Compute noise/grain/wash tiles once in memory using a seeded PRNG (`mulberry32`). Never compute per-pixel noise inside `window.renderAt(t)` for full 1080p frames.
 - **Zero Live Full-Screen `<feTurbulence>`:** SVG turbulence filters stall headless Chrome CPU rendering; `preflight_check.py` blocks them by default.

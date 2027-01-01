@@ -606,8 +606,8 @@ def check_html(html_path: Path, require_recipe: bool = False) -> tuple[list[dict
         present_attrs.add("data-tex")
         toks = _split_tokens(val)
         for tok in toks:
-            if not re.fullmatch(r"TX(0[1-9]|1[0-2])", tok.upper()):
-                add_err(lineno, "RECIPE_INVALID_CODE", f"Invalid `data-tex` code `{tok}`", "Use valid codes `TX01`-`TX12` from `references/surface_and_textures.md`.")
+            if not re.fullmatch(r"TX(0[1-9]|1\d|2[0-4])", tok.upper()):
+                add_err(lineno, "RECIPE_INVALID_CODE", f"Invalid `data-tex` code `{tok}`", "Use valid codes `TX01`-`TX24` from `references/surface_and_textures.md`.")
         if len(toks) > 2:
             add_warn(lineno, "RECIPE_TEX_COUNT", f"`data-tex=\"{val}\"` stacks {len(toks)} finishes (max 2)", "Use 1 primary finish + at most 1 subtle secondary accent.")
 
