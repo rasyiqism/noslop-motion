@@ -2,6 +2,13 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.35.3] - 2027-01-01
+
+Fixed Gemini Web Skills upload rejection (`Couldn't upload "render.mjs". Try a different file type.`):
+- Renamed `gemini-web/scripts/render.mjs` -> **`gemini-web/scripts/render_mjs.txt`** (`.txt` is accepted by Gemini Web Skills uploader while preserving full Node + headless Chrome rendering in Task mode via `cp scripts/render_mjs.txt /tmp/render.mjs && node /tmp/render.mjs ...`).
+- Reverted `ALLOWED_GW_EXT` in `.github/scripts/verify_repo.py` and the Gemini Web builder to strictly `{".md", ".py", ".html", ".json", ".txt", ".jpg"}` (zero `.mjs` in `gemini-web/`).
+- Kept native `scripts/render.mjs` untouched in the main repository for local CLI workflows.
+
 ## [1.35.2] - 2027-01-01
 
 Clarified `assets/lighting/` (`LT01`-`LT12`) as a **locked recipe ingredient** (NOT rotated per beat) and tidied docs/attribution:

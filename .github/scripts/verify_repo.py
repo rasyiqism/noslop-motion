@@ -11,7 +11,7 @@ import tempfile
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-ALLOWED_GW_EXT = {".md", ".py", ".mjs", ".html", ".json", ".txt", ".jpg"}
+ALLOWED_GW_EXT = {".md", ".py", ".html", ".json", ".txt", ".jpg"}
 
 
 def check_hygiene() -> None:

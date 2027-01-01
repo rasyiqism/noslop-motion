@@ -68,7 +68,7 @@ Before rendering any multi-scene timeline, verify all 3 layout laws:
 
 ## 3. Aspect Ratio & Platform Safe-Zone Specs
 
-Pass `--aspect 16:9`, `--aspect 9:16`, or `--aspect 1:1` to `scripts/render.mjs`. Your `scene.html` stage must read `?render=1&w=<W>&h=<H>` (or design natively for the target aspect ratio).
+Pass `--aspect 16:9`, `--aspect 9:16`, or `--aspect 1:1` to `scripts/render_mjs.txt`. Your `scene.html` stage must read `?render=1&w=<W>&h=<H>` (or design natively for the target aspect ratio).
 
 | Format | Native Stage (`px`) | Fast Render (`px`) | Safe Margins (Keep Critical Text Inside!) |
 |---|---|---|---|

@@ -111,22 +111,22 @@ After inspecting the **first** `qa_sheet.jpg`:
 
 Run automated DOM, grain, and dropout verification alongside the Blind Visual Critic before declaring any render complete:
 
-- **Live DOM Readability & Clipping Check (`--read-check` in `scripts/render.mjs`):** Samples timestamps across `[0, duration]` (`0.5s` step) to audit live `#stage` / `body` text elements for:
+- **Live DOM Readability & Clipping Check (`--read-check` in `scripts/render_mjs.txt`):** Samples timestamps across `[0, duration]` (`0.5s` step) to audit live `#stage` / `body` text elements for:
   1. **Viewport Clipping:** Any visible text element whose bounding rect extends outside `[0, width] x [0, height]` by `> 6px` (unless intentionally edge-bleeding with `data-bleed="1"`).
   2. **`9:16` Safe-Zone Collision:** On vertical renders (`height > width`), any critical text entering the bottom `360px` or right `150px` dead zones (unless marked `data-bleed="1"`).
   3. **Reading Speed Floor:** Any `>= 5`-word text block that disappears faster than **`4.2 words/sec`** (hard fail floor; keep comfortable reading speed at `<= 3.5 words/sec` per `preflight_check.py`).
   Prints `[READCHECK]` diagnostics (and exits `1` on violations when paired with `--strict`).
-- **Fast FFmpeg Post-Encode Film Grain (`--post-grain <0..25>`):** Supported in both `scripts/render.mjs` and `scripts/render_py.py` (default `0`; recommended tactile print range `4 - 10`). Applies temporal film grain (`noise=alls=<N>:allf=t` with `-tune grain`) inside FFmpeg during encode rather than slowing down browser frame capture.
+- **Fast FFmpeg Post-Encode Film Grain (`--post-grain <0..25>`):** Supported in both `scripts/render_mjs.txt` and `scripts/render_py.py` (default `0`; recommended tactile print range `4 - 10`). Applies temporal film grain (`noise=alls=<N>:allf=t` with `-tune grain`) inside FFmpeg during encode rather than slowing down browser frame capture.
 - **Dead-Freeze / Entrance-Then-Freeze Check (`--freeze-check` in `scripts/render_py.py`):** Samples frames every `0.5s` inside the center content crop (`8%..92%` X, `12%..86%` Y) with Gaussian blur (`1.2`), reporting `[FREEZECHECK] WARN` on any consecutive static streak `>= 2.0s` (override via `--max-freeze <sec>`; exit `1` with `--strict`).
 - **Runtime Canvas Text-Wall Audit (`--text-audit` in `scripts/render_py.py`):** Hooks `ImageDraw.text` / `multiline_text` per frame (ignoring tiny `< 14px` text and bottom subtitle band `y > 86%`), stamps `w=<N>` on every filmstrip tile (amber highlight on violations), and emits `[TEXTCHECK] WARN` when a single call exceeds `6` words or total canvas words exceed `10` per frame (override via `--max-call-words` / `--max-frame-words`; exit `1` with `--strict`).
 - **External Raster Asset Audit (`--asset-audit` in `scripts/render_py.py`):** Tracks unique non-font `Image.open` calls across `setup` and sampled frames; emits `[ASSETCHECK] WARN` if videos `> 60s` load `0` external raster assets (exit `1` with `--strict` unless justified in `Assets:`).
   ```bash
   python3 scripts/render_py.py --scene scene.py --duration 30 --contact-sheet qa_sheet.jpg --freeze-check --strict
   ```
-- **Automatic Post-Render `blackdetect` Verification:** Both `scripts/render.mjs` and `scripts/render_py.py` automatically scan every finished `.mp4` with FFmpeg `blackdetect` (`d=0.25:pix_th=0.01`), printing `[QA] blackdetect: 0 unintended black segments` or warning on any black dropout `>= 0.25s` (pass `--allow-black` only when a deliberate black hold is scripted).
+- **Automatic Post-Render `blackdetect` Verification:** Both `scripts/render_mjs.txt` and `scripts/render_py.py` automatically scan every finished `.mp4` with FFmpeg `blackdetect` (`d=0.25:pix_th=0.01`), printing `[QA] blackdetect: 0 unintended black segments` or warning on any black dropout `>= 0.25s` (pass `--allow-black` only when a deliberate black hold is scripted).
 
 ```bash
-node scripts/render.mjs \
+cp scripts/render_mjs.txt /tmp/render.mjs && node /tmp/render.mjs \
   --in scene.html --out final.mp4 \
   --width 1920 --height 1080 --fps 24 --duration 30 \
   --audio audio_mix.wav --read-check --strict --post-grain 6

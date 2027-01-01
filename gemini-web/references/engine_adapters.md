@@ -8,7 +8,7 @@ All **13 Creative Shelves** (160 Art Styles, 50 Masters, 56 Character Systems, 2
 
 | Tier | Engines / Tools | Best For | Key Anti-Slop Translation |
 |---|---|---|---|
-| **Tier 1: Zero-Dep Web (Default)** | `HTML + SVG + Canvas` -> `scripts/render.mjs` + `FFmpeg` | Cloud sandboxes, low-spec PCs, fast 2D motion, typography, diagrams | Pre-baked 256x256 grain tile, `window.renderAt(t)`, 4-worker Chrome CDP |
+| **Tier 1: Zero-Dep Web (Default)** | `HTML + SVG + Canvas` -> `scripts/render_mjs.txt` + `FFmpeg` | Cloud sandboxes, low-spec PCs, fast 2D motion, typography, diagrams | Pre-baked 256x256 grain tile, `window.renderAt(t)`, 4-worker Chrome CDP |
 | **Tier 2: 2D Code Frameworks** | `Remotion`, `Motion Canvas`, `HyperFrames`, `Manim`, `p5.js` | Component-heavy pipelines, math/code explainers, interactive preview | Replace default spring/fade templates with `easeOutExpo` mask-slices, `Math.floor(frame/2)*2` for 12fps tactile elements |
 | **Tier 3: Web 3D** | `Three.js`, `R3F`, `Babylon.js`, `PlayCanvas` | Lightweight 3D product/diagram/isometric scenes (`#54`, `#93`, `#99`) | Use `MeshToonMaterial` or `flatShading: true`, disable generic bloom, step animation on twos (`12fps`) when emulating print/stop-motion |
 | **Tier 4: Pro DCC & AAA (Headless / MCP)** | `Blender (bpy / MCP)`, `Unreal Engine (MRQ / MCP)`, `Godot 4 Movie Maker` | Cinematic 3D, Grease Pencil 2.5D, claymation, painterly 3D, rigged characters (`C23-C32`) + 3D game pipelines (`C45-C46`, `C49-C53`) | Custom toon/halftone/ink shaders, stepped keyframe interpolation, disciplined motivated lighting |
