@@ -52,6 +52,16 @@ Before writing code, output BOTH lines (a bare filename list without exact value
 5. **User Preview Gate:** Universal across all engines. Show verified `qa_sheet.jpg` + `Receipt:` + `Recipe:` (+ VO draft / preview) before burning TTS quota or full render (in direct-render mode, still attach `qa_sheet.jpg` with the final MP4).
 6. **Audio + Full Render:** Run `scripts/vo_assemble.py` (optional) -> `scripts/audio_synth.py --cues cues.json [--vo vo_master.wav] --out audio.wav` -> render natively (or via `--audio audio.wav` / FFmpeg mux / Remotion `<Audio />`) and report the Evidence-Before-Claim block from `references/critic_rubric.md`.
 
+## Hard Bans Checklist (Any Hit = FAIL)
+
+- [ ] **No Neon / Glass Slop:** Never default to `#0F172A`, purple/cyan glow, or frosted SaaS cards; never use `#56`/`#57` solo.
+- [ ] **No PPT Text Wall:** Zero paragraphs, bullets, or `8+` word sub-lines duplicating subtitles (`0-3` keywords; `<=10` words / `<=4` per beat).
+- [ ] **No Entrance-Then-Freeze:** Never stop moving after `<1.0s`; sustain secondary action (verify with `--freeze-check` / `LIVE` delta).
+- [ ] **No Sticker-Box / SmartArt:** Never stack floating centered rectangles, 3 identical cards, or `[01]->[02]` flow boxes; break the rectangle (`L01-L24`).
+- [ ] **No Uniform Slide Cadence:** Never equal durations (`5s/5s/5s`), repeated consecutive `LNN`/`TNN`, or 1 paragraph parked on 1 static screen.
+- [ ] **No Single-Sheet Long QA:** Videos `>180s` must audit all `qa_sheet_p1..pK.jpg` (`--segment-sec auto`) + `--freeze-check`.
+- [ ] **No Skipped Specs / Self-Pass:** Never guess codes; output `Receipt:` + `Recipe:`, pass Blind Critic (`critic_rubric.md`), and show preview before full render.
+
 ## Examples (Technical Harnesses Only)
 
 Showcase outputs (`showcase/*.mp4`) and example files (`examples/*`) are demonstrations, never reusable templates. Cook every video fresh from the 13 shelves.

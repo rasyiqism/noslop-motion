@@ -2,6 +2,10 @@
 
 All notable changes to `noslop-motion` are documented in this file.
 
+## [1.31.2] - 2027-01-01
+
+Added a compact 7-item **`Hard Bans Checklist (Any Hit = FAIL)`** to `SKILL.md` (`67` lines) and `gemini-web/SKILL.md` (`61` lines) summarizing the non-negotiable anti-slop bans without re-bloating the router.
+
 ## [1.31.1] - 2027-01-01
 
 Added cumulative per-`<section>` non-subtitle word-count check **`SLOP_FRAME_WORD_COUNT`** to close the multi-label PPT loophole:
